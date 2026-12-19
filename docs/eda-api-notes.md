@@ -107,3 +107,16 @@
   - 大文件：`readBlobChunks`（`packages/eda/src/blob-chunks.ts`）。编辑器页面的全局变量**能跨 invoke 保留**，先暂存 Blob，再按 4 MiB 分块取，最后释放。实测 20 MiB 长度和 sha256 一致，约 5 秒。
   - 因此 `sys_FileSystem.saveFileToFileSystem` 没有使用，也没有实测。
 - `session list` 会保留已关闭的会话（`status:"closed"`），统计窗口数时要排除。
+
+## 5. 编辑器扩展（2026-12-19，4.1.128）
+
+以下除注明“文档”的以外都是实测。
+
+- **扩展包**（文档）：`.eext` 是 zip，根目录放 `extension.json`，入口 `./dist/index` 是 IIFE，全局名固定为 `edaEsbuildExportName`；页面放 `iframe/`，图标字段是 `images.logo`。安装方式是编辑器里的“高级 → 扩展管理器 → 导入”，没有找到对应的 CLI 命令。
+- **面板**（文档）：`sys_IFrame.openIFrame` 只能由已安装的扩展调用，`invoke` 里不能用。
+- **`getCurrentBoardInfo` 会崩溃**：工程里只要有一块没有 PCB 的板，`dmt_Board.getCurrentBoardInfo()` 就抛出 `Cannot read properties of undefined (reading 'uuid')`。改用 `getCurrentDocumentInfo()` 的 UUID 在 `getAllBoardsInfo()` 里匹配。
+- **同一工程不能同时打开两次**：工程已在编辑器窗口里打开时，再用无头会话打开它，`waitForDocumentReady` 返回 `false`；换成工程副本就正常。
+- **面板资源路径**：页面以 blob 地址加载，编辑器只替换以 `/` 开头、从扩展根目录算起的 `src` 和 `href`。写成 `./panel.js` 时脚本和样式都加载不到，也不报错，面板停在初始文字；要写 `/iframe/panel.js`。
+- **主线程环境**：没有 `Worker`，也没有 `crypto.subtle`，计算会占用编辑器主线程。
+- **全局变量访问很慢**：沙箱里每次访问 `Math`、`Map` 等全局对象，比访问局部变量慢约 15 倍。同一块 4 层 30 个器件的板，直接打包的核验共 34.5 秒；在打包函数开头把内建对象取成局部常量后为 6.8 秒，结果一致。
+- **跳转与高亮**：`pcb_Document.navigateToCoordinates`、`navigateToRegion`，`pcb_Net.highlightNet`、`unhighlightNet`，`pcb_SelectControl.doSelectPrimitives`、`clearSelected` 在无头会话里都返回 `true`。坐标单位是 mil。`setCanvasOrigin` 会改动工程，不使用。
