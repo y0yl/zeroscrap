@@ -33,6 +33,8 @@ export interface SvgOptions {
   /** 从底面观察时左右翻转。 */
   mirror?: boolean;
   highlights?: readonly SvgHighlight[];
+  /** 在孔和铜层上方绘制的折线，坐标为纳米。 */
+  polylines?: readonly { points: Ring; title: string }[];
   /** 默认四周各留 0.5 mm，其余几何数据均用纳米。 */
   marginMm?: number;
   /** 路径坐标保留的小数位（mm）。默认 6 位，即纳米，不取舍。 */
@@ -92,6 +94,8 @@ function frame(layers: readonly SvgLayer[], options: SvgOptions): Bounds {
     for (const polygon of layer.polygons) include(boundsOf(polygon.outer));
   for (const drill of options.drills ?? []) include(boundsOf(drill.outer));
   for (const box of options.highlights ?? []) include(box);
+  for (const line of options.polylines ?? [])
+    if (line.points.length) include(boundsOf(line.points));
   // 空层也应是能单独打开的 SVG。
   if (minX === Infinity) return { minX: 0, minY: 0, maxX: 1_000_000, maxY: 1_000_000 };
   return { minX: minX - margin, minY: minY - margin, maxX: maxX + margin, maxY: maxY + margin };
@@ -144,6 +148,13 @@ export function renderSvg(layers: readonly SvgLayer[], options: SvgOptions = {})
       svg.push(`<rect ${rect(highlight)}>${title(highlight.title)}</rect>`);
     }
     svg.push('</g>');
+  }
+  for (const line of options.polylines ?? []) {
+    if (!line.points.length) continue;
+    const points = line.points.map((p) => `${mm(p.x)},${mm(p.y)}`).join(' ');
+    svg.push(
+      `<polyline points="${points}" fill="none" stroke="#00efff" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round">${title(line.title)}</polyline>`,
+    );
   }
   svg.push('</g>', '</svg>');
   return svg.join('\n');

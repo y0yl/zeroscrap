@@ -1,0 +1,24 @@
+# 文件模式下按实际叠层填写铜层总数
+copperLayers: 4
+positionToleranceMm: 0.05
+angleToleranceDeg: 0.5
+stencilThicknessMm: 0.12
+minAreaRatio: 0.66
+minWidthRatio: 1.5
+
+# 每组列出允许短接的网络，例如 [[AGND, GND]]
+allowedShorts: []
+dnpRefs: [] # 不贴件位号
+throughHoleReflowRefs: [] # 通孔回流位号
+severityOverrides: {} # 例如 { S3: error }，降级原有错误仍会阻止放行
+
+# 爬电距离与电气间隙仅为示例，请按适用标准填写
+clearance:
+  groups:
+    HV: [L, N]
+    SELV: [GND, 3V3]
+  slotWidthMm: 1 # 比此阈值窄的槽按直线跨过
+  rules:
+    - between: [HV, SELV]
+      clearanceMm: 2
+      creepageMm: 3

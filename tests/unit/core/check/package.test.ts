@@ -1,9 +1,9 @@
 import { zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 
-import { classifyFile, loadPackage, ParseError, unzipPackage } from '@zeroscrap/core';
+import { classifyFile, runChecks, loadPackage, ParseError, unzipPackage } from '@zeroscrap/core';
 
-import { filesOf, sample } from './board.ts';
+import { filesOf, referenceOf, sample } from './board.ts';
 
 const load = (edit: (files: ReturnType<typeof filesOf>) => ReturnType<typeof filesOf>) => () =>
   loadPackage(edit(filesOf(sample(4))));
@@ -35,7 +35,16 @@ describe('生产包分派', () => {
     ['缺底层', load((f) => f.filter((x) => x.name !== 'bottom.GBL')), /缺少底层铜/],
     ['内层不连续', load((f) => f.filter((x) => x.name !== 'inner.G1')), /缺少第 1 个内层/],
     ['缺板框', load((f) => f.filter((x) => x.name !== 'outline.GKO')), /缺少板框层/],
-    ['缺钻孔', load((f) => f.filter((x) => x.name !== 'pth.DRL')), /缺少钻孔文件/],
+    ['缺钻孔', load((f) => f.filter((x) => x.name !== 'pth.DRL')), /缺少金属化钻孔数据/],
+  ])('%s时报告 F1 并跳过连通性', (_, load, reason) => {
+    const result = runChecks({ package: load(), reference: referenceOf(sample(4)) });
+    expect(result.findings.filter((f) => f.code === 'F1')).toMatchObject([{ severity: 'error' }]);
+    expect(result.findings.find((f) => f.code === 'F1')?.message).toMatch(reason);
+    for (const code of ['N1', 'N2', 'N3', 'N5'])
+      expect(result.checks.find((c) => c.code === code)?.status).toBe('not_run');
+  });
+  it.each([
+    ['无生产文件', load(() => []), /未识别/],
     ['铜层重复', load((f) => [...f, { ...f[0]!, name: 'copy.GTL' }]), /铜层重复/],
   ])('%s时报错，不带着残缺的包继续', (_, run, reason) => {
     expect(run).toThrow(ParseError);

@@ -23,7 +23,7 @@ function perimeter(ring: Ring) {
 
 // 最小卡尺宽度：沿每条外边的法线求投影跨度。凸多边形精确，圆受折线误差影响，
 // 凹形和带孔开口只估计整体宽度，无法反映局部细颈和孔边余量。
-function width(ring: Ring) {
+export function width(ring: Ring) {
   let prev = ring.at(-1)!,
     best = Infinity;
   for (const p of ring) {
@@ -61,6 +61,8 @@ export function checkStencil(
   { reference, package: pack, options }: CheckInput,
   dnp: Set<string>,
   out: FindingDraft[],
+  blocked: ReadonlySet<string> = new Set(),
+  warnings?: string[],
 ) {
   const thickness = options?.stencilThicknessMm ?? 0.12;
   const minAreaRatio = options?.minAreaRatio ?? 0.66,
@@ -102,12 +104,13 @@ export function checkStencil(
   }
   if (reference.source === 'ipc356') S1.note += ' IPC 不含助焊扩展，按焊盘尺寸估算。';
   for (const side of ['top', 'bottom'] as const) {
+    if (blocked.has(side === 'top' ? 'GTP' : 'GBP')) continue;
     const layer = side === 'top' ? 'TOP' : 'BOTTOM';
     const index = side === 'top' ? 1 : reference.copperLayers;
     const file = pack.paste[side];
-    const openings = (file ? renderLayer(file.gerber, { fileName: file.fileName }) : []).map(
-      (p) => ({ p, bounds: boundsOf(p.outer), refs: new Set<string>(), matched: false }),
-    );
+    const openings = (
+      file ? renderLayer(file.gerber, { fileName: file.fileName, warnings }) : []
+    ).map((p) => ({ p, bounds: boundsOf(p.outer), refs: new Set<string>(), matched: false }));
     const search = spatialIndex(openings);
     const artwork = spatialIndex(
       reference.components.flatMap((c) =>
@@ -271,8 +274,27 @@ export function checkStencil(
   if (noPaste) S1.note += ` 设计上无开口，跳过 ${noPaste} 个焊盘。`;
   if (unavailable)
     S1.note += ` 封装源码缺失或解析不完整，且焊盘自带开口已关闭，跳过 ${unavailable} 个焊盘。`;
-  if (!S1.checked && !unavailable) S1.note = '没有需要开口的表贴焊盘。' + S1.note;
+  const noPads =
+    reference.source === 'eda' &&
+    !S1.checked &&
+    !unavailable &&
+    !unknown.length &&
+    !blocked.has('GTP') &&
+    !blocked.has('GBP') &&
+    reference.components.every((c) => c.pads.length || dnp.has(c.ref)) &&
+    reference.pins.filter((p) => p.ref).length === pads.filter((p) => p.ref).length;
+  if (noPads) S1.note = '没有需要开口的表贴焊盘。' + S1.note;
   if (!S2.checked)
-    S2.note = S3.note = pack.paste.top || pack.paste.bottom ? '钢网没有开口' : '缺少钢网文件';
-  return { S1, S2, S3, openingsByRef, incompletePaste: unavailable > 0 };
+    S2.note = S3.note = noPads
+      ? '没有需要开口的表贴焊盘，也没有钢网开口。'
+      : pack.paste.top || pack.paste.bottom
+        ? '钢网没有开口'
+        : '缺少钢网文件';
+  return {
+    S1: { ...S1, ...(noPads && { noTargets: true }) },
+    S2: { ...S2, ...(noPads && !S2.checked && { noTargets: true }) },
+    S3: { ...S3, ...(noPads && !S3.checked && { noTargets: true }) },
+    openingsByRef,
+    incompletePaste: unavailable > 0 || unknown.length > 0,
+  };
 }

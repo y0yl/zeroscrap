@@ -7,12 +7,17 @@ import { stroke, tolerance } from './curves.ts';
 import type { GeometryOptions, Polygon } from './types.ts';
 
 /** §4.9–12。解析器已依次展开 AB/SR、合成变换并翻转极性，不能再次变换轨迹。 */
-export function renderLayer(file: GerberFile, options: GeometryOptions = {}): Polygon[] {
+export function renderLayer(
+  file: GerberFile,
+  options: GeometryOptions & { warnings?: string[] } = {},
+): Polygon[] {
   const nm = tolerance(options);
   const painter = new Painter();
   const cache = new Map<GerberAperture, { key: string; image: Polygon[] }>();
   const verifiedBlocks = new Set<number>();
   let line: number | undefined;
+  const warn = (reason: string) =>
+    options.warnings?.push(`${options.fileName ?? 'Gerber'}:${line} ${reason}`);
   function checkBlock(id: number) {
     if (verifiedBlocks.has(id)) return;
     const block = file.apertures.get(id);
@@ -39,7 +44,7 @@ export function renderLayer(file: GerberFile, options: GeometryOptions = {}): Po
         // §4.10.1 每个轮廓独立填充，轮廓间取并集。
         for (const contour of obj.contours) {
           line = contour[0]?.line ?? obj.line;
-          painter.paint(add, regionContour(contour, nm, !!obj.blockFlash));
+          painter.paint(add, regionContour(contour, nm, !!obj.blockFlash, warn));
         }
         continue;
       }

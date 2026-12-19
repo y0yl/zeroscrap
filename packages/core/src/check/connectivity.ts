@@ -238,9 +238,30 @@ export function checkConnectivity(
   options: ConnectivityOptions = {},
 ): { findings: FindingDraft[]; stats: ConnectivityStats } {
   if (board.copperLayers !== reference.copperLayers)
-    throw new Error(
-      `生产文件有 ${board.copperLayers} 个铜层，工程有 ${reference.copperLayers} 个铜层`,
-    );
+    return {
+      findings: [
+        {
+          code: 'F1',
+          severity: 'error',
+          kind: 'layer_count',
+          message: `生产文件有 ${board.copperLayers} 个铜层，设计有 ${reference.copperLayers} 个铜层`,
+          layer: null,
+          at: null,
+          nets: [],
+          refs: [],
+          evidence: { actual: board.copperLayers, expected: reference.copperLayers },
+          hint: '核对叠层并重新导出。',
+        },
+      ],
+      stats: {
+        islands: board.layers.map((l) => l.length),
+        holes: board.holes.length,
+        platedHoles: board.holes.filter((h) => h.plated).length,
+        pins: reference.pins.length,
+        nets: 0,
+        physicalNets: 0,
+      },
+    };
   const findings: FindingDraft[] = [];
   const landings = landPins(board, reference.pins, findings, reference.source === 'eda');
   // 落位时会合并铜岛，之后物理网络不再变化。

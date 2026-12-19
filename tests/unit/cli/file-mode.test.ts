@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { zipSync, strToU8 } from 'fflate';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { unzipPackage, type CheckResult, type Finding } from '@zeroscrap/core';
+import { unzipPackage, type CheckOutcome, type CheckResult, type Finding } from '@zeroscrap/core';
 import { EdaClient, EdaError, EDA_CLI_ENV, type ProductionExport } from '@zeroscrap/eda';
 import { main } from '@zeroscrap/cli';
 import { ConnectionError, exportProject, type ExportProject } from '@zeroscrap/cli/check';
@@ -42,6 +42,7 @@ function report() {
     mode: string;
     inputs: { name: string; sha256: string }[];
     checks: CheckResult[];
+    clearance?: CheckOutcome['clearance'];
     findings: Finding[];
     fallbackReason?: string;
     warnings: string[];
@@ -68,6 +69,29 @@ async function command(args: string[], getProject: ExportProject = vi.fn<ExportP
 }
 
 describe('文件模式', () => {
+  it('通过的间隙和爬电实测值、路径一并写入两份报告', async () => {
+    const config = make(
+      'rules.yaml',
+      `clearance:
+  groups: { a: [VCC], b: [GND] }
+  slotWidthMm: 1
+  rules:
+    - between: [a, b]
+      clearanceMm: 0.01
+      creepageMm: 0.02`,
+    );
+    expect((await command([...offline, '--config', config])).code).toBe(0);
+    const { data, html, check } = report();
+    for (const code of ['C1', 'C2']) expect(check(code)?.status).toBe('pass');
+    const measurements = data.clearance!.measurements;
+    expect(measurements.map((m) => m.layer)).toEqual(['TOP', 'BOTTOM']);
+    const top = measurements[0]!;
+    expect(top.clearance!.actualMm).toBeGreaterThan(0.01);
+    expect(top.creepage!.actualMm).toBeGreaterThan(0.02);
+    expect(top.creepage!.path.length).toBeGreaterThanOrEqual(2);
+    expect(html).toContain(top.creepage!.actualMm!.toFixed(6));
+    expect(html).toContain('<polyline points=');
+  });
   it('样本目录不探测 EDA，两份报告均列出模式、输入摘要和未执行原因', async () => {
     const get = vi.fn<ExportProject>();
     const result = await command(offline, get);
@@ -198,6 +222,19 @@ describe('文件模式', () => {
     ]);
     expect(JSON.parse(result.out)).toMatchObject({ attachments: data.attachments });
   });
+  it('缺少板框返回 1，保留报告和独立检查', async () => {
+    const files = unzipPackage(readFileSync(zip), zip).filter((f) => !f.name.endsWith('.GKO'));
+    const path = make(
+      'partial.zip',
+      zipSync(Object.fromEntries(files.map((f) => [f.name, f.bytes]))),
+    );
+    expect((await command(['--files', path, '--ipc356', ipc])).code).toBe(1);
+    const { check, html } = report();
+    expect(check('F1')?.status).toBe('fail');
+    expect(check('N1')?.status).toBe('not_run');
+    expect(check('S1')?.status).toBe('pass');
+    expect(html).toContain('缺少板框层');
+  });
   it('生产包缺层时指出输入文件', async () => {
     const result = await command(['--files', bom, '--ipc356', ipc]);
     expect(result.code).toBe(2);
@@ -319,14 +356,21 @@ describe('工程选择与回退（mock EDA）', () => {
       expect(get).toHaveBeenCalledWith(args[1], 'B', undefined);
       const { data, check } = report();
       expect(data.mode).toBe('project');
+      expect(check('F4')?.status).toBe('pass');
       expect(check('N4')?.status).toBe('pass');
       expect(check('A1')?.status).toBe('not_run');
       expect(data.inputs.map((f) => f.name)).not.toContain('board.ipc356');
     },
   );
   it('没有 --files 时使用工程导出的文件', async () => {
-    const get = vi.fn<ExportProject>().mockResolvedValue(mockProject());
-    await command([], get);
+    const source = mockProject();
+    // 实时模式要求导出快照中至少有一个 PCB 图元。
+    source.data.lines = [
+      { Layer: 1, Net: '', StartX: 100, StartY: 100, EndX: 200, EndY: 100, LineWidth: 10 },
+    ];
+    const get = vi.fn<ExportProject>().mockResolvedValue(source);
+    const result = await command([], get);
+    expect(result.err).toBe('');
     expect(get).toHaveBeenCalledWith(undefined, undefined, undefined);
     expect(report().data.mode).toBe('live');
     expect(report().data.inputs.map((f) => f.name)).toContain('pnp.csv');

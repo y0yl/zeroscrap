@@ -50,13 +50,15 @@ export interface Finding {
   /** 同一代码下的具体情形，例如 N1 的 gap / missing_hole。 */
   kind: string;
   message: string;
-  /** 铜层名，例如 TOP、IN1、BOTTOM。跨层或与图层无关时为 null。 */
+  /** 铜层名、Gerber 扩展名或钻孔类别，例如 TOP、IN1、GTS、PTH。跨层或与图层无关时为 null。 */
   layer: string | null;
   /** 没有几何位置的问题（例如网表比对）为 null。 */
   at: PositionMm | null;
   /** true 表示位置是近似值，不是由铜皮直接量出的。 */
   approximate?: boolean;
   region?: FindingRegion;
+  /** 同层其余差异区域，按面积从大到小排列。 */
+  regions?: FindingRegion[];
   nets: string[];
   refs: string[];
   evidence: Record<string, unknown>;
@@ -68,6 +70,8 @@ export type FindingDraft = Omit<Finding, 'id'>;
 export type CheckStatus = 'pass' | 'fail' | 'not_run';
 
 export interface CheckCoverage {
+  /** 设计和生产数据可确认没有适用对象，不能从 checked 为零推断。 */
+  noTargets?: boolean;
   checked: number;
   skipped: number;
   note: string;
@@ -84,10 +88,10 @@ export interface CheckResult {
 }
 
 export const checkTitles: Record<CheckCode, string> = {
-  F1: '必需层齐全',
+  F1: '必需层与叠层、钻孔一致',
   F2: '解析与格式合规',
-  F3: '单位、格式、原点一致',
-  F4: '文件是否过期',
+  F3: '各层坐标单位、格式与原点一致',
+  F4: '生产文件与工程导出图形一致',
   N1: '断路',
   N2: '短路',
   N3: '错连或缺焊盘',
@@ -106,7 +110,7 @@ export const checkTitles: Record<CheckCode, string> = {
   S3: '面积比与宽厚比',
   C1: '电气间隙',
   C2: '爬电距离（含开槽）',
-  C3: '开槽是否真实存在',
+  C3: '开槽与非金属化孔的尺寸和位置',
   M1: '工艺下限',
 };
 

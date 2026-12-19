@@ -126,6 +126,8 @@ export function filesOf(b: MiniBoard): PackageFile[] {
     return file(name, copperText(b, i + 1));
   });
   const files = [...copper, file('outline.GKO', outline)];
+  for (const ext of ['GTS', 'GBS', 'GTO', 'GBO'])
+    files.push(file('surface.' + ext, header + 'M02*\n'));
   files.push(file('pth.DRL', drillText(b.vias, 'PLATED')));
   if (b.npth) files.push(file('npth.DRL', drillText(b.npth, 'NON_PLATED')));
   return files;

@@ -4,14 +4,18 @@ import {
   boundsOf,
   distanceToPolygon,
   indexIslands,
+  loadPackage,
   parseGerber,
   pointInPolygon,
   pointInRing,
+  renderHtmlReport,
   renderLayer,
+  runChecks,
   signedArea,
   splitIslands,
   type Polygon,
 } from '@zeroscrap/core';
+import { filesOf, referenceOf, sample } from './check/board.ts';
 
 function layer(body: string) {
   return parseGerber(new TextEncoder().encode('%FSLAX36Y36*%%MOMM*%' + body + 'M02*'), 'test.gbr');
@@ -32,6 +36,67 @@ function region(...paths: [number, number][][]) {
 }
 
 describe('§4.10 区域', () => {
+  function pour(extra: number, dx = 0) {
+    const x = -14110630 + dx,
+      h = -19923940 + dx,
+      y = 2317980;
+    const path = [
+      [x, y],
+      [h, y],
+      ...(extra ? [[h + extra, y]] : []),
+      [h, y - 1e6],
+      [h - 1e6, y - 1e6],
+      [h - 1e6, y + 1e6],
+      [h, y + 1e6],
+      [h, y],
+      [x, y],
+      [x, y + 2e6],
+      [x - 10e6, y + 2e6],
+      [x - 10e6, y - 2e6],
+      [x, y - 2e6],
+      [x, y],
+    ];
+    return 'G01*G36*\n' + path.map(([a, b], i) => `X${a}Y${b}D0${i ? 1 : 2}*`).join('\n') + 'G37*';
+  }
+
+  it('切入线端头重叠 90 nm 时保留孔的实际面积，正常切入无警告', () => {
+    for (const extra of [0, 90]) {
+      const warnings: string[] = [];
+      const image = renderLayer(layer(pour(extra)), { fileName: 'inner.G1', warnings });
+      expect(image).toHaveLength(1);
+      expect(image[0]!.holes).toHaveLength(1);
+      expect(area(image[0]!)).toBe(38e12 - (extra * 1e6) / 2);
+      if (extra) expect(warnings).toEqual([expect.stringMatching(/^inner\.G1:3 .*非零填充/)]);
+      else expect(warnings).toEqual([]);
+    }
+  });
+
+  it('报告包含内层文件名、轮廓起始行和填充警告', () => {
+    const board = sample(4);
+    const files = filesOf(board);
+    files.find((f) => f.name === 'inner.G1')!.bytes = new TextEncoder().encode(
+      '%FSLAX36Y36*%%MOMM*%' + pour(90, 25e6) + 'M02*',
+    );
+    const pack = loadPackage(files);
+    const outcome = runChecks({ package: pack, reference: referenceOf(board) });
+    const html = renderHtmlReport({ title: '内层', meta: [], outcome, package: pack });
+    expect(html).toMatch(/inner\.G1:3 [^<]*0\.003 mm[^<]*非零填充/);
+  });
+
+  it('双绕薄片宽 3000 nm 取非零图像，超过 1 nm 或明显重叠仍报原错', () => {
+    function double(w: number) {
+      const loop = `X1000000Y0D01*X1000000Y${w}D01*X0Y${w}D01*X0Y0D01*`;
+      return layer('G01*G36*X0Y0D02*' + loop + loop + 'G37*');
+    }
+    const warnings: string[] = [];
+    expect(renderLayer(double(3000), { warnings }).map(area)).toEqual([3e9]);
+    expect(warnings).toHaveLength(1);
+    for (const width of [3001, 500000]) {
+      expect(() => renderLayer(double(width), { warnings })).toThrow(/区域轮廓重叠/);
+    }
+    expect(warnings).toHaveLength(1);
+  });
+
   const box: [number, number][] = [
     [0, 5],
     [0, 10],

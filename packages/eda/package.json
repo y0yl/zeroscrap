@@ -6,7 +6,9 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./production": "./src/production.ts",
+    "./config": "./src/config.ts"
   },
   "dependencies": {
     "@zeroscrap/core": "*"

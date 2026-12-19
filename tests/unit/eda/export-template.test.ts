@@ -3,7 +3,8 @@ import { compileFunction } from 'node:vm';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { exportProduction, templatePath, type EdaClient } from '@zeroscrap/eda';
+import { EdaClient, exportProduction, templatePath } from '@zeroscrap/eda';
+import { option, output, runSource } from './mock-invoke.ts';
 
 const types = ['JLCEDA', 'EasyEDA', 'Allegro', 'PADS', 'Protel2', 'DISA', 'DSNET'];
 const source = readFileSync(templatePath('export-production'), 'utf8');
@@ -56,6 +57,65 @@ function mockExport(retryPcbNetlists?: boolean) {
   };
   return { eda, run: () => runTemplate({ args }, eda, MockReader) };
 }
+
+describe('生产数据传输（mock EDA）', () => {
+  const large = '内层铺铜'.repeat(750000) + '🔧';
+  function transfer(text: string, fault?: 'interrupt' | 'truncate' | 'size') {
+    const page = {};
+    const calls: string[] = [];
+    const eda = mockExport().eda;
+    eda.dmt_Project.getCurrentProjectInfo = () => ({ uuid: 'project', friendlyName: text });
+    const client = new EdaClient('mock', async (_, argv) => {
+      const args = JSON.parse(option(argv, '--args')) as Record<string, unknown>;
+      if (args.blobKey) {
+        calls.push('export');
+        args.only = ['pcbNetlist'];
+      } else if (args.release) calls.push('release');
+      else {
+        calls.push('read');
+        if (args.offset === 4194304) {
+          if (fault === 'interrupt') throw new Error('读取中断');
+          if (fault === 'truncate') args.length = 1;
+          if (fault === 'size') args.size = 1;
+        }
+      }
+      const value = await runSource(readFileSync(option(argv, '--code-file'), 'utf8'), {
+        __CLI__: { args },
+        eda,
+        globalThis: page,
+      });
+      expect(Buffer.byteLength(JSON.stringify(value))).toBeLessThanOrEqual(8388608);
+      return output(value);
+    });
+    return { page, calls, run: () => exportProduction(client, 'mock') };
+  }
+
+  it('超过 8 MiB 的中文跨分块逐字一致，最后释放暂存', async () => {
+    expect(Buffer.byteLength(large)).toBeGreaterThan(8388608);
+    const { run, page, calls } = transfer(large);
+    expect((await run()).project.friendlyName).toBe(large);
+    expect(calls).toEqual(['export', 'read', 'read', 'read', 'release']);
+    expect(page).toEqual({});
+  });
+
+  it.each([
+    ['interrupt', /读取中断/],
+    ['truncate', /偏移 4194304 分块长度不符/],
+    ['size', /Blob 长度不符/],
+  ] as const)('分块失败 %s 时说明原因并释放暂存', async (fault, reason) => {
+    const { run, page, calls } = transfer(large, fault);
+    await expect(run()).rejects.toThrow(reason);
+    expect(calls).toEqual(['export', 'read', 'read', 'release']);
+    expect(page).toEqual({});
+  });
+
+  it('小板直接返回对象，只调用一次', async () => {
+    const { run, page, calls } = transfer('小板');
+    expect((await run()).project.friendlyName).toBe('小板');
+    expect(calls).toEqual(['export']);
+    expect(page).toEqual({});
+  });
+});
 
 describe('export-production（mock EDA）', () => {
   it('按封装去重，单个源码超时、缺失或读取失败时保留其他结果', async () => {

@@ -1,6 +1,7 @@
 import {
   area,
   difference,
+  pointInRing,
   union,
   type DesignReference,
   type Point,
@@ -128,7 +129,48 @@ export function buildReference(data: Row): DesignReference {
   const holes: DesignReference['holes'] = [];
   const tracks: DesignReference['tracks'] = [];
 
-  const drilled = new Map(expectedHoles(data).map((hole) => [hole.id, hole]));
+  const cutouts: Polygon[] = [];
+  let complete = Array.isArray(data.polylines);
+  const outlines: Polygon[] = [];
+  function contour(row: Row, field: string, target: Polygon[]) {
+    try {
+      const source = record(row[field], field).polygonSource;
+      const outer = parsePolygonPath(source, idOf(row)).map(toNm);
+      const polygon = { outer, holes: [] };
+      if (outer.length < 3 || !area(polygon)) throw new Error('轮廓退化');
+      target.push(polygon);
+    } catch (error) {
+      complete = false;
+      warnings.push(`板框或开槽 ${String(row.PrimitiveId)} 无法换算：${(error as Error).message}`);
+    }
+  }
+  for (const row of rows(data.polylines ?? [], 'polylines'))
+    if (row.Layer === 11) contour(row, 'Polygon', outlines);
+  outlines.sort((a, b) => area(b) - area(a));
+  const outline = outlines.shift()?.outer;
+  for (const p of outlines) {
+    if (outline && p.outer.every((q) => pointInRing(q, outline) === 'inside')) cutouts.push(p);
+    else {
+      complete = false;
+      warnings.push('工程有多个板框或相交轮廓，无法确定内槽');
+    }
+  }
+  for (const row of [...rows(data.lines, 'lines'), ...rows(data.arcs ?? [], 'arcs')])
+    if (row.Layer === 11) {
+      complete = false;
+      warnings.push(`板框散段 ${idOf(row)} 无法换算为闭合轮廓`);
+    }
+  const drilled = new Map(expectedHoles({ ...data, freePads: [] }).map((hole) => [hole.id, hole]));
+  for (const pad of rows(data.freePads, 'freePads')) {
+    if (pad.Hole === null) continue;
+    try {
+      const [hole] = expectedHoles({ freePads: [pad], vias: [] });
+      if (hole) drilled.set(hole.id, hole);
+    } catch (error) {
+      complete = false;
+      warnings.push(`焊盘 ${idOf(pad)} 的孔无法换算：${(error as Error).message}`);
+    }
+  }
   const owners = new Map<string, ReferenceComponent>();
   const addPaste = footprintPaste(data.footprints, warnings);
   const components = rows(data.components, 'components').map((c): ReferenceComponent => {
@@ -182,9 +224,20 @@ export function buildReference(data: Row): DesignReference {
         to: copperLayers,
         label: `${ref || '（自由焊盘）'}.${number}`,
       });
-      if (shape && !hole.plated) {
+      if (!hole.plated) {
+        const angle = ((hole.angle ?? 0) * Math.PI) / 180;
+        const half = ((hole.slotLength ?? hole.diameter) - hole.diameter) / 2;
+        const end = (sign: number) => ({
+          x: hole.x + sign * half * Math.cos(angle),
+          y: hole.y + sign * half * Math.sin(angle),
+        });
+        cutouts.push(linePolygon({ start: end(-1), end: end(1), width: hole.diameter }));
+        if (!shape) continue;
         // 非金属化孔把铜钻掉。剩余环宽为零的是纯机械孔，没有电气意义。
-        const rest = difference([shape], [circle(hole, hole.diameter + 0.002)]);
+        const rest = difference(
+          [shape],
+          [linePolygon({ start: end(-1), end: end(1), width: hole.diameter + 0.002 })],
+        );
         shape = rest.sort((a, b) => area(b) - area(a))[0];
         if (!shape) continue;
       }
@@ -252,7 +305,9 @@ export function buildReference(data: Row): DesignReference {
     if (order.has(numeric(arc.Layer, 'Layer'))) addTrack(arc, arcLines(arc));
 
   const pourNets = new Map(rows(data.pours, 'pours').map((p) => [idOf(p), netOf(p)]));
-  for (const fill of withContourWidth(parsePoured(data.poured), data.pours)) {
+  if (data.poured === undefined && pourNets.size)
+    warnings.push('快照缺少覆铜填充，短路定位可能不完整');
+  for (const fill of withContourWidth(parsePoured(data.poured ?? []), data.pours)) {
     const layer = order.get(fill.layer);
     if (layer === undefined) throw new Error(`覆铜 ${fill.primitiveId} 不在叠层的铜层上`);
     copper.push({
@@ -262,6 +317,7 @@ export function buildReference(data: Row): DesignReference {
     });
   }
   for (const fill of rows(data.fills, 'fills')) {
+    if (fill.Layer === multiLayer && netOf(fill) === null) contour(fill, 'ComplexPolygon', cutouts);
     const layer = order.get(numeric(fill.Layer, 'Layer'));
     if (layer === undefined) continue;
     const source = record(fill.ComplexPolygon, 'ComplexPolygon').polygonSource;
@@ -271,5 +327,16 @@ export function buildReference(data: Row): DesignReference {
       polygons: union([{ outer: parsePolygonPath(source, idOf(fill)).map(toNm), holes: [] }]),
     });
   }
-  return { source: 'eda', components, copperLayers, pins, holes, copper, tracks, warnings };
+  return {
+    source: 'eda',
+    outline,
+    cutouts: complete && outline ? cutouts : undefined,
+    components,
+    copperLayers,
+    pins,
+    holes,
+    copper,
+    tracks,
+    warnings,
+  };
 }

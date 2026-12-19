@@ -1,6 +1,6 @@
 // 生产文件导出模板（只读，不调用任何 create/modify/delete/save）：
 // 导出生产文件、IPC-D-356A、两份网表，读取器件、焊盘、挖槽、板框、过孔、覆铜、叠层，文件转 base64 返回。
-// board 为板名，省略时取工程里的第一块板。
+// board 为板名，省略时取工程里的第一块板。扩展可用 pcbUuid 指定当前文档，strictFocus 检查激活结果。
 // 参数：{ board?: string, netlistTypes: string[], retryPcbNetlists?: boolean, withPreview: boolean, stepTimeoutMs?: number, only?: string[] }
 // 每一步单独限时：超时记为错误并继续下一步（被超时的调用不会被中断）。only 用于排查，只跑列出的步骤。
 const args = __CLI__.args || {};
@@ -9,7 +9,11 @@ if (!project) throw new Error('没有打开的工程');
 // 刚打开的工程，工程树要过几秒才就绪，此前读到的板子列表是空的。
 if (!(await eda.dmt_Project.waitForReady(project.uuid, 60000))) throw new Error('工程树未就绪');
 const boards = (await eda.dmt_Board.getAllBoardsInfo()) || [];
-const board = args.board ? boards.find((b) => b.name === args.board) : boards[0];
+const board = args.pcbUuid
+  ? boards.find((b) => b.pcb?.uuid === args.pcbUuid)
+  : args.board
+    ? boards.find((b) => b.name === args.board)
+    : boards[0];
 if (args.board && !board) throw new Error(`工程里没有板子 ${args.board}`);
 if (!board || !board.pcb || !board.schematic) throw new Error('Board 缺少原理图或 PCB');
 const errors = [];
@@ -83,7 +87,8 @@ if (!pcbTab) throw new Error('打开 PCB 失败');
 if (!(await eda.dmt_EditorControl.waitForDocumentReady(pcbUuid, 60000)))
   throw new Error('PCB 未就绪');
 // 工程里有多块板时，不激活就取不到后打开那块板的网表。
-await eda.dmt_EditorControl.activateDocument(pcbTab);
+const activated = await eda.dmt_EditorControl.activateDocument(pcbTab);
+if (args.strictFocus && !activated) throw new Error('无法激活 PCB');
 const md = eda.pcb_ManufactureData;
 const files = {};
 files.gerber = await attempt('gerber', async () => fileEntry(await md.getGerberFile()));
@@ -198,10 +203,13 @@ if (args.withPreview) {
 // 2. 原理图：先等画布一致，再导出原理图网表
 const page = (board.schematic.page || [])[0];
 const schNetlists = {};
-if (!page || !(await eda.dmt_EditorControl.openDocument(page.uuid))) {
+const schTab = page && (await eda.dmt_EditorControl.openDocument(page.uuid));
+if (!schTab) {
   errors.push({ key: 'schematic', message: '打不开原理图图页' });
 } else if (!(await eda.dmt_EditorControl.waitForDocumentReady(page.uuid, 60000))) {
   errors.push({ key: 'schematic', message: '原理图未就绪' });
+} else if (args.strictFocus && !(await eda.dmt_EditorControl.activateDocument(schTab))) {
+  errors.push({ key: 'schematic', message: '无法激活原理图' });
 } else {
   data.schConsistent = await attempt('schConsistent', async () => {
     const result = await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 });

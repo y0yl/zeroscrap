@@ -9,6 +9,10 @@ export interface DesignReference {
   components: ReferenceComponent[];
   /** IPC 不提供叠层，文件模式按生产包的铜层编号。 */
   copperLayers: number;
+  /** 工程板框外轮廓或 IPC 板边，槽孔另列。 */
+  outline?: Point[];
+  /** 板内挖槽和非金属化孔的实际切除形状。缺省表示未取得完整数据。 */
+  cutouts?: Polygon[];
   pins: ReferencePin[];
   holes: ReferenceHole[];
   /** 按网络给出的期望铜皮，用来定位桥接区域。没有时短路只能近似定位。 */

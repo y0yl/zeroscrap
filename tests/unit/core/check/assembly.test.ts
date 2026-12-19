@@ -384,7 +384,8 @@ describe('钢网开口', () => {
     input.package.paste.top = paste('');
     expect(findings(input, 'S1')).toHaveLength(3);
     delete input.package.paste.top;
-    expect(findings(input, 'S1')).toMatchObject([{ kind: 'missing_layer', layer: 'TOP' }]);
+    expect(findings(input, 'F1')).toMatchObject([{ kind: 'missing_layer', layer: 'GTP' }]);
+    expect(runChecks(input).checks.find((c) => c.code === 'S1')?.status).toBe('not_run');
   });
   it('同一焊盘分格开口合计覆盖，缩孔过多提示', () => {
     const input = fixture();

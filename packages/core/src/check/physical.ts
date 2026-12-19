@@ -135,7 +135,7 @@ export function buildPhysicalBoard(
   const nets = new UnionFind();
   const layers = copper.map(({ gerber, fileName }, index) => {
     const layer = index + 1;
-    const image = renderLayer(gerber, { ...options, fileName });
+    const image = renderLayer(gerber, { ...options, fileName, warnings });
     const clipped = intersection(image, [{ outer: profile.outer, holes: [] }]);
     const lost = totalArea(image) - totalArea(clipped);
     if (lost > 1e9) warnings.push(`${fileName} 有 ${(lost / 1e12).toFixed(3)} mm² 铜皮在板框之外`);

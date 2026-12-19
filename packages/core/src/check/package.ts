@@ -68,7 +68,9 @@ export interface ProductionPackage {
   copper: { fileName: string; gerber: GerberFile }[];
   paste: Partial<Record<'top' | 'bottom', { fileName: string; gerber: GerberFile }>>;
   drills: ExcellonFile[];
+  /** 缺板框时轮廓为空，outlineFile 为空字符串。 */
   profile: Polygon;
+  outline?: GerberFile;
   outlineFile: string;
   others: { fileName: string; gerber: GerberFile }[];
   /** 不认识的文件，没有解析。 */
@@ -91,12 +93,16 @@ export function loadPackage(
   const fail = (file: string, code: string, reason: string): never => {
     throw new ParseError({ file, code, reason });
   };
+  const seen = new Set<string>();
   for (const { name, bytes } of files) {
     const role = classifyFile(name);
     if (role.kind === 'ignored') {
       ignored.push(name);
       continue;
     }
+    const key = role.kind === 'other' ? extension(name) : name.split(/[\\/]/).at(-1)!.toUpperCase();
+    if (seen.has(key)) fail(name, 'DUPLICATE_LAYER', '生产文件重复');
+    seen.add(key);
     if (role.kind === 'drill') {
       const drill = parseExcellon(bytes, name);
       drills.push(drill);
@@ -121,21 +127,39 @@ export function loadPackage(
     }
   }
   copper.sort((a, b) => a.order - b.order);
-  if (copper[0]?.order !== 0) fail('生产包', 'MISSING_LAYER', '缺少顶层铜（.GTL）');
-  if (copper.at(-1)?.order !== Infinity) fail('生产包', 'MISSING_LAYER', '缺少底层铜（.GBL）');
-  for (const [i, { order }] of copper.slice(1, -1).entries())
-    if (order !== i + 1) fail('生产包', 'MISSING_LAYER', `内层文件不连续，缺少第 ${i + 1} 个内层`);
-  if (!outline) return fail('生产包', 'MISSING_LAYER', '缺少板框层（.GKO）');
-  if (!drills.length) fail('生产包', 'MISSING_LAYER', '缺少钻孔文件（.DRL）');
-  const { fileName, gerber } = outline;
+  if (!seen.size)
+    fail('生产包', 'MISSING_LAYER', '缺少顶层铜等生产数据，未识别到 Gerber 或钻孔文件');
   return {
     copper: copper.map(({ fileName, gerber }) => ({ fileName, gerber })),
     paste,
     drills,
-    profile: extractBoardProfile(gerber, { ...options, fileName }),
-    outlineFile: fileName,
+    profile: outline
+      ? extractBoardProfile(outline.gerber, { ...options, fileName: outline.fileName })
+      : { outer: [], holes: [] },
+    outline: outline?.gerber,
+    outlineFile: outline?.fileName ?? '',
     others,
     ignored,
     warnings,
   };
+}
+
+export function extension(name: string) {
+  const ext = name.slice(name.lastIndexOf('.') + 1).toUpperCase();
+  return /^G\d+$/.test(ext) ? 'G' + Number(ext.slice(1)) : ext;
+}
+
+export function layerFiles(pack: ProductionPackage) {
+  const files = new Map<string, ProductionPackage['copper'][number]>();
+  for (const file of [...pack.copper, ...pack.others]) files.set(extension(file.fileName), file);
+  if (pack.outline) files.set('GKO', { fileName: pack.outlineFile, gerber: pack.outline });
+  if (pack.paste.top) files.set('GTP', pack.paste.top);
+  if (pack.paste.bottom) files.set('GBP', pack.paste.bottom);
+  return files;
+}
+
+export function displayLayer(ext: string) {
+  if (ext === 'GTL') return 'TOP';
+  if (ext === 'GBL') return 'BOTTOM';
+  return /^G\d+$/.test(ext) ? 'IN' + ext.slice(1) : ext;
 }

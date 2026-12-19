@@ -1,5 +1,7 @@
-import { layerName } from '../check/reference.ts';
+import { displayLayer, layerFiles } from '../check/package.ts';
+import { plating, isCopper } from '../check/layers.ts';
 import type { CheckOutcome } from '../check/run.ts';
+import type { ClearanceMeasurement, DistanceReading } from '../check/clearance.ts';
 import type { CheckStatus, Finding, Severity } from '../check/findings.ts';
 import type { ProductionPackage } from '../check/package.ts';
 import { renderDrills } from '../geometry/drills.ts';
@@ -43,31 +45,107 @@ interface LayerView {
   place: (x: number, y: number) => { left: number; top: number };
 }
 
-function layerViews(pack: ProductionPackage): LayerView[] {
-  const drills = renderDrills(mergeDrillFiles(pack.drills), view);
-  return pack.copper.map(({ fileName, gerber }, i) => {
-    const name = layerName(i + 1, pack.copper.length);
-    const polygons = renderLayer(gerber, { ...view, fileName });
-    // 同一页里放多张图，图内引用的 ID 按层区分。
-    const svg = renderSvg([{ id: `copper-${name}`, kind: 'copper', polygons }], {
-      profile: pack.profile,
-      drills,
-      decimals: 3,
+function ruleLabel(m: ClearanceMeasurement) {
+  return `#${m.ruleIndex + 1} ${m.between.join(' 与 ')}`;
+}
+
+function pathId(m: ClearanceMeasurement) {
+  return `creepage-${m.ruleIndex}-${m.layer}`;
+}
+
+function pathMarks(layer: LayerView, result: CheckOutcome['clearance']) {
+  if (!result) return '';
+  return result.measurements
+    .map((m) => {
+      const start = m.creepage?.start;
+      if (m.layer !== layer.name || !start) return '';
+      const { left, top } = layer.place(start.x_mm, start.y_mm);
+      return `<button class="pin route" data-id="${esc(pathId(m))}" title="${esc(ruleLabel(m))} 爬电路径起点" style="left:${left}%;top:${top}%"></button>`;
     })
-      .replaceAll('zs-drill-mask', `zs-drill-mask-${name}`)
-      .replace(/width="[^"]*mm" height="[^"]*mm"/, '');
-    const box = /viewBox="0 0 (\S+) (\S+)"/.exec(svg);
-    const move = /translate\((\S+) (\S+)\)/.exec(svg);
-    if (!box || !move) throw new Error('SVG 缺少视图范围');
-    const [w, h] = [Number(box[1]), Number(box[2])];
-    const [dx, dy] = [Number(move[1]), Number(move[2])];
-    return {
-      name,
-      file: fileName,
-      svg,
-      place: (x, y) => ({ left: ((x + dx) / w) * 100, top: ((dy - y) / h) * 100 }),
-    };
+    .join('');
+}
+
+function distanceTable(result: CheckOutcome['clearance']) {
+  if (!result) return '';
+  function cells(limit?: number, reading?: DistanceReading) {
+    const actual = !reading
+      ? '—'
+      : reading.actualMm === null
+        ? '无同面路径'
+        : reading.actualMm.toFixed(6);
+    return `<td>${limit ?? '—'}</td><td class="${reading?.status === 'fail' ? 'fail' : ''}">${actual}</td>`;
+  }
+  const rows = result.measurements.map((m) => {
+    const rule = result.rules[m.ruleIndex]!;
+    const link = m.creepage?.start ? ` data-id="${esc(pathId(m))}"` : '';
+    return `<tr${link}><td>${esc(ruleLabel(m))}</td><td>${esc(m.layer)}</td>${cells(rule.clearanceMm, m.clearance)}${cells(rule.creepageMm, m.creepage)}<td class="${m.status}">${statusText[m.status]}${m.reason ? '，' + esc(m.reason) : ''}</td></tr>`;
   });
+  return `<h2>电气间隙与爬电距离（mm）</h2>
+<div class="scroll"><table><thead><tr><th>规则</th><th>板面</th><th>间隙要求</th><th>实测间隙</th><th>爬电要求</th><th>实测爬电</th><th>结论</th></tr></thead><tbody>
+${rows.join('\n')}
+</tbody></table></div>
+<p class="hint">点击有爬电实测值的行可定位到对应板面。青色折线表示爬电路径，青色圆圈标出起点。横线表示未配置或未测量。</p>`;
+}
+
+function layerViews(pack: ProductionPackage, { findings, clearance }: CheckOutcome): LayerView[] {
+  const invalid = new Set(
+    findings.filter((f) => f.code === 'F3' && f.kind !== 'declaration').map((f) => f.layer),
+  );
+  const drills = renderDrills(
+    mergeDrillFiles(pack.drills.filter((d) => !invalid.has(plating(d)))),
+    view,
+  );
+  const files = layerFiles(pack);
+  const names = new Set([...files.keys()].filter(isCopper).map(displayLayer));
+  for (const f of findings)
+    if (f.at && f.layer && (f.code === 'F4' || f.code === 'C3')) names.add(f.layer);
+  const byLayer = new Map([...files].map(([ext, file]) => [displayLayer(ext), file]));
+  return [...names]
+    .filter((name) => !invalid.has(name))
+    .map((name) => {
+      const file = byLayer.get(name);
+      const polygons = file ? renderLayer(file.gerber, { ...view, fileName: file.fileName }) : [];
+      const highlights = findings
+        .filter((f) => f.layer === name && f.code === 'F4')
+        .flatMap((f) => [f.region, ...(f.regions ?? [])])
+        .flatMap((r) =>
+          r
+            ? [
+                {
+                  minX: r.min.x_mm * 1e6,
+                  minY: r.min.y_mm * 1e6,
+                  maxX: r.max.x_mm * 1e6,
+                  maxY: r.max.y_mm * 1e6,
+                },
+              ]
+            : [],
+        );
+      const svg = renderSvg([{ id: 'layer-' + name, kind: 'copper', polygons }], {
+        profile: pack.outlineFile && !invalid.has('GKO') ? pack.profile : undefined,
+        drills,
+        highlights,
+        polylines: clearance?.measurements
+          .filter((m) => m.layer === name && m.creepage?.path.length)
+          .map((m) => ({
+            title: ruleLabel(m) + ' 爬电路径',
+            points: m.creepage!.path.map((p) => ({ x: p.x_mm * 1e6, y: p.y_mm * 1e6 })),
+          })),
+        decimals: 3,
+      })
+        .replaceAll('zs-drill-mask', `zs-drill-mask-${name}`)
+        .replace(/width="[^"]*mm" height="[^"]*mm"/, '');
+      const box = /viewBox="0 0 (\S+) (\S+)"/.exec(svg);
+      const move = /translate\((\S+) (\S+)\)/.exec(svg);
+      if (!box || !move) throw new Error('SVG 缺少视图范围');
+      const [w, h] = [Number(box[1]), Number(box[2])];
+      const [dx, dy] = [Number(move[1]), Number(move[2])];
+      return {
+        name,
+        file: file?.fileName ?? (name.startsWith('G') ? '文件缺失' : '钻孔'),
+        svg,
+        place: (x, y) => ({ left: ((x + dx) / w) * 100, top: ((dy - y) / h) * 100 }),
+      };
+    });
 }
 
 function marks(layer: LayerView, findings: readonly Finding[]): string {
@@ -115,6 +193,7 @@ tr[data-id]{cursor:pointer}tr[data-id]:hover,tr.on{background:color-mix(in srgb,
 .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid currentColor;background:transparent;padding:0;cursor:pointer;box-shadow:0 0 0 1.5px #fff}
 .pin.error{color:#e0192d}.pin.warning{color:#ffb020}.pin.info{color:#2f8de0;width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2px}
 .pin.on{outline:4px solid #ffe14d}
+.pin.route{width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #00efff;box-shadow:0 0 0 1px #123}
 .region{position:absolute;border:1.5px dashed #e0192d;pointer-events:none}
 ul{padding-left:20px}
 `;
@@ -139,12 +218,13 @@ export function renderHtmlReport({ title, meta, outcome, package: pack }: Report
   const ran = checks.filter((c) => c.status !== 'not_run').length;
   const errors = count('error');
   const summary = errors ? `发现 ${errors} 个错误` : `已执行的 ${ran} 项检查没有发现错误`;
-  const layers = layerViews(pack);
-  const first = findings.find((f) => f.layer !== null)?.layer ?? layers[0]!.name;
+  const layers = layerViews(pack, outcome);
+  const first =
+    findings.find((f) => f.at && layers.some((l) => l.name === f.layer))?.layer ?? layers[0]?.name;
   const rows = findings
     .map(
       (f) =>
-        `<tr data-id="${f.id}"><td class="n">${f.id}</td><td class="n ${f.severity}">${severityText[f.severity]}</td><td class="n">${f.layer ?? '—'}</td><td class="n">${position(f)}</td><td class="m">${esc(f.message)}<div class="hint">${esc(f.hint)}</div></td><td>${esc(f.nets.join('、'))}</td><td>${esc(f.refs.join('、'))}</td></tr>`,
+        `<tr data-id="${f.id}"><td class="n">${f.id}</td><td class="n ${f.severity}">${severityText[f.severity]}</td><td class="n">${esc(f.layer ?? '—')}</td><td class="n">${position(f)}</td><td class="m">${esc(f.message)}<div class="hint">${esc(f.hint)}</div></td><td>${esc(f.nets.join('、'))}</td><td>${esc(f.refs.join('、'))}</td></tr>`,
     )
     .join('\n');
   return `<!doctype html>
@@ -168,10 +248,11 @@ ${rows}
 </tbody></table></div>`
     : '<p>没有发现问题。</p>'
 }
-<h2>铜层</h2>
+${distanceTable(outcome.clearance)}
+<h2>铜层与差异区域</h2>
 <div class="tabs">${layers.map((l) => `<button data-layer="${l.name}" aria-pressed="${l.name === first}">${l.name}</button>`).join('')}</div>
-${layers.map((l) => `<div class="board" data-layer="${l.name}"${l.name === first ? '' : ' hidden'}>${l.svg}${marks(l, findings)}</div>`).join('\n')}
-<p class="hint">各层都从顶面方向看。图形由生产文件重建：${esc(layers.map((l) => `${l.name} ${l.file}`).join('，'))}。</p>
+${layers.map((l) => `<div class="board" data-layer="${l.name}"${l.name === first ? '' : ' hidden'}>${l.svg}${pathMarks(l, outcome.clearance)}${marks(l, findings)}</div>`).join('\n')}
+<p class="hint">各层都从顶面方向看。红框标识差异区域，坐标异常的图层不绘制。图形由生产文件重建：${esc(layers.map((l) => `${l.name} ${l.file}`).join('，'))}。</p>
 <h2>检查项</h2>
 <div class="scroll"><table><thead><tr><th>代码</th><th>检查</th><th>结论</th><th>错误</th><th>警告</th><th>提示</th><th>备注</th></tr></thead><tbody>
 ${checks

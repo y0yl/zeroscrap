@@ -81,15 +81,15 @@ export interface EdaSession {
 /** packages/eda/scripts/ 里的固定模板（编辑器内只执行这些代码，数据通过参数传入）。 */
 const TEMPLATE_NAMES = [
   'project-info',
+  'export-production',
+  'blob-chunk',
   // M0 spike（scripts/spike-eda.ts）；build-* 和 create-* 只写专用草稿工程 ZeroScrap-Scratch
   'spike/projects-paths',
   'spike/lib-probe',
   'spike/create-scratch-project',
   'spike/build-schematic',
   'spike/build-pcb',
-  'export-production',
   'spike/blob-probe',
-  'spike/blob-chunk',
   'spike/size-probe',
   // 语料生成与故障注入，只写 ZeroScrap-Scratch 里名字以 ZS- 开头的板
   'corpus/build-schematic',

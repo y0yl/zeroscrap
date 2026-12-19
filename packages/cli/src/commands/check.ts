@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import {
   CORE_VERSION,
   loadPackage,
+  unzipPackage,
   parseIpcD356,
   referenceFromIpc356,
   parseJlcedaNetlist,
@@ -63,7 +64,10 @@ export function checkExport(
   lap('标准答案');
   const pack = loadPackage(files ?? input.files);
   lap('解析');
+  const current = files ? loadPackage(input.files) : undefined;
+  if (current) lap('解析工程导出');
   const outcome = runChecks({
+    current,
     package: pack,
     reference: input.reference,
     pickAndPlace: input.pickAndPlace,
@@ -72,6 +76,10 @@ export function checkExport(
     options,
   });
   lap('核验');
+  if (outcome.freshnessMs !== undefined) {
+    timings.F4 = Math.round(outcome.freshnessMs);
+    timings['核验'] = timings['核验']! - timings.F4;
+  }
   return { outcome, package: pack, timings };
 }
 
@@ -131,6 +139,7 @@ function exportedInputs(source: ProductionExport, includeProduction: boolean) {
   const { gerber, pnpCsv, bomCsv, pcbNetlistFile } = source.files;
   const files = [pcbNetlistFile, source.schNetlists.JLCEDA];
   if (includeProduction) files.push(gerber, pnpCsv, bomCsv);
+  else if (gerber) files.push({ ...gerber, name: '工程当场导出/' + gerber.name });
   return files.flatMap((f) =>
     f ? [fingerprint({ name: f.name, bytes: fileBytes(f, f.name) })] : [],
   );
@@ -161,6 +170,7 @@ export async function writeReport(
     ...extra,
     timingsMs: run.timings,
     checks: run.outcome.checks,
+    clearance: run.outcome.clearance,
     findings: run.outcome.findings,
     stats: run.outcome.stats,
     warnings: run.outcome.warnings,
@@ -326,12 +336,24 @@ export async function runCheck(request: Request, getProject: ExportProject = exp
     else {
       const ipc = await readInput(ipc356!);
       inputs.push(fingerprint(ipc));
-      standard = { reference: referenceFromIpc356(parseIpcD356(ipc.bytes, ipc.name), pack) };
+      standard = {
+        reference: referenceFromIpc356(
+          parseIpcD356(ipc.bytes, ipc.name),
+          pack,
+          options.copperLayers,
+        ),
+      };
     }
+    const current = source
+      ? loadPackage(
+          unzipPackage(fileBytes(source.files.gerber, 'Gerber 压缩包'), source.files.gerber!.name),
+        )
+      : undefined;
     const ready = performance.now();
     const outcome = runChecks({
       package: pack,
       ...standard,
+      current,
       pickAndPlace: production.pickAndPlace,
       bom: production.bom,
       options,
@@ -343,7 +365,8 @@ export async function runCheck(request: Request, getProject: ExportProject = exp
       timings: {
         解析: Math.round(parsed - start),
         标准答案: Math.round(ready - exported),
-        核验: Math.round(performance.now() - ready),
+        核验: Math.round(performance.now() - ready - (outcome.freshnessMs ?? 0)),
+        ...(current && { F4: Math.round(outcome.freshnessMs!) }),
       },
     };
   } else run = checkExport(source!, options);

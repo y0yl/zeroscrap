@@ -1,40 +1,20 @@
-import {
-  parseBom,
-  parsePickAndPlace,
-  parseJlcedaNetlist,
-  unzipPackage,
-  type DesignReference,
-  type Netlist,
-  type PackageFile,
-} from '@zeroscrap/core';
-
+import { readBlobChunks } from './blob-chunks.ts';
 import type { EdaClient } from './client.ts';
 import type { EdaEnvelope } from './envelope.ts';
-import { buildReference } from './reference.ts';
-
-export interface ExportedFile {
-  name: string;
-  type: string;
-  size: number;
-  base64: string;
-}
-
-/** export-production 模板的返回值（只列用到的字段）。 */
-export interface ProductionExport {
-  editorVersion: string;
-  project: { uuid: string; name: string; friendlyName: string };
-  board: { name: string; pcbUuid: string; schUuid: string };
-  files: Record<string, ExportedFile | null>;
-  schNetlists: Record<string, ExportedFile | null>;
-  data: Record<string, unknown>;
-  timings: Record<string, number>;
-  errors: { key: string; message: string }[];
-}
-
-/** EDA 没有响应、导出失败等问题。调用方据此返回退出码 3。 */
-export class EdaError extends Error {
-  override name = 'EdaError';
-}
+import {
+  EdaError,
+  liveInput as convert,
+  validateExport,
+  type ProductionExport,
+  type ExportedFile,
+  type LiveInput,
+} from './production.ts';
+export {
+  EdaError,
+  type ProductionExport,
+  type ExportedFile,
+  type LiveInput,
+} from './production.ts';
 
 export function unwrap<T>(envelope: EdaEnvelope<T>, what: string): T {
   if (!envelope.ok)
@@ -76,26 +56,36 @@ export async function exportProduction(
   sessionId: string,
   board?: string,
 ): Promise<ProductionExport> {
-  const result = unwrap(
-    await client.invokeTemplate<ProductionExport>(
-      sessionId,
-      'export-production',
-      { ...(board !== undefined && { board }), netlistTypes: ['JLCEDA'], withPreview: false },
-      300_000,
-    ),
-    '导出生产文件',
-  );
-  // 4.1.128 在同一会话里切换过板子后，pcb_Net.getNetlist 可能一直返回空。
-  // 生产数据里的 PCB_Netlist.enet 内容相同且稳定，核验用的是后者，所以不因前者失败而中止。
-  // 缺少封装源码时，由钢网核验单独记录无法判断的焊盘。
-  const fatal = result.errors.filter(
-    (e) => e.key !== 'pcbNetlist.JLCEDA' && !e.key.startsWith('footprints.'),
-  );
-  if (fatal.length)
-    throw new EdaError(`导出不完整：${fatal.map((e) => `${e.key} ${e.message}`).join('；')}`);
-  if (board !== undefined && result.board.name !== board)
-    throw new EdaError(`要导出 ${board}，实际得到 ${result.board.name}`);
-  return result;
+  let result: ProductionExport;
+  try {
+    const transfer = await readBlobChunks(client, sessionId, async (blobKey) => {
+      const value = unwrap(
+        await client.invokeTemplate<ProductionExport | number>(
+          sessionId,
+          'export-production',
+          {
+            blobKey,
+            ...(board !== undefined && { board }),
+            netlistTypes: ['JLCEDA'],
+            withPreview: false,
+          },
+          300_000,
+        ),
+        '导出生产文件',
+      );
+      return typeof value === 'number' ? value : { inline: value };
+    });
+    result = Buffer.isBuffer(transfer)
+      ? (JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(transfer)) as ProductionExport)
+      : transfer;
+  } catch (error) {
+    if (error instanceof EdaError) throw error;
+    throw new EdaError(
+      `导出生产文件传输失败：${error instanceof Error ? error.message : String(error)}`,
+      { cause: error },
+    );
+  }
+  return validateExport(result, board);
 }
 
 export function fileBytes(file: ExportedFile | null | undefined, what: string): Uint8Array {
@@ -103,29 +93,6 @@ export function fileBytes(file: ExportedFile | null | undefined, what: string): 
   return Buffer.from(file.base64, 'base64');
 }
 
-export interface LiveInput {
-  files: PackageFile[];
-  reference: DesignReference;
-  pickAndPlace?: ReturnType<typeof parsePickAndPlace>;
-  bom?: ReturnType<typeof parseBom>;
-  netlists: { schematic: Netlist; pcb: Netlist };
-}
-
-/** 把一次导出整理成核验引擎的输入：被检文件来自导出，标准答案来自图元和网表。 */
 export function liveInput(result: ProductionExport): LiveInput {
-  const { gerber, pcbNetlistFile, pnpCsv, bomCsv } = result.files;
-  const text = (file: ExportedFile | null | undefined, what: string) =>
-    new TextDecoder('utf-8', { fatal: true }).decode(fileBytes(file, what));
-  const reference = buildReference(result.data);
-  const netlists = {
-    schematic: parseJlcedaNetlist(text(result.schNetlists.JLCEDA, '原理图网表'), '原理图网表'),
-    pcb: parseJlcedaNetlist(text(pcbNetlistFile, 'PCB 网表'), 'PCB 网表'),
-  };
-  return {
-    files: unzipPackage(fileBytes(gerber, 'Gerber 压缩包'), gerber!.name),
-    reference,
-    ...(pnpCsv && { pickAndPlace: parsePickAndPlace(fileBytes(pnpCsv, '坐标文件'), pnpCsv.name) }),
-    ...(bomCsv && { bom: parseBom(fileBytes(bomCsv, 'BOM'), bomCsv.name) }),
-    netlists,
-  };
+  return convert(result, fileBytes);
 }

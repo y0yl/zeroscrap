@@ -72,9 +72,22 @@ function clip(
   return result;
 }
 
-/** §4.10.3 仅供已校验的单个切入轮廓使用。 */
+/** §4.10.3 单个轮廓独立成像。 */
 export function fillContour(ring: Ring): Polygon[] {
   return clip(ClipType.Union, [oriented(ring, true)], [], FillRule.EvenOdd);
+}
+
+/** 奇偶图像只用于求异或，不必为大面积铺铜的每个孔再建立一次包含树。 */
+export function compareContourFills(ring: Ring) {
+  const source = [oriented(ring, true)];
+  const nonZero = clip(ClipType.Union, source);
+  const engine = new Clipper64();
+  engine.addSubject(source);
+  const evenOdd: Ring[] = [];
+  if (!engine.execute(ClipType.Union, FillRule.EvenOdd, evenOdd))
+    throw new Error('多边形布尔运算失败');
+  const delta = clip(ClipType.Xor, paths(nonZero), evenOdd, FillRule.EvenOdd);
+  return { nonZero, delta };
 }
 
 export function difference(subject: Polygon[], cutters: Polygon[]): Polygon[] {

@@ -22,7 +22,7 @@ describe('连通性核验：干净样本', () => {
     expect(findings).toEqual([]);
     expect(stats).toMatchObject({ pins: 4, platedHoles: 1 });
     expect(stats.islands).toHaveLength(layers);
-    for (const code of ['F2', 'N1', 'N2', 'N3', 'N5'])
+    for (const code of ['F1', 'F2', 'N1', 'N2', 'N3', 'N5'])
       expect(checks.find((c) => c.code === code)?.status).toBe('pass');
   });
 
@@ -30,7 +30,7 @@ describe('连通性核验：干净样本', () => {
     const { checks } = check(sample());
     const pending = checks.filter((c) => c.status === 'not_run');
     expect(pending.map((c) => c.code)).toEqual(
-      expect.arrayContaining(['F1', 'F4', 'A1', 'B1', 'S1', 'C2', 'M1', 'N4']),
+      expect.arrayContaining(['F4', 'A1', 'B1', 'S1', 'C2', 'M1', 'N4']),
     );
     for (const c of pending) expect(c.reason).toBeTruthy();
     expect(new Set(checks.map((c) => c.code)).size).toBe(24);
@@ -51,6 +51,8 @@ describe('N1 断路', () => {
 
   it.each([2, 4])('%i 层板缺过孔，定位到孔心', (layers) => {
     const made = sample(layers);
+    // 仍保留另一处过孔，区分单孔缺失与整类钻孔数据缺失。
+    made.vias.push({ net: 'A', x: 10, y: 10, d: 0.6, hole: 0.3 });
     const files = filesOf(made);
     const drill = files.find((f) => f.name === 'pth.DRL')!;
     const text = new TextDecoder().decode(drill.bytes).replace('X15.000Y10.000\n', '');

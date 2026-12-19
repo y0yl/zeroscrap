@@ -12,7 +12,7 @@ function mockTransfer(input: Buffer) {
   const client: Pick<EdaClient, 'invokeTemplate'> = {
     invokeTemplate<T>(sessionId: string, template: string, args?: Record<string, unknown>) {
       expect(sessionId).toBe('test');
-      expect(template).toBe('spike/blob-chunk');
+      expect(template).toBe('blob-chunk');
       expect(args?.key).toMatch(/^ZeroScrap_/);
       expect(args?.key).toBe(stage.mock.calls[0]?.[0]);
       const value = args?.release ? release() : read(Number(args?.offset), Number(args?.length));

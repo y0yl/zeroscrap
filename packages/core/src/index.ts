@@ -71,3 +71,4 @@ export { renderHtmlReport } from './report/html.ts';
 export type { ReportInput } from './report/html.ts';
 export { runChecks } from './check/run.ts';
 export type { CheckInput, CheckOutcome } from './check/run.ts';
+export type * from './check/clearance.ts';

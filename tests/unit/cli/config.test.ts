@@ -4,12 +4,26 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
 import { main } from '@zeroscrap/cli';
-import { applyFlags, parseConfig } from '../../../packages/cli/src/config.ts';
+import { applyFlags, loadConfig, parseConfig } from '../../../packages/cli/src/config.ts';
 
 describe('核验配置', () => {
+  it('示例配置包含可用的网络分组、槽宽和双项要求', async () => {
+    const config = await loadConfig('zeroscrap.example.yaml');
+    expect(config.options.clearance).toEqual({
+      groups: { HV: ['L', 'N'], SELV: ['GND', '3V3'] },
+      slotWidthMm: 1,
+      rules: [{ between: ['HV', 'SELV'], clearanceMm: 2, creepageMm: 3 }],
+    });
+  });
+  const prefix = 'clearance:\n  groups: { a: [A], b: [B] }\n  slotWidthMm: 0\n  rules:\n';
+  it('允许单项要求，零值保留', () => {
+    const config = parseConfig(prefix + '    - between: [a, b]\n      creepageMm: 0', 'a.yaml');
+    expect(config.options.clearance?.rules).toEqual([{ between: ['a', 'b'], creepageMm: 0 }]);
+  });
   it('保留全部配置，命令行只替换已指定的字段', () => {
     const { options, severityOverrides } = parseConfig(
-      `positionToleranceMm: 0
+      `copperLayers: 4
+positionToleranceMm: 0
 angleToleranceDeg: 1
 stencilThicknessMm: 0.1
 minAreaRatio: 0.66
@@ -21,6 +35,7 @@ severityOverrides: { N1: info, S3: error, N2: warn }`,
       'rules.yaml',
     );
     expect(options).toEqual({
+      copperLayers: 4,
       positionToleranceMm: 0,
       angleToleranceDeg: 1,
       stencilThicknessMm: 0.1,
@@ -51,6 +66,20 @@ severityOverrides: { N1: info, S3: error, N2: warn }`,
     });
   });
   it.each([
+    ['clearance:\n  groups: {a: []}', 2, '分组不能为空'],
+    ['clearance:\n  groups: {a: [1]}', 2, '非空字符串'],
+    ['clearance:\n  groups: {}\n  rules: []', 2, 'slotWidthMm'],
+    ['clearance:\n  groups: {}\n  slotWidthMm: -1', 3, '非负数'],
+    ['clearance:\n  slots: 1', 2, '未知配置键'],
+    [prefix + '    - between: [a]', 5, '两个不同'],
+    [prefix + '    - between: [a, c]', 5, '分组不存在'],
+    [prefix + '    - between: [a, b]', 5, 'clearanceMm'],
+    [prefix + '    - clearanceMm: 1', 5, 'between'],
+    [prefix + '    - between: [a, b]\n      creepageMm: .inf', 6, '非负数'],
+    [prefix + '    - between: [a, b]\n      clearanceMm: "2"', 6, '非负数'],
+    [prefix + '    - between: [a, b]\n      typo: 1', 6, '未知配置键'],
+    ['copperLayers: 0', 1, '正整数'],
+    ['copperLayers: 2.5', 1, '正整数'],
     ['bad: false', 1, '未知配置键'],
     ['# comment\npositionToleranceMm: "0.01"', 2, '非负数'],
     ['minAreaRatio: .nan', 1, '非负数'],

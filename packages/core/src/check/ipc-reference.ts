@@ -17,9 +17,16 @@ function padShape(p: IpcTestPoint, at: Point, unit: IpcD356File['angleUnit']): P
   return { outer: [place(-dx, -dy), place(dx, -dy), place(dx, dy), place(-dx, dy)], holes: [] };
 }
 
-/** docs/formats.md §5。层数只来自生产包，IPC 不提供覆铜、器件原点和贴装属性。 */
-export function referenceFromIpc356(ipc: IpcD356File, pack: ProductionPackage): DesignReference {
-  const copperLayers = pack.copper.length;
+/** docs/formats.md §5。层数取配置或生产包，IPC 不提供覆铜、器件原点和贴装属性。 */
+export function referenceFromIpc356(
+  ipc: IpcD356File,
+  pack: ProductionPackage,
+  configured?: number,
+): DesignReference {
+  // 缺层时不把内层压缩成底层，也不按未验证的层数分配任意大小的数组。
+  const inner = pack.copper.map((c) => Number(/\.G(\d+)$/i.exec(c.fileName)?.[1] ?? 0));
+  const inferred = inner.reduce((n, i) => (i <= 1024 ? Math.max(n, i + 2) : n), 2);
+  const copperLayers = configured && configured <= 1024 ? configured : inferred;
   const every = Array.from({ length: copperLayers }, (_, i) => i + 1);
   const warnings = [...ipc.warnings];
   const pins: ReferencePin[] = [];
@@ -70,6 +77,7 @@ export function referenceFromIpc356(ipc: IpcD356File, pack: ProductionPackage): 
   }
   return {
     source: 'ipc356',
+    outline: ipc.outlines.flatMap((path) => path.points.map((p) => ({ x: p.xNm, y: p.yNm }))),
     copperLayers,
     pins,
     holes,
