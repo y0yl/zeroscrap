@@ -1,0 +1,14 @@
+{
+  "name": "@zeroscrap/eda",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板的嘉立创EDA（lceda-pro）适配层：调用 CLI、导出生产文件、取标准答案、跳转与高亮",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@zeroscrap/core": "*"
+  }
+}

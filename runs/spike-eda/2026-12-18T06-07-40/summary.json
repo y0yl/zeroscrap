@@ -1,0 +1,574 @@
+{
+  "startedAt": "2026-12-18T11:07:40.054Z",
+  "cli": "C:/Program Files/lceda-pro/lceda-pro.exe",
+  "doctor": {
+    "endpoint": "JLCEDAProbc3d5353",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": null
+  },
+  "mode": {
+    "mode": "HALF_OFFLINE"
+  },
+  "scratch": {
+    "path": "%USERPROFILE%/Documents/LCEDA-Pro/projects/ZeroScrap-Scratch/ZeroScrap-Scratch.eprj3",
+    "created": false
+  },
+  "zsDoctorExitCode": 0,
+  "exportWallMs": 3986,
+  "export": {
+    "editorVersion": "4.1.128",
+    "project": {
+      "uuid": "8637c83e6ed39507f5a72d2ff0638ae223f08a125af08c68e20c6b9c5f11929b",
+      "name": "/ZeroScrap-Scratch",
+      "friendlyName": "ZeroScrap-Scratch"
+    },
+    "board": {
+      "name": "Board1",
+      "pcbUuid": "32f77bcd8e97c2ee",
+      "schUuid": "bdb7879490755fb6",
+      "pageUuid": "55cfa13a70ea7ec0"
+    },
+    "timings": {
+      "gerber": 341,
+      "pnpCsv": 3,
+      "pnpXlsx": 16,
+      "bomCsv": 12,
+      "bomXlsx": 14,
+      "ipcD356a": 5,
+      "pcbNetlistFile": 199,
+      "pcbNetlist.JLCEDA": 187,
+      "pcbNetlist.Allegro": 192,
+      "pcbNetlist.PADS": 359,
+      "pcbNetlist.Protel2": 204,
+      "pcbNetlist.DISA": 193,
+      "components": 3,
+      "freePads": 0,
+      "fills": 1,
+      "polylines": 0,
+      "vias": 0,
+      "lines": 0,
+      "pours": 1,
+      "netNames": 0,
+      "stackup": 0,
+      "layers": 1,
+      "pcbPreview": 1034,
+      "schConsistent": 194,
+      "schNetlist.JLCEDA": 6,
+      "schNetlist.EasyEDA": 3,
+      "schNetlist.Allegro": 2,
+      "schNetlist.PADS": 2,
+      "schNetlist.Protel2": 2,
+      "schNetlist.DISA": 2,
+      "schNetlist.DSNET": 2
+    },
+    "skipped": [
+      {
+        "key": "pcbNetlist.EasyEDA",
+        "reason": "4.1.128 上 pcb_Net.getNetlist 两次超过 30 秒未返回"
+      },
+      {
+        "key": "pcbNetlist.DSNET",
+        "reason": "4.1.128 上 pcb_Net.getNetlist 两次超过 30 秒未返回"
+      }
+    ],
+    "errors": []
+  },
+  "gerberEntries": [
+    {
+      "name": "Gerber_TopLayer.GTL",
+      "size": 1710,
+      "method": 8
+    },
+    {
+      "name": "Gerber_BottomLayer.GBL",
+      "size": 7662,
+      "method": 8
+    },
+    {
+      "name": "Gerber_TopSilkscreenLayer.GTO",
+      "size": 3963,
+      "method": 8
+    },
+    {
+      "name": "Gerber_BottomSilkscreenLayer.GBO",
+      "size": 631,
+      "method": 8
+    },
+    {
+      "name": "Gerber_TopSolderMaskLayer.GTS",
+      "size": 1426,
+      "method": 8
+    },
+    {
+      "name": "Gerber_BottomSolderMaskLayer.GBS",
+      "size": 1086,
+      "method": 8
+    },
+    {
+      "name": "Gerber_TopPasteMaskLayer.GTP",
+      "size": 1447,
+      "method": 8
+    },
+    {
+      "name": "Gerber_BoardOutlineLayer.GKO",
+      "size": 1104,
+      "method": 8
+    },
+    {
+      "name": "Gerber_DocumentLayer.GDL",
+      "size": 1110,
+      "method": 8
+    },
+    {
+      "name": "Gerber_DrillDrawingLayer.GDD",
+      "size": 85590,
+      "method": 8
+    },
+    {
+      "name": "Drill_PTH_Through.DRL",
+      "size": 362,
+      "method": 8
+    },
+    {
+      "name": "Drill_NPTH_Through.DRL",
+      "size": 214,
+      "method": 8
+    },
+    {
+      "name": "Drill_PTH_Through_Via.DRL",
+      "size": 220,
+      "method": 8
+    },
+    {
+      "name": "FlyingProbeTesting.json",
+      "size": 1588,
+      "method": 8
+    },
+    {
+      "name": "PCB下单必读.txt",
+      "size": 94,
+      "method": 8
+    }
+  ],
+  "sizeProbe": {
+    "ok": true,
+    "ascii": {
+      "maxSuccessLength": 8388606,
+      "minFailureLength": 8388607
+    },
+    "nonAscii": {
+      "chinese": 2796202,
+      "maxSuccessLength": 2796202,
+      "minFailureLength": 2796203,
+      "maxSuccessUtf8Bytes": 8388606,
+      "minFailureUtf8Bytes": 8388607,
+      "corruption": {
+        "corrupted": true,
+        "damagedChinese": 86,
+        "replacementCharacters": 215,
+        "firstMismatchIndex0": 21836
+      }
+    },
+    "unit": "utf8-bytes",
+    "countsJsonEscapes": true,
+    "attempts": [
+      {
+        "length": 8388608,
+        "chinese": 0,
+        "quote": false,
+        "utf8Bytes": 8388608,
+        "jsonUtf8Bytes": 8388610,
+        "ms": 626,
+        "ok": false,
+        "error": {
+          "code": "RESULT_TOO_LARGE",
+          "message": "result exceeds 8388608 bytes"
+        }
+      },
+      {
+        "length": 8388607,
+        "chinese": 0,
+        "quote": false,
+        "utf8Bytes": 8388607,
+        "jsonUtf8Bytes": 8388609,
+        "ms": 626,
+        "ok": false,
+        "error": {
+          "code": "RESULT_TOO_LARGE",
+          "message": "result exceeds 8388608 bytes"
+        }
+      },
+      {
+        "length": 8388605,
+        "chinese": 0,
+        "quote": false,
+        "utf8Bytes": 8388605,
+        "jsonUtf8Bytes": 8388607,
+        "ms": 870,
+        "ok": true,
+        "returnedLength": 8388605
+      },
+      {
+        "length": 8388606,
+        "chinese": 0,
+        "quote": false,
+        "utf8Bytes": 8388606,
+        "jsonUtf8Bytes": 8388608,
+        "ms": 821,
+        "ok": true,
+        "returnedLength": 8388606
+      },
+      {
+        "length": 8388606,
+        "chinese": 0,
+        "quote": true,
+        "utf8Bytes": 8388606,
+        "jsonUtf8Bytes": 8388609,
+        "ms": 628,
+        "ok": false,
+        "error": {
+          "code": "RESULT_TOO_LARGE",
+          "message": "result exceeds 8388608 bytes"
+        }
+      },
+      {
+        "length": 2796202,
+        "chinese": 2796202,
+        "quote": false,
+        "utf8Bytes": 8388606,
+        "jsonUtf8Bytes": 8388608,
+        "ms": 869,
+        "ok": true,
+        "returnedLength": 2796331,
+        "corruption": {
+          "corrupted": true,
+          "damagedChinese": 86,
+          "replacementCharacters": 215,
+          "firstMismatchIndex0": 21836
+        }
+      },
+      {
+        "length": 2796203,
+        "chinese": 2796202,
+        "quote": false,
+        "utf8Bytes": 8388607,
+        "jsonUtf8Bytes": 8388609,
+        "ms": 605,
+        "ok": false,
+        "error": {
+          "code": "RESULT_TOO_LARGE",
+          "message": "result exceeds 8388608 bytes"
+        }
+      }
+    ]
+  },
+  "wrappedProbe": {
+    "length": 1000000,
+    "chinese": 1000000,
+    "quote": false,
+    "ms": 702,
+    "returnedLength": 1000000,
+    "corruption": {
+      "corrupted": false,
+      "damagedChinese": 0,
+      "replacementCharacters": 0,
+      "firstMismatchIndex0": null
+    },
+    "ok": true
+  },
+  "chunkProbe": {
+    "chunkBytes": 4194304,
+    "expectedBytes": 20971520,
+    "expectedSha256": "2fcf4eafeb7b8cb5c85b01c9c5cdcc1f6e92d1ff9ec90b94f3ae8eff180d53d5",
+    "retained": true,
+    "actualBytes": 20971520,
+    "actualSha256": "2fcf4eafeb7b8cb5c85b01c9c5cdcc1f6e92d1ff9ec90b94f3ae8eff180d53d5",
+    "ok": true
+  },
+  "ok": true,
+  "failures": [],
+  "closedSessions": [
+    "69f344e7-f59c-483c-84a0-c2d787d497b7",
+    "d90b3786-a31f-48af-9508-015cf21b4136"
+  ],
+  "finishedAt": "2026-12-18T11:08:17.176Z",
+  "files": [
+    {
+      "key": "build",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/build.json",
+      "bytes": 7766,
+      "sha256": "328c2987e21a80b6d7dd38937d88bf7f9d2509abe65e97bcf24c0dbe6666db9f"
+    },
+    {
+      "key": "zsDoctor",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/zs-doctor.json",
+      "bytes": 1704,
+      "sha256": "c60523eac8dbd63e0f7f1358ff884d54dbfe32ccf43e187f7ed23abcfd653a80"
+    },
+    {
+      "key": "gerber",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber--Gerber_PCB1_2026-12-18.zip",
+      "bytes": 29193,
+      "sha256": "61da4eca72e7e3ecc0fc13625297be3729f09c1d64d2925b12626317861eeebb",
+      "originalName": "Gerber_PCB1_2026-12-18.zip",
+      "type": "application/zip"
+    },
+    {
+      "key": "gerber:Gerber_TopLayer.GTL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_TopLayer.GTL",
+      "bytes": 1710,
+      "sha256": "551a54700e3cefec3a98312a315978616605415fd41da19f9a272b06c376c2bc",
+      "originalName": "Gerber_TopLayer.GTL"
+    },
+    {
+      "key": "gerber:Gerber_BottomLayer.GBL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_BottomLayer.GBL",
+      "bytes": 7662,
+      "sha256": "0a17f362608276a1017c0731c96232f4c0192bd4dfa020a9692c0c9c91fbfac7",
+      "originalName": "Gerber_BottomLayer.GBL"
+    },
+    {
+      "key": "gerber:Gerber_TopSilkscreenLayer.GTO",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_TopSilkscreenLayer.GTO",
+      "bytes": 3963,
+      "sha256": "429cdb22f82ff09d15f4d8cbd7bd37284b13d57008486fc946d69ef984b4da84",
+      "originalName": "Gerber_TopSilkscreenLayer.GTO"
+    },
+    {
+      "key": "gerber:Gerber_BottomSilkscreenLayer.GBO",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_BottomSilkscreenLayer.GBO",
+      "bytes": 631,
+      "sha256": "50c2b918f6556d9b47014c5ac8a3f6b5103f63f7cabe5f270b6e513bbd7fcffe",
+      "originalName": "Gerber_BottomSilkscreenLayer.GBO"
+    },
+    {
+      "key": "gerber:Gerber_TopSolderMaskLayer.GTS",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_TopSolderMaskLayer.GTS",
+      "bytes": 1426,
+      "sha256": "3cac8404a8015b06c90d46f711afbe2f806485f950103b3797e444ba4a2792f6",
+      "originalName": "Gerber_TopSolderMaskLayer.GTS"
+    },
+    {
+      "key": "gerber:Gerber_BottomSolderMaskLayer.GBS",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_BottomSolderMaskLayer.GBS",
+      "bytes": 1086,
+      "sha256": "1105b44092d6fb1e20d0118f184b4ea0395bdf7025b66cec477c695a0aca7a84",
+      "originalName": "Gerber_BottomSolderMaskLayer.GBS"
+    },
+    {
+      "key": "gerber:Gerber_TopPasteMaskLayer.GTP",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_TopPasteMaskLayer.GTP",
+      "bytes": 1447,
+      "sha256": "947c59cddc2a0c89e23bfec04de8624835d27b763df99a56b389e1fed511d30a",
+      "originalName": "Gerber_TopPasteMaskLayer.GTP"
+    },
+    {
+      "key": "gerber:Gerber_BoardOutlineLayer.GKO",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_BoardOutlineLayer.GKO",
+      "bytes": 1104,
+      "sha256": "fc03456543bbe0a32221fdc65cb743a200218c5629bbea591d3fe647930c0347",
+      "originalName": "Gerber_BoardOutlineLayer.GKO"
+    },
+    {
+      "key": "gerber:Gerber_DocumentLayer.GDL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_DocumentLayer.GDL",
+      "bytes": 1110,
+      "sha256": "0c93093510fbfe00fdb364951b3864d008fbadbe1513e61abac4d99a91030fda",
+      "originalName": "Gerber_DocumentLayer.GDL"
+    },
+    {
+      "key": "gerber:Gerber_DrillDrawingLayer.GDD",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Gerber_DrillDrawingLayer.GDD",
+      "bytes": 85590,
+      "sha256": "fad0c49dc707264426e502812c8a3a6334f973a11e15de4ae71d747a97006b04",
+      "originalName": "Gerber_DrillDrawingLayer.GDD"
+    },
+    {
+      "key": "gerber:Drill_PTH_Through.DRL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Drill_PTH_Through.DRL",
+      "bytes": 362,
+      "sha256": "b4e221d0657e37513847ba81ba9497ac5137c5c9f4eb2ecbec121962d001f3b6",
+      "originalName": "Drill_PTH_Through.DRL"
+    },
+    {
+      "key": "gerber:Drill_NPTH_Through.DRL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Drill_NPTH_Through.DRL",
+      "bytes": 214,
+      "sha256": "e93dbaa9d33d1d852fe489edbd93177b9b24524b06da1b26c8cd0bb7f114df6c",
+      "originalName": "Drill_NPTH_Through.DRL"
+    },
+    {
+      "key": "gerber:Drill_PTH_Through_Via.DRL",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/Drill_PTH_Through_Via.DRL",
+      "bytes": 220,
+      "sha256": "dd0d58dbbd32a3c5e35477efc63c78185b640236980fd726dd8d9d4ac81bbaee",
+      "originalName": "Drill_PTH_Through_Via.DRL"
+    },
+    {
+      "key": "gerber:FlyingProbeTesting.json",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/FlyingProbeTesting.json",
+      "bytes": 1588,
+      "sha256": "064d56c1d30d104e0944133c0a02670bafaf2e466134bd1faeb3b3e48c5c45d0",
+      "originalName": "FlyingProbeTesting.json"
+    },
+    {
+      "key": "gerber:PCB下单必读.txt",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/gerber/PCB下单必读.txt",
+      "bytes": 94,
+      "sha256": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59",
+      "originalName": "PCB下单必读.txt"
+    },
+    {
+      "key": "pnpCsv",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/pnpCsv--PickAndPlace",
+      "bytes": 1900,
+      "sha256": "9527892cda9e4768f1b3ef38066286598ecffe84bf2410c6a4f902d049127b59",
+      "originalName": "PickAndPlace",
+      "type": "text/csv"
+    },
+    {
+      "key": "pnpXlsx",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/pnpXlsx--PickAndPlace",
+      "bytes": 7243,
+      "sha256": "a8872727891bdda72540c29c31734f1401af96564c85fd6b024544e222e8745c",
+      "originalName": "PickAndPlace",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+    },
+    {
+      "key": "bomCsv",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/bomCsv--BOM.csv",
+      "bytes": 780,
+      "sha256": "9095804528dbb12d45e1aee1bf94e3f3369e5d01e8eca6cb5ed090ebc2af5033",
+      "originalName": "BOM.csv",
+      "type": "text/csv"
+    },
+    {
+      "key": "bomXlsx",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/bomXlsx--BOM.xlsx",
+      "bytes": 7022,
+      "sha256": "a55006b948964c2b24d99ac28fa969a11ccb02da8c127cebba81812fddb862c0",
+      "originalName": "BOM.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+    },
+    {
+      "key": "ipcD356a",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/ipcD356a--IPC_PCB1_ZeroScrap-Scratch_2026-12-18.356a",
+      "bytes": 1833,
+      "sha256": "2e87483a2b6fd38f1e7555d1bb997df98a41aca24d2f04cfffb4170bb7d77323",
+      "originalName": "IPC_PCB1_ZeroScrap-Scratch_2026-12-18.356a",
+      "type": ""
+    },
+    {
+      "key": "pcbNetlistFile",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/pcbNetlistFile--PCB_Netlist.enet",
+      "bytes": 9469,
+      "sha256": "469c3831636a7fe56e7cdd7356fa7fb06bfce18f34e200bd6ed88fc9aef058b2",
+      "originalName": "PCB_Netlist.enet",
+      "type": ""
+    },
+    {
+      "key": "pcbPreview",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/files/pcbPreview--pcbPreview",
+      "bytes": 90002,
+      "sha256": "74f29b59b01645ea8818ffb9af259d9bd458169cc837aaea8ad8077d6e67d738",
+      "type": "image/png"
+    },
+    {
+      "key": "pcbNetlist.JLCEDA",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/pcb-JLCEDA.txt",
+      "bytes": 9469,
+      "sha256": "469c3831636a7fe56e7cdd7356fa7fb06bfce18f34e200bd6ed88fc9aef058b2"
+    },
+    {
+      "key": "pcbNetlist.Allegro",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/pcb-Allegro.txt",
+      "bytes": 313,
+      "sha256": "6e0a8d90b5574aa96df58e9e9a5ffda572d0abfc67fbbe28f013cec95d6f3a60"
+    },
+    {
+      "key": "pcbNetlist.PADS",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/pcb-PADS.txt",
+      "bytes": 363,
+      "sha256": "fe5f36f987256939d1485c609e4a97182b404768cc9858c48341d114806ebd28"
+    },
+    {
+      "key": "pcbNetlist.Protel2",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/pcb-Protel2.txt",
+      "bytes": 5434,
+      "sha256": "ae0a0c4ce8b56e30280ba2e865e76b2e4b099dfd030927b56ebc3996f3f9655b"
+    },
+    {
+      "key": "pcbNetlist.DISA",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/pcb-DISA.txt",
+      "bytes": 4299,
+      "sha256": "514a9a63b69a80f4d8277cdca4d0b01ec4723889a55de40d208dd039fe57ece7"
+    },
+    {
+      "key": "schNetlist.JLCEDA",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-JLCEDA--SCH_Netlist.enet",
+      "bytes": 12609,
+      "sha256": "c776d561602417f51e57668c766c69569104211e11c7efd4a60e92d46167274e",
+      "originalName": "SCH_Netlist.enet",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.EasyEDA",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-EasyEDA--SCH_Netlist",
+      "bytes": 12587,
+      "sha256": "83dc743fdf51e043fb62dddf23ae68053ed8c1b4dbdd28e3ed763bf69db0c12c",
+      "originalName": "SCH_Netlist",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.Allegro",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-Allegro--SCH_Netlist.tel",
+      "bytes": 312,
+      "sha256": "a404468495400c962012ae34c8899cbb8dd486409861d98147cbc8350d8adec7",
+      "originalName": "SCH_Netlist.tel",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.PADS",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-PADS--SCH_Netlist.asc",
+      "bytes": 368,
+      "sha256": "f4f87f3958db9a3ec7884b60070eb76c4c281595ad3bc889825af2d189e99ef2",
+      "originalName": "SCH_Netlist.asc",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.Protel2",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-Protel2--SCH_Netlist.net",
+      "bytes": 5403,
+      "sha256": "5fe85e18b55e151b8049018e9a1224fa90a81e8a0380ff04c56a536a1fa92134",
+      "originalName": "SCH_Netlist.net",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.DISA",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-DISA--SCH_Netlist.dnet",
+      "bytes": 4467,
+      "sha256": "3203633977e9852e3e5c08468fdd3c75a2214eb848b4e288bcc3866ca7901c6f",
+      "originalName": "SCH_Netlist.dnet",
+      "type": "text/plain"
+    },
+    {
+      "key": "schNetlist.DSNET",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/netlists/sch-DSNET--SCH_Netlist.dsnet",
+      "bytes": 4922,
+      "sha256": "f7a1d242bd6bd99b1b9f5eeb37d63460f41e098ea509deac16d63255a0f932bf",
+      "originalName": "SCH_Netlist.dsnet",
+      "type": "text/plain"
+    },
+    {
+      "key": "data",
+      "path": "runs/spike-eda/2026-12-18T06-07-40/data.json",
+      "bytes": 39604,
+      "sha256": "a6c53a48e85be465bfa231c8e3a3346f131cf87da936dd290a067beffe637366"
+    }
+  ],
+  "excludedFromGit": [
+    "runs/spike-eda/2026-12-18T06-07-40/files/gerber--Gerber_PCB1_2026-12-18.zip"
+  ]
+}

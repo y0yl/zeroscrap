@@ -1,0 +1,11 @@
+{
+  "name": "@zeroscrap/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板 MCP 服务器：给出板类 AI Agent 当下单前闸门（P1）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,41 @@
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.eslintcache
+
+# 本地临时文件
+tmp/
+runs/check/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# 运行记录里的大文件不入库：录屏、音频、导出包、工程快照
+runs/**/*.mp4
+runs/**/*.mov
+runs/**/*.mkv
+runs/**/*.webm
+runs/**/*.avi
+runs/**/*.wav
+runs/**/*.mp3
+runs/**/*.m4a
+runs/**/*.aac
+runs/**/*.zip
+runs/**/*.7z
+runs/**/*.tar
+runs/**/*.tar.*
+runs/**/*.eprj3/
+runs/**/*.epro
+runs/**/*.epro2
+runs/**/large/
+
+# 第三方下载（模型、开源工程、规范 PDF）只记清单，不入库
+models/
+corpus/downloads/
+
+# 视频工程的依赖与成片

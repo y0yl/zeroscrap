@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "id": "node",
+      "title": "Node.js",
+      "status": "ok",
+      "detail": "v26.13.0"
+    },
+    {
+      "id": "eda.install",
+      "title": "嘉立创EDA客户端",
+      "status": "ok",
+      "detail": "C:/Program Files/lceda-pro/lceda-pro.exe（JLCEDA Pro 4.1.128.eafc08c8）"
+    },
+    {
+      "id": "eda.bridge",
+      "title": "CLI 连接",
+      "status": "ok",
+      "detail": "已连接（编辑器 4.1.128.eafc08c8）"
+    },
+    {
+      "id": "eda.mode",
+      "title": "运行模式",
+      "status": "ok",
+      "detail": "半离线（HALF_OFFLINE）：工程是本地 .eprj3 文件夹"
+    },
+    {
+      "id": "eda.project",
+      "title": "当前打开的工程",
+      "status": "ok",
+      "detail": "ZeroScrap-Scratch（命令行打开，%USERPROFILE%/Documents/LCEDA-Pro/projects/ZeroScrap-Scratch/ZeroScrap-Scratch.eprj3）"
+    }
+  ],
+  "eda": {
+    "executable": "C:/Program Files/lceda-pro/lceda-pro.exe",
+    "version": {
+      "product": "JLCEDA Pro",
+      "edition": "mainland",
+      "version": "4.1.128",
+      "build": "eafc08c8"
+    },
+    "mode": "HALF_OFFLINE",
+    "connected": true
+  },
+  "projects": [
+    {
+      "sessionId": "d90b3786-a31f-48af-9508-015cf21b4136",
+      "origin": "cli",
+      "path": "%USERPROFILE%/Documents/LCEDA-Pro/projects/ZeroScrap-Scratch/ZeroScrap-Scratch.eprj3",
+      "uuid": "8637c83e6ed39507f5a72d2ff0638ae223f08a125af08c68e20c6b9c5f11929b",
+      "name": "/ZeroScrap-Scratch",
+      "friendlyName": "ZeroScrap-Scratch",
+      "documents": {
+        "Board": 1,
+        "Panel": 1
+      }
+    }
+  ],
+  "liveMode": {
+    "ready": true,
+    "reason": "就绪"
+  },
+  "fileMode": {
+    "ready": true
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "buildSch": {
+    "projectId": "8637c83e6ed39507f5a72d2ff0638ae223f08a125af08c68e20c6b9c5f11929b",
+    "identity": {
+      "projectId": "8637c83e6ed39507f5a72d2ff0638ae223f08a125af08c68e20c6b9c5f11929b",
+      "schematicName": "Schematic1",
+      "pageName": "P1"
+    },
+    "boardName": "Board1",
+    "schUuid": "bdb7879490755fb6",
+    "pageUuid": "55cfa13a70ea7ec0",
+    "pcbUuid": "32f77bcd8e97c2ee",
+    "created": false,
+    "parts": {
+      "H1": {
+        "primitiveId": "9595074ce92889b7",
+        "placedNow": false,
+        "lcsc": "C492401",
+        "pins": [
+          {
+            "pinId": "9595074ce92889b7-e5",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 180,
+            "y": 305,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 190,
+              "minY": 285,
+              "maxX": 210,
+              "maxY": 315
+            }
+          },
+          {
+            "pinId": "9595074ce92889b7-e9",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 180,
+            "y": 295,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 190,
+              "minY": 285,
+              "maxX": 210,
+              "maxY": 315
+            }
+          }
+        ]
+      },
+      "R1": {
+        "primitiveId": "430f81a0c15a5ff5",
+        "placedNow": false,
+        "lcsc": "C25804",
+        "pins": [
+          {
+            "pinId": "430f81a0c15a5ff5-e3",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 420,
+            "y": 300,
+            "side": "right",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 390,
+              "minY": 296,
+              "maxX": 410,
+              "maxY": 304
+            }
+          },
+          {
+            "pinId": "430f81a0c15a5ff5-e7",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 380,
+            "y": 300,
+            "side": "left",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 390,
+              "minY": 296,
+              "maxX": 410,
+              "maxY": 304
+            }
+          }
+        ]
+      },
+      "LED1": {
+        "primitiveId": "ee16534083ebce0e",
+        "placedNow": false,
+        "lcsc": "C2286",
+        "pins": [
+          {
+            "pinId": "ee16534083ebce0e-e5",
+            "pinNumber": "2",
+            "pinName": "K",
+            "x": 580,
+            "y": 300,
+            "side": "left",
+            "length": 15,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 584.5,
+              "minY": 282.5,
+              "maxX": 605.5,
+              "maxY": 308.5
+            }
+          },
+          {
+            "pinId": "ee16534083ebce0e-e11",
+            "pinNumber": "1",
+            "pinName": "A",
+            "x": 620,
+            "y": 300,
+            "side": "right",
+            "length": 15,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 584.5,
+              "minY": 282.5,
+              "maxX": 605.5,
+              "maxY": 308.5
+            }
+          }
+        ]
+      },
+      "C1": {
+        "primitiveId": "00c8c0fd60c8363f",
+        "placedNow": false,
+        "lcsc": "C14663",
+        "pins": [
+          {
+            "pinId": "00c8c0fd60c8363f-e1",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 780,
+            "y": 300,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 789.5,
+              "minY": 291.5,
+              "maxX": 810.5,
+              "maxY": 308.5
+            }
+          },
+          {
+            "pinId": "00c8c0fd60c8363f-e7",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 820,
+            "y": 300,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 789.5,
+              "minY": 291.5,
+              "maxX": 810.5,
+              "maxY": 308.5
+            }
+          }
+        ]
+      }
+    },
+    "wires": [
+      {
+        "ref": "H1.1",
+        "pinName": "1",
+        "net": "VCC",
+        "side": "left",
+        "removed": {
+          "pinId": "9595074ce92889b7-e5",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "59a4800ae3246b7a",
+          "net": "VCC"
+        }
+      },
+      {
+        "ref": "R1.1",
+        "pinName": "1",
+        "net": "VCC",
+        "side": "left",
+        "removed": {
+          "pinId": "430f81a0c15a5ff5-e7",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "8950b5c150ea883e",
+          "net": "VCC"
+        }
+      },
+      {
+        "ref": "C1.1",
+        "pinName": "1",
+        "net": "VCC",
+        "side": "left",
+        "removed": {
+          "pinId": "00c8c0fd60c8363f-e1",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "feaccee15b4f0086",
+          "net": "VCC"
+        }
+      },
+      {
+        "ref": "R1.2",
+        "pinName": "2",
+        "net": "LED_A",
+        "side": "right",
+        "removed": {
+          "pinId": "430f81a0c15a5ff5-e3",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "203f1f6bf872ade3",
+          "net": "LED_A"
+        }
+      },
+      {
+        "ref": "LED1.1",
+        "pinName": "A",
+        "net": "LED_A",
+        "side": "right",
+        "removed": {
+          "pinId": "ee16534083ebce0e-e11",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "84a4ae6a209ba7fa",
+          "net": "LED_A"
+        }
+      },
+      {
+        "ref": "H1.2",
+        "pinName": "2",
+        "net": "GND",
+        "side": "left",
+        "removed": {
+          "pinId": "9595074ce92889b7-e9",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "4a38aed2270a2e86",
+          "net": "GND"
+        }
+      },
+      {
+        "ref": "LED1.2",
+        "pinName": "K",
+        "net": "GND",
+        "side": "left",
+        "removed": {
+          "pinId": "ee16534083ebce0e-e5",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "5cee9a88dce71574",
+          "net": "GND"
+        }
+      },
+      {
+        "ref": "C1.2",
+        "pinName": "2",
+        "net": "GND",
+        "side": "right",
+        "removed": {
+          "pinId": "00c8c0fd60c8363f-e7",
+          "removedWires": 1
+        },
+        "added": {
+          "primitiveId": "51fff991647d8f19",
+          "net": "GND"
+        }
+      }
+    ],
+    "persisted": {
+      "ok": true,
+      "value": {
+        "waitedMs": 556,
+        "pendingDocs": []
+      }
+    }
+  },
+  "buildPcb": {
+    "pcbUuid": "32f77bcd8e97c2ee",
+    "tab": "32f77bcd8e97c2ee@8637c83e6ed39507f5a72d2ff0638ae223f08a125af08c68e20c6b9c5f11929b",
+    "steps": [
+      {
+        "step": "place",
+        "des": "C1",
+        "x": 550,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "step": "place",
+        "des": "H1",
+        "x": 200,
+        "y": 400,
+        "rotation": 0
+      },
+      {
+        "step": "place",
+        "des": "LED1",
+        "x": 850,
+        "y": 550,
+        "rotation": 0
+      },
+      {
+        "step": "place",
+        "des": "R1",
+        "x": 550,
+        "y": 550,
+        "rotation": 0
+      },
+      {
+        "step": "rebuildPours",
+        "groups": 1
+      },
+      {
+        "step": "save",
+        "saved": true
+      }
+    ]
+  }
+}

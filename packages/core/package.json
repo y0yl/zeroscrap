@@ -1,0 +1,15 @@
+{
+  "name": "@zeroscrap/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板核心库：解析器、几何内核、连通性重建、核验规则与报告（不依赖 Node API）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "clipper2-ts": "3.0.1",
+    "fflate": "0.8.4"
+  }
+}

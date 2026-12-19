@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // 不引入 Node 和 DOM 的类型：core 要能打包进编辑器插件，只用 ECMAScript 标准库
+    "types": []
+  },
+  "include": ["src"]
+}

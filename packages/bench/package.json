@@ -1,0 +1,17 @@
+{
+  "name": "@zeroscrap/bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板基准测试：合成语料生成、故障注入、独立判据（oracle）与运行器",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@zeroscrap/cli": "*",
+    "@zeroscrap/core": "*",
+    "@zeroscrap/eda": "*",
+    "fflate": "0.8.4"
+  }
+}

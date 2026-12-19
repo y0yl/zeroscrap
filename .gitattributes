@@ -1,0 +1,34 @@
+# 统一 LF
+* text=auto eol=lf
+
+# 测试样本保持原始字节（编码、BOM、CRLF 都是被测内容），不做换行转换
+tests/fixtures/** -text
+
+# 样本与实测产物按原始字节计算 sha256
+examples/** -text
+runs/cases/** -text
+runs/spike-eda/** -text
+
+# 二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.gz binary
+*.bz2 binary
+*.xlsx binary
+*.xls binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.onnx binary

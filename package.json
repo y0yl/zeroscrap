@@ -1,0 +1,44 @@
+{
+  "name": "zeroscrap",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板 ZeroScrap：下单前生产包全等价核验引擎",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/y0yl/zeroscrap.git"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "zs": "node packages/cli/bin/zs.js",
+    "render": "node scripts/render-package.ts",
+    "verify:geometry": "node scripts/verify-geometry.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests && tsc -p packages/core && tsc -p packages/eda && tsc -p packages/cli && tsc -p packages/plugin && tsc -p packages/mcp && tsc -p packages/bench",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "spike:eda": "node scripts/spike-eda.ts",
+    "case": "node scripts/case.ts",
+    "corpus": "node scripts/corpus.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

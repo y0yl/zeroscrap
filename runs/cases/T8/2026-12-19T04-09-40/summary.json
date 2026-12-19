@@ -1,0 +1,23 @@
+{
+  "case": "T8",
+  "pass": true,
+  "startedAt": "2026-12-19T09:09:40.438Z",
+  "durationMs": 667,
+  "expectations": [
+    {
+      "text": "truncated.GTL 退出码 2，报出文件、行号和原因，无调用栈",
+      "pass": true,
+      "actual": "2 zs：truncated.GTL:2945: 命令缺少结束分隔符，文件可能已截断"
+    },
+    {
+      "text": "macro.GTL 退出码 2，报出文件、行号和原因，无调用栈",
+      "pass": true,
+      "actual": "2 zs：macro.GTL:13: 引用了未定义的光圈模板"
+    },
+    {
+      "text": "encoding.csv 退出码 2，报出文件、行号和原因，无调用栈",
+      "pass": true,
+      "actual": "2 zs：encoding.csv:32: UTF-16 字节数为奇数，文件末尾的码元不完整"
+    }
+  ]
+}

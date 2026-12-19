@@ -1,0 +1,10 @@
+# 文档由人工排版，不让格式化工具改动
+**/*.md
+
+# 测试样本必须保持原始字节
+tests/fixtures/
+
+# 运行记录与生成物
+runs/
+coverage/
+package-lock.json

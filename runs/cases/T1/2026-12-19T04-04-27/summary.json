@@ -1,0 +1,59 @@
+{
+  "case": "T1",
+  "pass": true,
+  "board": "ZS-S1-2L-M",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "counts": {
+    "components": 30,
+    "lines": 342,
+    "vias": 59,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": null,
+    "dirty": true,
+    "sourceSha256": "83f6b2362ff27dcaa1d0aecf6f7890c062ca516062d8efddc0bc59c7de76926d"
+  },
+  "startedAt": "2026-12-19T09:04:27.905Z",
+  "durationMs": 54327,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "0 个 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    },
+    {
+      "text": "生成 HTML 报告",
+      "pass": true,
+      "actual": "report.html"
+    }
+  ],
+  "findings": 0,
+  "notRun": [
+    "F1",
+    "F3",
+    "F4",
+    "A4",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "M1"
+  ],
+  "timingsMs": {
+    "标准答案": 144,
+    "解析": 31,
+    "核验": 1133
+  }
+}

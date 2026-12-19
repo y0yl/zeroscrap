@@ -1,0 +1,11 @@
+{
+  "name": "@zeroscrap/plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "零废板嘉立创EDA扩展：编辑器内一键核验、点击问题跳转画布并高亮（M4）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

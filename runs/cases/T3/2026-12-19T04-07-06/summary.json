@@ -1,0 +1,234 @@
+{
+  "case": "T3",
+  "pass": true,
+  "board": "ZS-S1-2L-M",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "counts": {
+    "components": 30,
+    "lines": 342,
+    "vias": 59,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": null,
+    "dirty": true,
+    "sourceSha256": "83f6b2362ff27dcaa1d0aecf6f7890c062ca516062d8efddc0bc59c7de76926d"
+  },
+  "startedAt": "2026-12-19T09:07:06.838Z",
+  "durationMs": 54119,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "原板 0 个 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    },
+    {
+      "text": "C5 旋转 +90°，检出 A2，正确角度 0°",
+      "pass": true,
+      "actual": "A2-001"
+    },
+    {
+      "text": "C2 两脚对称封装旋转 180°，检出 A2，正确角度 90°",
+      "pass": true,
+      "actual": "A2-002"
+    },
+    {
+      "text": "Q4 沿 X 正方向偏移 0.5 mm，检出 A1，偏移量 (+0.5, 0) mm",
+      "pass": true,
+      "actual": "A1-001"
+    },
+    {
+      "text": "R10 面别反转，检出 A3",
+      "pass": true,
+      "actual": "A3-001"
+    },
+    {
+      "text": "没有多报 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    }
+  ],
+  "faults": [
+    {
+      "id": "rotate_180-1",
+      "kind": "rotate_180",
+      "expected": "A2",
+      "description": "两脚对称封装旋转 180°",
+      "nets": [],
+      "ref": "C2",
+      "refs": [
+        "C2"
+      ],
+      "at": {
+        "x_mm": 19.431,
+        "y_mm": -24.003
+      },
+      "layerId": 1,
+      "correct": {
+        "rotation": 90
+      },
+      "line": 3,
+      "valid": true,
+      "evidence": "重新解析确认 C2：角度由 90° 改为 270°，C0402"
+    },
+    {
+      "id": "offset-1",
+      "kind": "offset",
+      "expected": "A1",
+      "description": "沿 X 正方向偏移 0.5 mm",
+      "nets": [],
+      "ref": "Q4",
+      "refs": [
+        "Q4"
+      ],
+      "at": {
+        "x_mm": 2.921,
+        "y_mm": -17.145
+      },
+      "layerId": 1,
+      "correct": {
+        "offset": {
+          "x_mm": 0.5,
+          "y_mm": 0
+        },
+        "origin": {
+          "x_mm": 2.921,
+          "y_mm": -17.145
+        }
+      },
+      "line": 16,
+      "valid": true,
+      "evidence": "重新解析确认 Q4：Mid、Ref、Pad 的 X 均增加 0.5 mm，Y 不变"
+    },
+    {
+      "id": "side-1",
+      "kind": "side",
+      "expected": "A3",
+      "description": "面别反转",
+      "nets": [],
+      "ref": "R10",
+      "refs": [
+        "R10"
+      ],
+      "at": {
+        "x_mm": 28.067,
+        "y_mm": -28.321
+      },
+      "layerId": 1,
+      "correct": {
+        "side": "T"
+      },
+      "line": 28,
+      "valid": true,
+      "evidence": "重新解析确认 R10：面别由 T 改为 B"
+    },
+    {
+      "id": "rotate_90-1",
+      "kind": "rotate_90",
+      "expected": "A2",
+      "description": "旋转 +90°",
+      "nets": [],
+      "ref": "C5",
+      "refs": [
+        "C5"
+      ],
+      "at": {
+        "x_mm": 15.113,
+        "y_mm": -24.003
+      },
+      "layerId": 2,
+      "correct": {
+        "rotation": 0
+      },
+      "line": 6,
+      "valid": true,
+      "evidence": "重新解析确认 C5：角度由 0° 改为 90°，C0603"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "rotate_180-1",
+        "kind": "rotate_180",
+        "valid": true,
+        "detected": true,
+        "finding": "A2-002",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "offset-1",
+        "kind": "offset",
+        "valid": true,
+        "detected": true,
+        "finding": "A1-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "side-1",
+        "kind": "side",
+        "valid": true,
+        "detected": true,
+        "finding": "A3-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "rotate_90-1",
+        "kind": "rotate_90",
+        "valid": true,
+        "detected": true,
+        "finding": "A2-001",
+        "errorMm": 0,
+        "hasRegion": false
+      }
+    ],
+    "byKind": {
+      "rotate_180": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "offset": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "side": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "rotate_90": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      }
+    },
+    "falsePositives": []
+  },
+  "timingsMs": {
+    "标准答案": 97,
+    "解析": 26,
+    "核验": 1042
+  }
+}

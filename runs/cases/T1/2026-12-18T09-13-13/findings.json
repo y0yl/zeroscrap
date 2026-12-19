@@ -1,0 +1,341 @@
+{
+  "tool": {
+    "name": "ZeroScrap",
+    "version": "0.0.0"
+  },
+  "checkedAt": "2026-12-18T14:14:11.871Z",
+  "editorVersion": "4.1.128",
+  "project": "ZeroScrap-Scratch",
+  "board": "ZS-S1-2L-M",
+  "case": "T1",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "git": {
+    "commit": "c6b8711",
+    "dirty": false
+  },
+  "timingsMs": {
+    "标准答案": 177,
+    "解析": 37,
+    "核验": 1351
+  },
+  "checks": [
+    {
+      "code": "F1",
+      "title": "必需层齐全",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "F2",
+      "title": "解析与格式合规",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "F3",
+      "title": "单位、格式、原点一致",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "F4",
+      "title": "文件是否过期",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N1",
+      "title": "断路",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N2",
+      "title": "短路",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N3",
+      "title": "错连或缺焊盘",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N4",
+      "title": "原理图与 PCB 网表一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N5",
+      "title": "孤铜、悬空过孔",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A1",
+      "title": "坐标与焊盘一致",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A2",
+      "title": "旋转角偏置",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A3",
+      "title": "面别与镜像",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A4",
+      "title": "1 脚与极性",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B1",
+      "title": "位号集合一致",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B2",
+      "title": "封装一致",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B3",
+      "title": "料号与封装匹配",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B4",
+      "title": "不贴件标注一致",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "S1",
+      "title": "钢网缺开口",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "S2",
+      "title": "钢网多开口",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "S3",
+      "title": "面积比与宽厚比",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "C1",
+      "title": "电气间隙",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "C2",
+      "title": "爬电距离（含开槽）",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "C3",
+      "title": "开槽是否真实存在",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "M1",
+      "title": "工艺下限",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    }
+  ],
+  "findings": [],
+  "stats": {
+    "islands": [
+      50,
+      28
+    ],
+    "holes": 63,
+    "platedHoles": 61,
+    "pins": 80,
+    "nets": 18,
+    "physicalNets": 25
+  },
+  "warnings": [
+    "Gerber_TopLayer.GTL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopLayer.GTL:37 绘制模式与操作码写在同一块",
+    "Gerber_TopLayer.GTL:302 已忽略区域中的零长度段",
+    "Gerber_TopLayer.GTL:1838 使用已弃用的 G54 前缀",
+    "Gerber_BottomLayer.GBL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomLayer.GBL:31 绘制模式与操作码写在同一块",
+    "Gerber_BottomLayer.GBL:103 已忽略区域中的零长度段",
+    "Gerber_BottomLayer.GBL:995 使用已弃用的 G54 前缀",
+    "Gerber_TopSilkscreenLayer.GTO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopSilkscreenLayer.GTO:23 使用已弃用的 G54 前缀",
+    "Gerber_TopSilkscreenLayer.GTO:24 绘制模式与操作码写在同一块",
+    "Gerber_BottomSilkscreenLayer.GBO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomSilkscreenLayer.GBO:20 使用已弃用的 G54 前缀",
+    "Gerber_BottomSilkscreenLayer.GBO:21 绘制模式与操作码写在同一块",
+    "Gerber_TopSolderMaskLayer.GTS:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopSolderMaskLayer.GTS:35 使用已弃用的 G54 前缀",
+    "Gerber_TopSolderMaskLayer.GTS:36 绘制模式与操作码写在同一块",
+    "Gerber_BottomSolderMaskLayer.GBS:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomSolderMaskLayer.GBS:28 使用已弃用的 G54 前缀",
+    "Gerber_BottomSolderMaskLayer.GBS:29 绘制模式与操作码写在同一块",
+    "Gerber_TopPasteMaskLayer.GTP:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopPasteMaskLayer.GTP:27 绘制模式与操作码写在同一块",
+    "Gerber_TopPasteMaskLayer.GTP:244 使用已弃用的 G54 前缀",
+    "Gerber_BottomPasteMaskLayer.GBP:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomPasteMaskLayer.GBP:22 绘制模式与操作码写在同一块",
+    "Gerber_BottomPasteMaskLayer.GBP:135 使用已弃用的 G54 前缀",
+    "Gerber_BoardOutlineLayer.GKO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BoardOutlineLayer.GKO:20 使用已弃用的 G54 前缀",
+    "Gerber_BoardOutlineLayer.GKO:21 绘制模式与操作码写在同一块",
+    "Gerber_DocumentLayer.GDL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_DocumentLayer.GDL:21 绘制模式与操作码写在同一块",
+    "Gerber_DocumentLayer.GDL:118 使用已弃用的 G54 前缀",
+    "Gerber_DrillDrawingLayer.GDD:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_DrillDrawingLayer.GDD:24 使用已弃用的 G54 前缀",
+    "Gerber_DrillDrawingLayer.GDD:25 绘制模式与操作码写在同一块",
+    "Gerber_DrillDrawingLayer.GDD:2722 已忽略区域中的零长度段",
+    "Drill_PTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_PTH_Through.DRL:13 非 XNC，显式声明绝对坐标",
+    "Drill_NPTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_NPTH_Through.DRL:11 非 XNC，显式声明绝对坐标",
+    "Drill_PTH_Through_Via.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_PTH_Through_Via.DRL:11 非 XNC，显式声明绝对坐标"
+  ]
+}

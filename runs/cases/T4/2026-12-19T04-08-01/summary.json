@@ -1,0 +1,313 @@
+{
+  "case": "T4",
+  "pass": true,
+  "board": "ZS-S1-2L-M",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "counts": {
+    "components": 30,
+    "lines": 342,
+    "vias": 59,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": null,
+    "dirty": true,
+    "sourceSha256": "83f6b2362ff27dcaa1d0aecf6f7890c062ca516062d8efddc0bc59c7de76926d"
+  },
+  "startedAt": "2026-12-19T09:08:01.682Z",
+  "durationMs": 98015,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "原板 0 个 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    },
+    {
+      "text": "不贴件副本自身导出 0 个 error",
+      "pass": true,
+      "actual": "0"
+    },
+    {
+      "text": "R10 BOM 删除位号，检出 B1",
+      "pass": true,
+      "actual": "B1-002"
+    },
+    {
+      "text": "ZSR7 BOM 增加不存在的位号，检出 B1",
+      "pass": true,
+      "actual": "B1-001"
+    },
+    {
+      "text": "C5 BOM 改封装，检出 B2",
+      "pass": true,
+      "actual": "B2-001"
+    },
+    {
+      "text": "C2 不贴件仍列在原板 BOM，检出 B4",
+      "pass": true,
+      "actual": "B4-001"
+    },
+    {
+      "text": "Q4.1 删除贴片钢网开口，检出 S1",
+      "pass": true,
+      "actual": "S1-001"
+    },
+    {
+      "text": "J1.1 通孔焊盘增加钢网开口，检出 S2",
+      "pass": true,
+      "actual": "S2-001"
+    },
+    {
+      "text": "没有多报 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    }
+  ],
+  "faults": [
+    {
+      "id": "extra_opening-1",
+      "kind": "extra_opening",
+      "expected": "S2",
+      "description": "通孔焊盘增加钢网开口",
+      "nets": [],
+      "ref": "J1",
+      "refs": [
+        "J1.1"
+      ],
+      "at": {
+        "x_mm": 14.224,
+        "y_mm": -18.034
+      },
+      "layerId": 1,
+      "correct": {
+        "opening": false
+      },
+      "valid": true,
+      "evidence": "重新解析确认 J1.1：通孔焊盘中心由无开口变为有开口"
+    },
+    {
+      "id": "missing_opening-1",
+      "kind": "missing_opening",
+      "expected": "S1",
+      "description": "删除贴片钢网开口",
+      "nets": [],
+      "ref": "Q4",
+      "refs": [
+        "Q4.1"
+      ],
+      "at": {
+        "x_mm": 1.81864,
+        "y_mm": -16.19504
+      },
+      "layerId": 1,
+      "correct": {
+        "opening": true
+      },
+      "valid": true,
+      "evidence": "重新解析确认 Q4.1：贴片焊盘中心由一个开口变为无开口"
+    },
+    {
+      "id": "dnp-1",
+      "kind": "dnp",
+      "expected": "B4",
+      "description": "不贴件仍列在原板 BOM",
+      "nets": [],
+      "ref": "C2",
+      "refs": [
+        "C2"
+      ],
+      "at": {
+        "x_mm": 19.431,
+        "y_mm": -24.003
+      },
+      "layerId": null,
+      "correct": {
+        "inBom": false
+      },
+      "line": 3,
+      "valid": true,
+      "evidence": "重新解析确认 C2：副本标记不加入 BOM，副本 BOM 无此位号，原板 BOM 有此位号"
+    },
+    {
+      "id": "missing_ref-1",
+      "kind": "missing_ref",
+      "expected": "B1",
+      "description": "BOM 删除位号",
+      "nets": [],
+      "ref": "R10",
+      "refs": [
+        "R10"
+      ],
+      "at": {
+        "x_mm": 28.067,
+        "y_mm": -28.321
+      },
+      "layerId": null,
+      "correct": {
+        "inBom": true
+      },
+      "valid": true,
+      "evidence": "重新解析确认 R10：原板含此位号，BOM 已删除，数量同步"
+    },
+    {
+      "id": "footprint-1",
+      "kind": "footprint",
+      "expected": "B2",
+      "description": "BOM 改封装",
+      "nets": [],
+      "ref": "C5",
+      "refs": [
+        "C5"
+      ],
+      "at": {
+        "x_mm": 15.113,
+        "y_mm": -24.003
+      },
+      "layerId": null,
+      "correct": {
+        "footprint": "C0603"
+      },
+      "line": 4,
+      "valid": true,
+      "evidence": "重新解析确认 C5：封装由 C0603 改为 C0603_ALT"
+    },
+    {
+      "id": "extra_ref-1",
+      "kind": "extra_ref",
+      "expected": "B1",
+      "description": "BOM 增加不存在的位号",
+      "nets": [],
+      "ref": "ZSR7",
+      "refs": [
+        "ZSR7"
+      ],
+      "at": null,
+      "layerId": null,
+      "correct": {
+        "inBom": false
+      },
+      "donor": "R7",
+      "line": 9,
+      "valid": true,
+      "evidence": "重新解析确认 ZSR7：原板无此位号，BOM 新增一处，数量同步"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "extra_opening-1",
+        "kind": "extra_opening",
+        "valid": true,
+        "detected": true,
+        "finding": "S2-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "missing_opening-1",
+        "kind": "missing_opening",
+        "valid": true,
+        "detected": true,
+        "finding": "S1-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "dnp-1",
+        "kind": "dnp",
+        "valid": true,
+        "detected": true,
+        "finding": "B4-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "missing_ref-1",
+        "kind": "missing_ref",
+        "valid": true,
+        "detected": true,
+        "finding": "B1-002",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "footprint-1",
+        "kind": "footprint",
+        "valid": true,
+        "detected": true,
+        "finding": "B2-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "extra_ref-1",
+        "kind": "extra_ref",
+        "valid": true,
+        "detected": true,
+        "finding": "B1-001",
+        "errorMm": null,
+        "hasRegion": false
+      }
+    ],
+    "byKind": {
+      "extra_opening": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "missing_opening": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "dnp": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "missing_ref": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "footprint": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "extra_ref": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 0,
+        "maxErrorMm": null
+      }
+    },
+    "falsePositives": []
+  },
+  "timingsMs": {
+    "标准答案": 155,
+    "解析": 26,
+    "核验": 1134
+  }
+}
