@@ -1,8 +1,10 @@
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { parentPort, workerData } from 'node:worker_threads';
 
 import { CORE_VERSION, ParseError } from '@zeroscrap/core';
 import { EDA_CLI_ENV, EdaError, locateEdaCli } from '@zeroscrap/eda';
+import { serveMcp, summarizeRun, type CheckArgs } from '@zeroscrap/mcp';
 
 import { applyFlags, loadConfig } from './config.ts';
 import { attachmentNote } from './files.ts';
@@ -27,6 +29,7 @@ const HELP = `零废板 ZeroScrap ${CORE_VERSION}：下单前生产包全等价�
 命令：
   doctor      检查嘉立创EDA客户端、CLI 连接、运行模式和当前打开的工程
   check       核验生产文件的连通性、装配、BOM 和钢网
+  mcp         通过标准输入输出启动 MCP 服务器
   bench       合成语料 + 故障注入基准测试（未实现）
 
 选项：
@@ -95,9 +98,10 @@ const CHECK_HELP = `用法：
   --eda-cli <路径>       指定客户端可执行文件，优先于 ${EDA_CLI_ENV}，路径无效时不查找其他客户端
   -h, --help             显示帮助
 
-配置键（命令行优先）：positionToleranceMm、angleToleranceDeg、stencilThicknessMm、
+配置键（命令行优先）：copperLayers（文件模式铜层数，正整数）、positionToleranceMm、angleToleranceDeg、stencilThicknessMm、
 minAreaRatio、minWidthRatio、allowedShorts（网络名列表的列表）、dnpRefs（不贴件位号列表）、
-throughHoleReflowRefs（通孔回流位号列表）、severityOverrides（检查代码到 error、warning、info 的映射）。
+throughHoleReflowRefs（通孔回流位号列表）、severityOverrides（检查代码到 error、warning、info 的映射）、
+clearance（网络分组、槽宽阈值和距离规则，见 zeroscrap.example.yaml）。
 
 退出码：0 没有错误；1 有错误级问题；2 生产文件无法解析；3 EDA 错误；4 参数、配置或其他错误
 `;
@@ -182,6 +186,7 @@ async function checkCommand(args: readonly string[], getProject?: ExportProject)
       out,
       timingsMs: run.timings,
       warnings: run.outcome.warnings,
+      clearance: run.outcome.clearance,
       checks,
       findings,
     };
@@ -215,6 +220,30 @@ async function checkCommand(args: readonly string[], getProject?: ExportProject)
   return errors.length ? ExitCode.FINDINGS : ExitCode.OK;
 }
 
+// 核验在独立线程里运行，避免几何计算阻塞标准输入。
+if (parentPort && workerData === 'zs_check') {
+  const port = parentPort;
+  port.once('message', (args: CheckArgs) => {
+    void checkForMcp(args).then(
+      (result) => port.postMessage(result),
+      (error: unknown) => {
+        const message =
+          error instanceof ParseError && error.line === undefined
+            ? `${error.file}:1: ${error.reason}（无法定位具体行）`
+            : error instanceof Error
+              ? error.message
+              : String(error);
+        port.postMessage({ error: message });
+      },
+    );
+  });
+}
+
+async function checkForMcp({ config, limit, ...request }: CheckArgs) {
+  const { run, context } = await runCheck({ ...(await loadConfig(config)), ...request });
+  return summarizeRun(run.outcome, context, request.out, limit);
+}
+
 export async function main(argv: readonly string[], getProject?: ExportProject): Promise<number> {
   const [command, ...rest] = argv;
   try {
@@ -227,6 +256,11 @@ export async function main(argv: readonly string[], getProject?: ExportProject):
       return ExitCode.OK;
     }
     if (command === 'doctor') return await doctorCommand(rest);
+    if (command === 'mcp') {
+      if (rest.length) throw new Error('用法：zs mcp');
+      await serveMcp(runDoctor, new URL(import.meta.url));
+      return ExitCode.OK;
+    }
     if (command === 'check') return await checkCommand(rest, getProject);
     process.stderr.write(`zs：命令「${command}」尚未实现。运行 zs --help 查看可用命令。\n`);
     return ExitCode.OTHER_ERROR;

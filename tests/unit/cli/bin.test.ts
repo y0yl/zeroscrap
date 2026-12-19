@@ -17,6 +17,7 @@ describe('zs 命令入口', () => {
     const { stdout } = await run(process.execPath, [bin, '--help']);
     expect(stdout).toContain('零废板 ZeroScrap');
     expect(stdout).toContain('doctor');
+    expect(stdout).toContain('mcp');
   });
 
   it('未知命令以退出码 4 结束', async () => {
