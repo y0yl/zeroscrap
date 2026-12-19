@@ -7,5 +7,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@jlceda/pro-api-types": "0.4.33",
+    "esbuild": "0.28.2"
   }
 }

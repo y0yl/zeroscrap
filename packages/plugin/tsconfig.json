@@ -2,7 +2,8 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     // 扩展在编辑器（浏览器环境）里运行，不使用 Node API
-    "types": []
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["@jlceda/pro-api-types"]
   },
   "include": ["src"]
 }

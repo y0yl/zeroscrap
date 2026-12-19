@@ -25,6 +25,7 @@ export default defineConfig(
   globalIgnores([
     '**/node_modules/',
     '**/dist/',
+    'packages/plugin/build/',
     'coverage/',
     'runs/',
     // 编辑器内执行的固定模板是 invoke 的函数体（顶层 return/await），不是模块，单独检查

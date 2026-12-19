@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>零废板 · 生产包核验</title>
+    <link rel="stylesheet" href="/iframe/panel.css" />
+    <script defer src="/iframe/panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">ZEROSCRAP　/　生产包核验</div>
+      <h1 id="board">当前 PCB</h1>
+      <form id="inputs">
+        <fieldset id="settings">
+          <details>
+            <summary>生产文件与配置</summary>
+            <label><input type="checkbox" id="local" />使用本机已有生产文件</label>
+            <div id="files" hidden>
+              <label>Gerber 压缩包<input type="file" id="gerber" accept=".zip" /></label>
+              <label>坐标表<input type="file" id="pnp" accept=".csv,.txt,.tsv,.xlsx" /></label>
+              <label>BOM<input type="file" id="bom" accept=".csv,.txt,.tsv,.xlsx" /></label>
+              <small class="muted">未选择的装配表不会用实时导出替代。</small>
+            </div>
+            <label
+              >zeroscrap.yaml（可选）<input type="file" id="config" accept=".yaml,.yml"
+            /></label>
+          </details>
+          <button type="submit">核验当前板</button>
+        </fieldset>
+      </form>
+    </header>
+    <div class="feedback">
+      <progress id="activity" hidden></progress>
+      <div id="status" role="status" class="muted">正在加载面板…</div>
+    </div>
+    <main id="results" hidden>
+      <section>
+        <h2 id="verdict"></h2>
+        <div id="counts"></div>
+        <button id="report">保存 HTML 报告</button>
+      </section>
+      <select id="category" aria-label="按检查类别筛选"></select>
+      <div id="issues"></div>
+      <h2>检查清单</h2>
+      <div id="checks"></div>
+      <div id="notes"></div>
+    </main>
+  </body>
+</html>

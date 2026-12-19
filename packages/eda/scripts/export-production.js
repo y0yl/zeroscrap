@@ -85,7 +85,7 @@ const pcbUuid = board.pcb.uuid;
 const pcbTab = await eda.dmt_EditorControl.openDocument(pcbUuid);
 if (!pcbTab) throw new Error('打开 PCB 失败');
 if (!(await eda.dmt_EditorControl.waitForDocumentReady(pcbUuid, 60000)))
-  throw new Error('PCB 未就绪');
+  throw new Error('PCB 未就绪。如果这个工程已在另一个窗口打开，请关闭后重试');
 // 工程里有多块板时，不激活就取不到后打开那块板的网表。
 const activated = await eda.dmt_EditorControl.activateDocument(pcbTab);
 if (args.strictFocus && !activated) throw new Error('无法激活 PCB');

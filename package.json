@@ -16,6 +16,7 @@
     "packages/*"
   ],
   "scripts": {
+    "build:plugin": "node packages/plugin/build.mjs",
     "zs": "node packages/cli/bin/zs.js",
     "render": "node scripts/render-package.ts",
     "verify:geometry": "node scripts/verify-geometry.ts",
