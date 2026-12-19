@@ -1,0 +1,171 @@
+{
+  "board": "ZS-S1-2L-M",
+  "faults": [
+    {
+      "id": "rotate_180-1",
+      "kind": "rotate_180",
+      "expected": "A2",
+      "description": "两脚对称封装旋转 180°",
+      "nets": [],
+      "ref": "C2",
+      "refs": [
+        "C2"
+      ],
+      "at": {
+        "x_mm": 19.431,
+        "y_mm": -24.003
+      },
+      "layerId": 1,
+      "correct": {
+        "rotation": 90
+      },
+      "line": 3,
+      "valid": true,
+      "evidence": "重新解析确认 C2：角度由 90° 改为 270°，C0402"
+    },
+    {
+      "id": "offset-1",
+      "kind": "offset",
+      "expected": "A1",
+      "description": "沿 X 正方向偏移 0.5 mm",
+      "nets": [],
+      "ref": "Q4",
+      "refs": [
+        "Q4"
+      ],
+      "at": {
+        "x_mm": 2.921,
+        "y_mm": -17.145
+      },
+      "layerId": 1,
+      "correct": {
+        "offset": {
+          "x_mm": 0.5,
+          "y_mm": 0
+        },
+        "origin": {
+          "x_mm": 2.921,
+          "y_mm": -17.145
+        }
+      },
+      "line": 16,
+      "valid": true,
+      "evidence": "重新解析确认 Q4：Mid、Ref、Pad 的 X 均增加 0.5 mm，Y 不变"
+    },
+    {
+      "id": "side-1",
+      "kind": "side",
+      "expected": "A3",
+      "description": "面别反转",
+      "nets": [],
+      "ref": "R10",
+      "refs": [
+        "R10"
+      ],
+      "at": {
+        "x_mm": 28.067,
+        "y_mm": -28.321
+      },
+      "layerId": 1,
+      "correct": {
+        "side": "T"
+      },
+      "line": 28,
+      "valid": true,
+      "evidence": "重新解析确认 R10：面别由 T 改为 B"
+    },
+    {
+      "id": "rotate_90-1",
+      "kind": "rotate_90",
+      "expected": "A2",
+      "description": "旋转 +90°",
+      "nets": [],
+      "ref": "C5",
+      "refs": [
+        "C5"
+      ],
+      "at": {
+        "x_mm": 15.113,
+        "y_mm": -24.003
+      },
+      "layerId": 2,
+      "correct": {
+        "rotation": 0
+      },
+      "line": 6,
+      "valid": true,
+      "evidence": "重新解析确认 C5：角度由 0° 改为 90°，C0603"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "rotate_180-1",
+        "kind": "rotate_180",
+        "valid": true,
+        "detected": true,
+        "finding": "A2-002",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "offset-1",
+        "kind": "offset",
+        "valid": true,
+        "detected": true,
+        "finding": "A1-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "side-1",
+        "kind": "side",
+        "valid": true,
+        "detected": true,
+        "finding": "A3-001",
+        "errorMm": 0,
+        "hasRegion": false
+      },
+      {
+        "id": "rotate_90-1",
+        "kind": "rotate_90",
+        "valid": true,
+        "detected": true,
+        "finding": "A2-001",
+        "errorMm": 0,
+        "hasRegion": false
+      }
+    ],
+    "byKind": {
+      "rotate_180": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "offset": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "side": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      },
+      "rotate_90": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0
+      }
+    },
+    "falsePositives": []
+  }
+}

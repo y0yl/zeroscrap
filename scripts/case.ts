@@ -6,6 +6,12 @@ import { join, resolve } from 'node:path';
 import { unzipPackage, type CheckResult, type Finding } from '@zeroscrap/core';
 import {
   buildBoard,
+  analyticCreepage,
+  layerKinds,
+  slotKinds,
+  runProductionFault,
+  checkProjectPackage,
+  type ProductionKind,
   placementKinds,
   bomStencilKinds,
   injectAssembly,
@@ -28,14 +34,15 @@ interface Expectation {
   actual: string;
 }
 
-async function run(id: 'T1' | 'T2' | 'T3' | 'T4'): Promise<boolean> {
+async function run(id: 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6'): Promise<boolean> {
   const started = Date.now();
   const dir = join('runs', 'cases', id, stamp());
   mkdirSync(dir, { recursive: true });
   const client = connect();
   const git = gitState();
-  console.log(`${id}：生成语料板（种子 ${SPEC.seed}，${SPEC.copperLayers} 层，${SPEC.size} 档）`);
-  const built = await buildBoard(client, SPEC);
+  const spec: BoardSpec = id === 'T5' ? { ...SPEC, size: 'HV' } : SPEC;
+  console.log(`${id}：生成语料板（种子 ${spec.seed}，${spec.copperLayers} 层，${spec.size} 档）`);
+  const built = await buildBoard(client, spec);
   const expectations: Expectation[] = [
     {
       text: 'EDA 自身判据：原板没有剩余飞线，DRC 没有错误',
@@ -45,7 +52,7 @@ async function run(id: 'T1' | 'T2' | 'T3' | 'T4'): Promise<boolean> {
   ];
   console.log(`${id}：导出并核验`);
   const clean = await exportBoard(client, built.design.name);
-  const extra = { case: id, spec: SPEC, git };
+  const extra = { case: id, spec, git };
   let detail: Record<string, unknown>;
   let reportDir = dir;
   if (id === 'T1') {
@@ -60,6 +67,91 @@ async function run(id: 'T1' | 'T2' | 'T3' | 'T4'): Promise<boolean> {
       notRun: skipped.map((c) => c.code),
       timingsMs: run.timings,
     };
+  } else if (id === 'T5' || id === 'T6') {
+    const design = built.design;
+    reportDir = join(dir, 'clean');
+    const base = await checkProjectPackage(reportDir, clean, design.name, design);
+    const errors = base.run.outcome.findings.filter((f) => f.severity === 'error').length;
+    const checks = base.run.outcome.checks;
+    const required = id === 'T5' ? ['C1', 'C2', 'C3', 'N4', 'F4'] : ['F4'];
+    const incomplete = required.filter(
+      (code) => !checks.some((c) => c.code === code && c.status === 'pass'),
+    );
+    expectations.push({
+      text: '原板工程模式无 error，' + required.join('、') + ' 通过',
+      pass: !errors && !incomplete.length && base.source.board.pcbUuid === clean.board.pcbUuid,
+      actual: errors + ' 个 error，未通过 ' + (incomplete.join('、') || '无'),
+    });
+    const batches: Record<string, unknown> = {};
+    const measure = (stage: string, outcome: typeof base.run.outcome, obstacle: boolean) => {
+      const expected = analyticCreepage(design, obstacle);
+      const reading = outcome.clearance?.measurements.find(
+        (m) => m.layer === 'TOP' && m.ruleIndex === 0,
+      )?.creepage;
+      const actual = reading?.actualMm;
+      const error = typeof actual === 'number' ? Math.abs(actual - expected) : null;
+      const path = reading?.path ?? [];
+      const length = path
+        .slice(1)
+        .reduce((d, p, i) => d + Math.hypot(p.x_mm - path[i]!.x_mm, p.y_mm - path[i]!.y_mm), 0);
+      expectations.push({
+        text: stage + ' 爬电路径和实测值与解析解误差 ≤0.05 mm',
+        pass:
+          error !== null &&
+          error <= 0.05 &&
+          path.length >= (obstacle ? 4 : 2) &&
+          Math.abs(length - expected) <= 0.05 &&
+          reading?.status === (obstacle ? 'pass' : 'fail'),
+        actual: `解析 ${expected} mm，实测 ${actual ?? '未取得'} mm，误差 ${error ?? '未知'} mm`,
+      });
+      return { expected, reading, error };
+    };
+    if (id === 'T5') batches.clean = measure('原板', base.run.outcome, true);
+    const kinds: readonly ProductionKind[] = id === 'T5' ? slotKinds : [...layerKinds, 'stale'];
+    if (isClean(built.eda) && !errors) {
+      for (const kind of kinds) {
+        const out = join(dir, kind);
+        const { run, score, fault, refreshed } = await runProductionFault(
+          client,
+          out,
+          clean,
+          design,
+          kind,
+        );
+        const result = score.faults[0]!;
+        const expected =
+          id === 'T5'
+            ? 'C3 和 C2'
+            : kind === 'stale'
+              ? 'F4 差异区域覆盖器件新旧位置'
+              : fault.expected;
+        expectations.push({
+          text: kind + ' 检出 ' + expected + '，无额外 error',
+          pass: result.detected && !score.falsePositives.length,
+          actual:
+            [result.finding ?? '未匹配', ...(result.related ?? [])].join('、') +
+            '，误报 ' +
+            score.falsePositives.length,
+        });
+        if (kind === 'stale')
+          expectations.push({
+            text: '副本重新导出后 F4 通过，0 个 error',
+            pass: !!refreshed?.pass && !refreshed.errors,
+            actual: refreshed
+              ? `F4 ${refreshed.pass ? '通过' : '未通过'}，${refreshed.errors} 个 error`
+              : '未执行',
+          });
+        batches[kind] = {
+          fault,
+          score,
+          refreshed,
+          timingsMs: run.timings,
+          ...(id === 'T5' && { creepage: measure(kind, run.outcome, false) }),
+        };
+        reportDir = out;
+      }
+    }
+    detail = { batches };
   } else {
     // 先确认原板干净，报出的问题才能归因于注入的故障。
     const base = await checkClean(join(dir, 'clean'), clean, extra);
@@ -151,7 +243,7 @@ async function run(id: 'T1' | 'T2' | 'T3' | 'T4'): Promise<boolean> {
     case: id,
     pass,
     board: built.design.name,
-    spec: SPEC,
+    spec,
     counts: built.counts,
     editorVersion: clean.editorVersion,
     git,
@@ -343,7 +435,7 @@ function fileCase(id: 'T8' | 'T9', dir: string) {
 }
 
 const id = process.argv[2];
-if (id === 'T1' || id === 'T2' || id === 'T3' || id === 'T4') {
+if (id === 'T1' || id === 'T2' || id === 'T3' || id === 'T4' || id === 'T5' || id === 'T6') {
   process.exitCode = (await run(id)) ? 0 : 1;
 } else if (id === 'T8' || id === 'T9') {
   const dir =
@@ -352,6 +444,6 @@ if (id === 'T1' || id === 'T2' || id === 'T3' || id === 'T4') {
       : join('runs', 'cases', id, stamp());
   process.exitCode = fileCase(id, dir) ? 0 : 1;
 } else {
-  console.error('用法：npm run case -- T1 | T2 | T3 | T4 | T8 | T9');
+  console.error('用法：npm run case -- T1 | T2 | T3 | T4 | T5 | T6 | T8 | T9');
   process.exitCode = 4;
 }

@@ -1,0 +1,68 @@
+{
+  "faults": [
+    {
+      "id": "stale-1",
+      "kind": "stale",
+      "expected": "F4",
+      "target": {
+        "type": "move",
+        "ref": "C2",
+        "side": "T",
+        "from": {
+          "x_mm": 19.431,
+          "y_mm": -24.003
+        },
+        "to": {
+          "x_mm": 19.558,
+          "y_mm": -24.003
+        }
+      },
+      "at": {
+        "x_mm": 19.431,
+        "y_mm": -24.003
+      },
+      "nets": [],
+      "valid": true,
+      "evidence": "副本导出确认 C2 移动了 5 mil"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "stale-1",
+        "kind": "stale",
+        "valid": true,
+        "detected": true,
+        "related": [
+          "A1-001",
+          "F4-002",
+          "F4-003"
+        ],
+        "finding": "F4-001",
+        "errorMm": 0.06349999999999767,
+        "hasRegion": true
+      }
+    ],
+    "byKind": {
+      "stale": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 0.06349999999999767
+      }
+    },
+    "falsePositives": []
+  },
+  "refreshed": {
+    "pass": true,
+    "errors": 0,
+    "timingsMs": {
+      "导出": 17131,
+      "解析": 19,
+      "标准答案": 170,
+      "核验": 1123,
+      "F4": 1657
+    }
+  }
+}

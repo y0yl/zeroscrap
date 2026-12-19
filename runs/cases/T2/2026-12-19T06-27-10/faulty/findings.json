@@ -1,0 +1,1000 @@
+{
+  "tool": {
+    "name": "ZeroScrap",
+    "version": "0.0.0"
+  },
+  "checkedAt": "2026-12-19T11:28:52.154Z",
+  "editorVersion": "4.1.128",
+  "project": "ZeroScrap-Scratch",
+  "board": "ZS-S1-2L-M_1",
+  "mode": "live",
+  "inputs": [
+    {
+      "name": "PCB_Netlist.enet",
+      "sha256": "34566ad3cc291558c516a6b5f5165ff5e5510d882c7875c36945104ef89cbe94"
+    },
+    {
+      "name": "SCH_Netlist.enet",
+      "sha256": "501ea13e60d63707b9fd509b2da9fb5b01ffef067b67cc934f1019d8dfe92289"
+    },
+    {
+      "name": "Gerber_PCB85_1_2026-12-19.zip",
+      "sha256": "e686a9b196096cc960752f038e79fdd44080706bc500ac07520cc6ea9e22d36b"
+    },
+    {
+      "name": "PickAndPlace",
+      "sha256": "06f2d373233aa04bd0c4ec55f4e3758ec19b8941064723aa0da702a2bfe46146"
+    },
+    {
+      "name": "BOM.csv",
+      "sha256": "8b58795e31f029cbc898e8fbb01b72d5716310f71a6df070c0c9da7d4566f119"
+    }
+  ],
+  "case": "T2",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "timingsMs": {
+    "标准答案": 143,
+    "解析": 26,
+    "解析工程导出": 19,
+    "核验": 2043,
+    "F4": 6
+  },
+  "checks": [
+    {
+      "code": "F1",
+      "title": "必需层与叠层、钻孔一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 11,
+        "skipped": 0,
+        "note": "按工程 2 层叠层、板框、双面阻焊与丝印、贴装表贴焊盘和孔的金属化属性核对。"
+      }
+    },
+    {
+      "code": "F2",
+      "title": "解析与格式合规",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "F3",
+      "title": "各层坐标单位、格式与原点一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 14,
+        "skipped": 0,
+        "note": "铜、阻焊、钢网与钻孔按焊盘和孔心核对，板框按外框，丝印和文档等按工程当场导出图形核对。"
+      }
+    },
+    {
+      "code": "F4",
+      "title": "生产文件与工程导出图形一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 12,
+        "skipped": 0,
+        "note": "逐层成像异或，忽略厚度不足 0.003 mm 的离散与舍入薄片，间隔 ≤1 mm 合并，每层标出最大的五处。钻孔按金属化与层对合并，不比 GDD。"
+      }
+    },
+    {
+      "code": "N1",
+      "title": "断路",
+      "status": "fail",
+      "counts": {
+        "error": 5,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N2",
+      "title": "短路",
+      "status": "fail",
+      "counts": {
+        "error": 3,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N3",
+      "title": "错连或缺焊盘",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N4",
+      "title": "原理图与 PCB 网表一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N5",
+      "title": "孤铜、悬空过孔",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A1",
+      "title": "坐标与焊盘一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 30,
+        "skipped": 0,
+        "note": "按原点、焊盘外框和可用的 1 脚坐标核对。"
+      }
+    },
+    {
+      "code": "A2",
+      "title": "旋转角偏置",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 30,
+        "skipped": 0,
+        "note": "按设计角度核对。"
+      }
+    },
+    {
+      "code": "A3",
+      "title": "面别与镜像",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 30,
+        "skipped": 0,
+        "note": "按设计面别核对。"
+      }
+    },
+    {
+      "code": "A4",
+      "title": "1 脚与极性",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B1",
+      "title": "位号集合一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 30,
+        "skipped": 0,
+        "note": "按位号与工程核对。扣除不贴件。"
+      }
+    },
+    {
+      "code": "B2",
+      "title": "封装一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 30,
+        "skipped": 0,
+        "note": "按位号与工程核对。跳过不贴件、封装名缺失及位号无法唯一匹配的行。"
+      }
+    },
+    {
+      "code": "B3",
+      "title": "料号与封装匹配",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B4",
+      "title": "不贴件标注一致",
+      "status": "not_run",
+      "reason": "没有声明不贴件。",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 0,
+        "skipped": 0,
+        "note": "没有声明不贴件。"
+      }
+    },
+    {
+      "code": "S1",
+      "title": "钢网缺开口",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 78,
+        "skipped": 0,
+        "note": "仅检查贴装器件的表贴焊盘。"
+      }
+    },
+    {
+      "code": "S2",
+      "title": "钢网多开口",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 78,
+        "skipped": 0,
+        "note": "按实际开口与焊盘的交叠核对。"
+      }
+    },
+    {
+      "code": "S3",
+      "title": "面积比与宽厚比",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 78,
+        "skipped": 0,
+        "note": "钢网厚度 0.12 mm，面积比 ≥ 0.66，宽厚比 ≥ 1.5。"
+      }
+    },
+    {
+      "code": "C1",
+      "title": "电气间隙",
+      "status": "not_run",
+      "reason": "未配置爬电规则",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "C2",
+      "title": "爬电距离（含开槽）",
+      "status": "not_run",
+      "reason": "未配置爬电规则",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "C3",
+      "title": "开槽与非金属化孔的尺寸和位置",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 3,
+        "skipped": 0,
+        "note": "设计有 3 处开槽或非金属化孔，生产文件有 3 处。按轮廓核对，容差 0.005 mm。"
+      }
+    },
+    {
+      "code": "M1",
+      "title": "工艺下限",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "N1-001",
+      "code": "N1",
+      "severity": "error",
+      "kind": "gap",
+      "message": "网络 SIG4 断路：铜皮断开，间隙 0.400 mm",
+      "layer": "TOP",
+      "at": {
+        "x_mm": 6.917004,
+        "y_mm": -23.0840055
+      },
+      "region": {
+        "min": {
+          "x_mm": 6.775581,
+          "y_mm": -23.225427
+        },
+        "max": {
+          "x_mm": 7.058427,
+          "y_mm": -22.942584
+        }
+      },
+      "nets": [
+        "SIG4"
+      ],
+      "refs": [
+        "LED1.1",
+        "Q4.3"
+      ],
+      "evidence": {
+        "sideA": [
+          "LED1.1"
+        ],
+        "sideB": [
+          "Q4.3"
+        ],
+        "pointA": {
+          "x_mm": 7.058427,
+          "y_mm": -23.225427
+        },
+        "pointB": {
+          "x_mm": 6.775581,
+          "y_mm": -22.942584
+        },
+        "gap_mm": 0.4000025279482618
+      },
+      "hint": "检查断口处是否漏了走线，或覆铜没有连上。"
+    },
+    {
+      "id": "N1-002",
+      "code": "N1",
+      "severity": "error",
+      "kind": "gap",
+      "message": "网络 SIG6 断路：铜皮断开，间隙 0.400 mm",
+      "layer": "BOTTOM",
+      "at": {
+        "x_mm": 8.667,
+        "y_mm": -17.0840155
+      },
+      "region": {
+        "min": {
+          "x_mm": 8.525583,
+          "y_mm": -17.225438
+        },
+        "max": {
+          "x_mm": 8.808417,
+          "y_mm": -16.942593
+        }
+      },
+      "nets": [
+        "SIG6"
+      ],
+      "refs": [
+        "C4.1",
+        "C6.2",
+        "R3.2",
+        "U1.6"
+      ],
+      "evidence": {
+        "sideA": [
+          "C4.1",
+          "C6.2",
+          "R3.2"
+        ],
+        "sideB": [
+          "U1.6"
+        ],
+        "pointA": {
+          "x_mm": 8.808417,
+          "y_mm": -17.225438
+        },
+        "pointB": {
+          "x_mm": 8.525583,
+          "y_mm": -16.942593
+        },
+        "gap_mm": 0.3999954569504509
+      },
+      "hint": "检查断口处是否漏了走线，或覆铜没有连上。"
+    },
+    {
+      "id": "N1-003",
+      "code": "N1",
+      "severity": "error",
+      "kind": "missing_hole",
+      "message": "网络 SIG5 断路：钻孔文件缺少 过孔（9.017, -2.984） 的金属化孔",
+      "layer": null,
+      "at": {
+        "x_mm": 9.017,
+        "y_mm": -2.984043
+      },
+      "region": {
+        "min": {
+          "x_mm": 9.017,
+          "y_mm": -2.984043
+        },
+        "max": {
+          "x_mm": 9.017,
+          "y_mm": -2.984043
+        }
+      },
+      "nets": [
+        "SIG5"
+      ],
+      "refs": [
+        "C5.1",
+        "Q5.2",
+        "R12.2",
+        "U1.3"
+      ],
+      "evidence": {
+        "sideA": [
+          "C5.1",
+          "Q5.2",
+          "R12.2"
+        ],
+        "sideB": [
+          "U1.3"
+        ],
+        "pointA": {
+          "x_mm": 9.017,
+          "y_mm": -2.984043
+        },
+        "pointB": {
+          "x_mm": 9.017,
+          "y_mm": -2.984043
+        },
+        "gap_mm": 0
+      },
+      "hint": "检查是否漏传钻孔文件，或过孔在导出后被删除。"
+    },
+    {
+      "id": "N1-004",
+      "code": "N1",
+      "severity": "error",
+      "kind": "missing_hole",
+      "message": "网络 SIG10 断路：钻孔文件缺少 过孔（17.367, -6.734） 的金属化孔",
+      "layer": null,
+      "at": {
+        "x_mm": 17.366983,
+        "y_mm": -6.734035
+      },
+      "region": {
+        "min": {
+          "x_mm": 17.366983,
+          "y_mm": -6.734035
+        },
+        "max": {
+          "x_mm": 17.366983,
+          "y_mm": -6.734035
+        }
+      },
+      "nets": [
+        "SIG10"
+      ],
+      "refs": [
+        "C1.2",
+        "Q6.3",
+        "R7.1",
+        "R9.2"
+      ],
+      "evidence": {
+        "sideA": [
+          "C1.2",
+          "R7.1",
+          "R9.2"
+        ],
+        "sideB": [
+          "Q6.3"
+        ],
+        "pointA": {
+          "x_mm": 17.366983,
+          "y_mm": -6.734035
+        },
+        "pointB": {
+          "x_mm": 17.366983,
+          "y_mm": -6.734035
+        },
+        "gap_mm": 0
+      },
+      "hint": "检查是否漏传钻孔文件，或过孔在导出后被删除。"
+    },
+    {
+      "id": "N1-005",
+      "code": "N1",
+      "severity": "error",
+      "kind": "gap",
+      "message": "网络 SIG14 断路：铜皮断开，间隙 0.400 mm",
+      "layer": "TOP",
+      "at": {
+        "x_mm": 20.21698,
+        "y_mm": -28.73399
+      },
+      "region": {
+        "min": {
+          "x_mm": 20.01698,
+          "y_mm": -28.73399
+        },
+        "max": {
+          "x_mm": 20.41698,
+          "y_mm": -28.73399
+        }
+      },
+      "nets": [
+        "SIG14"
+      ],
+      "refs": [
+        "J1.2",
+        "LED4.1",
+        "R12.1"
+      ],
+      "evidence": {
+        "sideA": [
+          "J1.2",
+          "LED4.1"
+        ],
+        "sideB": [
+          "R12.1"
+        ],
+        "pointA": {
+          "x_mm": 20.01698,
+          "y_mm": -28.73399
+        },
+        "pointB": {
+          "x_mm": 20.41698,
+          "y_mm": -28.73399
+        },
+        "gap_mm": 0.4
+      },
+      "hint": "检查断口处是否漏了走线，或覆铜没有连上。"
+    },
+    {
+      "id": "N2-001",
+      "code": "N2",
+      "severity": "error",
+      "message": "网络 SIG12、SIG7 短路",
+      "layer": "TOP",
+      "at": {
+        "x_mm": 3.302,
+        "y_mm": -4.380291
+      },
+      "nets": [
+        "SIG12",
+        "SIG7"
+      ],
+      "refs": [
+        "Q3.1",
+        "R11.2",
+        "U1.7",
+        "U1.8"
+      ],
+      "hint": "检查桥接区域的走线、覆铜或填充；若是有意短接，请加入允许短接的网络。",
+      "kind": "bridge",
+      "region": {
+        "min": {
+          "x_mm": 2.97299,
+          "y_mm": -4.483899
+        },
+        "max": {
+          "x_mm": 3.63101,
+          "y_mm": -4.276683
+        },
+        "outline": [
+          {
+            "x_mm": 3.63101,
+            "y_mm": -4.280695
+          },
+          {
+            "x_mm": 2.97299,
+            "y_mm": -4.276683
+          },
+          {
+            "x_mm": 2.97299,
+            "y_mm": -4.479887
+          },
+          {
+            "x_mm": 3.63101,
+            "y_mm": -4.483899
+          }
+        ],
+        "area_mm2": 0.13371229608
+      },
+      "evidence": {
+        "bridge_area_mm2": 0.13371229608
+      }
+    },
+    {
+      "id": "N2-002",
+      "code": "N2",
+      "severity": "error",
+      "message": "网络 SIG1、SIG11 短路",
+      "layer": "BOTTOM",
+      "at": {
+        "x_mm": 9.424359,
+        "y_mm": -28.481037
+      },
+      "nets": [
+        "SIG1",
+        "SIG11"
+      ],
+      "refs": [
+        "C1.1",
+        "C5.2",
+        "LED4.2",
+        "Q1.1",
+        "Q2.1",
+        "R11.1",
+        "U1.13",
+        "U1.16"
+      ],
+      "hint": "检查桥接区域的走线、覆铜或填充；若是有意短接，请加入允许短接的网络。",
+      "kind": "bridge",
+      "region": {
+        "min": {
+          "x_mm": 9.121868,
+          "y_mm": -28.627374
+        },
+        "max": {
+          "x_mm": 9.64065,
+          "y_mm": -28.324638
+        },
+        "outline": [
+          {
+            "x_mm": 9.64065,
+            "y_mm": -28.535046
+          },
+          {
+            "x_mm": 9.64065,
+            "y_mm": -28.324638
+          },
+          {
+            "x_mm": 9.121868,
+            "y_mm": -28.464042
+          },
+          {
+            "x_mm": 9.12675,
+            "y_mm": -28.466293
+          },
+          {
+            "x_mm": 9.1271,
+            "y_mm": -28.466471
+          },
+          {
+            "x_mm": 9.1358,
+            "y_mm": -28.471343
+          },
+          {
+            "x_mm": 9.136135,
+            "y_mm": -28.471549
+          },
+          {
+            "x_mm": 9.144427,
+            "y_mm": -28.477089
+          },
+          {
+            "x_mm": 9.144745,
+            "y_mm": -28.47732
+          },
+          {
+            "x_mm": 9.152576,
+            "y_mm": -28.483494
+          },
+          {
+            "x_mm": 9.152874,
+            "y_mm": -28.483749
+          },
+          {
+            "x_mm": 9.160196,
+            "y_mm": -28.490518
+          },
+          {
+            "x_mm": 9.160338,
+            "y_mm": -28.490653
+          },
+          {
+            "x_mm": 9.297059,
+            "y_mm": -28.627374
+          }
+        ],
+        "area_mm2": 0.0898499679395
+      },
+      "evidence": {
+        "bridge_area_mm2": 0.0898499679395
+      }
+    },
+    {
+      "id": "N2-003",
+      "code": "N2",
+      "severity": "error",
+      "message": "网络 SIG9、VCC 短路",
+      "layer": "BOTTOM",
+      "at": {
+        "x_mm": 14.540278,
+        "y_mm": -10.960742
+      },
+      "nets": [
+        "SIG9",
+        "VCC"
+      ],
+      "refs": [
+        "C2.2",
+        "LED3.2",
+        "Q1.3",
+        "Q2.2",
+        "Q3.2",
+        "Q4.2",
+        "Q5.1",
+        "Q6.1",
+        "R1.2",
+        "R10.1",
+        "R5.1",
+        "R6.1",
+        "U1.1",
+        "U1.15"
+      ],
+      "hint": "检查桥接区域的走线、覆铜或填充；若是有意短接，请加入允许短接的网络。",
+      "kind": "bridge",
+      "region": {
+        "min": {
+          "x_mm": 14.402072,
+          "y_mm": -11.09895
+        },
+        "max": {
+          "x_mm": 14.670494,
+          "y_mm": -10.830526
+        },
+        "outline": [
+          {
+            "x_mm": 14.670494,
+            "y_mm": -10.97421
+          },
+          {
+            "x_mm": 14.52681,
+            "y_mm": -10.830526
+          },
+          {
+            "x_mm": 14.402072,
+            "y_mm": -10.955264
+          },
+          {
+            "x_mm": 14.403309,
+            "y_mm": -10.955832
+          },
+          {
+            "x_mm": 14.403537,
+            "y_mm": -10.955943
+          },
+          {
+            "x_mm": 14.417225,
+            "y_mm": -10.963093
+          },
+          {
+            "x_mm": 14.417447,
+            "y_mm": -10.963216
+          },
+          {
+            "x_mm": 14.430755,
+            "y_mm": -10.971051
+          },
+          {
+            "x_mm": 14.430969,
+            "y_mm": -10.971185
+          },
+          {
+            "x_mm": 14.443863,
+            "y_mm": -10.979683
+          },
+          {
+            "x_mm": 14.444071,
+            "y_mm": -10.979828
+          },
+          {
+            "x_mm": 14.456518,
+            "y_mm": -10.988968
+          },
+          {
+            "x_mm": 14.456719,
+            "y_mm": -10.989123
+          },
+          {
+            "x_mm": 14.468688,
+            "y_mm": -10.998882
+          },
+          {
+            "x_mm": 14.46888,
+            "y_mm": -10.999047
+          },
+          {
+            "x_mm": 14.480339,
+            "y_mm": -11.009399
+          },
+          {
+            "x_mm": 14.480523,
+            "y_mm": -11.009574
+          },
+          {
+            "x_mm": 14.491442,
+            "y_mm": -11.020494
+          },
+          {
+            "x_mm": 14.491616,
+            "y_mm": -11.020677
+          },
+          {
+            "x_mm": 14.501969,
+            "y_mm": -11.032136
+          },
+          {
+            "x_mm": 14.502134,
+            "y_mm": -11.032328
+          },
+          {
+            "x_mm": 14.511893,
+            "y_mm": -11.044296
+          },
+          {
+            "x_mm": 14.512048,
+            "y_mm": -11.044497
+          },
+          {
+            "x_mm": 14.521188,
+            "y_mm": -11.056945
+          },
+          {
+            "x_mm": 14.521333,
+            "y_mm": -11.057153
+          },
+          {
+            "x_mm": 14.529831,
+            "y_mm": -11.070047
+          },
+          {
+            "x_mm": 14.529965,
+            "y_mm": -11.070262
+          },
+          {
+            "x_mm": 14.537799,
+            "y_mm": -11.08357
+          },
+          {
+            "x_mm": 14.537922,
+            "y_mm": -11.083791
+          },
+          {
+            "x_mm": 14.545072,
+            "y_mm": -11.097479
+          },
+          {
+            "x_mm": 14.545183,
+            "y_mm": -11.097706
+          },
+          {
+            "x_mm": 14.545754,
+            "y_mm": -11.09895
+          }
+        ],
+        "area_mm2": 0.03351790559
+      },
+      "evidence": {
+        "bridge_area_mm2": 0.03351790559
+      }
+    }
+  ],
+  "stats": {
+    "islands": [
+      51,
+      27
+    ],
+    "holes": 61,
+    "platedHoles": 59,
+    "pins": 80,
+    "nets": 18,
+    "physicalNets": 27
+  },
+  "warnings": [
+    "Gerber_TopLayer.GTL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopLayer.GTL:37 绘制模式与操作码写在同一块",
+    "Gerber_TopLayer.GTL:309 已忽略区域中的零长度段",
+    "Gerber_TopLayer.GTL:1859 使用已弃用的 G54 前缀",
+    "Gerber_BottomLayer.GBL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomLayer.GBL:31 绘制模式与操作码写在同一块",
+    "Gerber_BottomLayer.GBL:103 已忽略区域中的零长度段",
+    "Gerber_BottomLayer.GBL:1009 使用已弃用的 G54 前缀",
+    "Gerber_TopSilkscreenLayer.GTO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopSilkscreenLayer.GTO:23 使用已弃用的 G54 前缀",
+    "Gerber_TopSilkscreenLayer.GTO:24 绘制模式与操作码写在同一块",
+    "Gerber_BottomSilkscreenLayer.GBO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomSilkscreenLayer.GBO:20 使用已弃用的 G54 前缀",
+    "Gerber_BottomSilkscreenLayer.GBO:21 绘制模式与操作码写在同一块",
+    "Gerber_TopSolderMaskLayer.GTS:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopSolderMaskLayer.GTS:35 使用已弃用的 G54 前缀",
+    "Gerber_TopSolderMaskLayer.GTS:36 绘制模式与操作码写在同一块",
+    "Gerber_BottomSolderMaskLayer.GBS:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomSolderMaskLayer.GBS:28 使用已弃用的 G54 前缀",
+    "Gerber_BottomSolderMaskLayer.GBS:29 绘制模式与操作码写在同一块",
+    "Gerber_TopPasteMaskLayer.GTP:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_TopPasteMaskLayer.GTP:27 绘制模式与操作码写在同一块",
+    "Gerber_TopPasteMaskLayer.GTP:244 使用已弃用的 G54 前缀",
+    "Gerber_BottomPasteMaskLayer.GBP:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BottomPasteMaskLayer.GBP:22 绘制模式与操作码写在同一块",
+    "Gerber_BottomPasteMaskLayer.GBP:135 使用已弃用的 G54 前缀",
+    "Gerber_BoardOutlineLayer.GKO:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_BoardOutlineLayer.GKO:20 使用已弃用的 G54 前缀",
+    "Gerber_BoardOutlineLayer.GKO:21 绘制模式与操作码写在同一块",
+    "Gerber_DocumentLayer.GDL:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_DocumentLayer.GDL:21 绘制模式与操作码写在同一块",
+    "Gerber_DocumentLayer.GDL:118 使用已弃用的 G54 前缀",
+    "Gerber_DrillDrawingLayer.GDD:11 FS 小数位不足六位，坐标分辨率较低",
+    "Gerber_DrillDrawingLayer.GDD:24 使用已弃用的 G54 前缀",
+    "Gerber_DrillDrawingLayer.GDD:25 绘制模式与操作码写在同一块",
+    "Gerber_DrillDrawingLayer.GDD:2722 已忽略区域中的零长度段",
+    "Drill_PTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_PTH_Through.DRL:13 非 XNC，显式声明绝对坐标",
+    "Drill_NPTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_NPTH_Through.DRL:11 非 XNC，显式声明绝对坐标",
+    "Drill_PTH_Through_Via.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "Drill_PTH_Through_Via.DRL:11 非 XNC，显式声明绝对坐标"
+  ]
+}

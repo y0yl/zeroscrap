@@ -1,0 +1,426 @@
+{
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "seeds": [
+    2
+  ],
+  "layers": [
+    2,
+    4
+  ],
+  "size": "M",
+  "counts": {
+    "open": 0,
+    "short": 0,
+    "missing_hole": 0,
+    "stale": 1
+  },
+  "total": {
+    "boards": 2,
+    "failed": 0,
+    "edaClean": 2,
+    "cleanWithErrors": 0,
+    "files": 40,
+    "filesParsed": 40,
+    "padsCompared": 308,
+    "padsMissing": 0,
+    "maxPadErrorMm": 0.0017066048165876012,
+    "validFaults": 2,
+    "detected": 2,
+    "within1mm": 2,
+    "maxLocationErrorMm": 0.06350000000000122,
+    "injectionFailures": 0,
+    "byKind": {
+      "stale": {
+        "valid": 2,
+        "detected": 2,
+        "within1mm": 2,
+        "falsePositives": 0,
+        "failed": 0
+      }
+    },
+    "falsePositives": 0
+  },
+  "boards": [
+    {
+      "board": "ZS-S2-2L-M",
+      "spec": {
+        "seed": 2,
+        "copperLayers": 2,
+        "size": "M"
+      },
+      "ms": 140812,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 452,
+          "vias": 81,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 125,
+        "maxErrorMm": 0.0017066048165876012,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [],
+        "bottomPaste": true,
+        "topParts": 22,
+        "bottomParts": 8,
+        "multiDesignatorRows": 6,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 128,
+          "解析": 20,
+          "核验": 1353
+        }
+      },
+      "production": {
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002",
+                  "F4-003"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000033,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000033
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 18281,
+            "解析": 42,
+            "标准答案": 209,
+            "核验": 1331,
+            "F4": 1916
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 17356,
+              "解析": 22,
+              "标准答案": 151,
+              "核验": 1314,
+              "F4": 1571
+            }
+          }
+        }
+      }
+    },
+    {
+      "board": "ZS-S2-4L-M",
+      "spec": {
+        "seed": 2,
+        "copperLayers": 4,
+        "size": "M"
+      },
+      "ms": 152086,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 793,
+          "vias": 132,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer1.G1",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer2.G2",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 183,
+        "maxErrorMm": 0.0017066048165876012,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [
+          "Gerber_InnerLayer1.G1",
+          "Gerber_InnerLayer2.G2"
+        ],
+        "bottomPaste": true,
+        "topParts": 27,
+        "bottomParts": 3,
+        "multiDesignatorRows": 8,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 354,
+          "解析": 33,
+          "核验": 2205
+        }
+      },
+      "production": {
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002",
+                  "F4-003"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000122,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000122
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 18003,
+            "解析": 43,
+            "标准答案": 402,
+            "核验": 2273,
+            "F4": 2749
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 17784,
+              "解析": 28,
+              "标准答案": 409,
+              "核验": 2159,
+              "F4": 2617
+            }
+          }
+        }
+      }
+    }
+  ]
+}

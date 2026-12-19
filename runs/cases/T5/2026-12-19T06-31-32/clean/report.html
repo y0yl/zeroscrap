@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZS-S1-2L-HV 核验报告</title>
+<style>
+:root{--ink:#1d2823;--soft:#5d6b65;--line:#d9dfdb;--paper:#fbfcfa;--panel:#fff;--error:#c22f3d;--warning:#a86a00;--info:#33658f;--pass:#1d7a4f}
+@media(prefers-color-scheme:dark){:root{--ink:#e4ebe7;--soft:#9aa8a1;--line:#33403a;--paper:#151b18;--panel:#1c2420;--error:#ff7a85;--warning:#e9ad4a;--info:#86b8e4;--pass:#62c796}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px;line-height:1.3}
+h2{font-size:18px;margin:36px 0 12px}
+.verdict{font-size:18px;font-weight:600;margin:0 0 16px}
+.verdict.fail,.fail{color:var(--error)}.verdict.pass,.pass{color:var(--pass)}.not_run{color:var(--soft)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 20px;margin:0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);white-space:nowrap}
+td.n{white-space:nowrap}td.m{min-width:17em}
+tr[data-id]{cursor:pointer}tr[data-id]:hover,tr.on{background:color-mix(in srgb,var(--info) 12%,transparent)}
+.error{color:var(--error)}.warning{color:var(--warning)}.info{color:var(--info)}
+.hint{color:var(--soft);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;padding:4px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.board{position:relative;border:1px solid var(--line);background:#eef1ee;max-width:900px;margin:0 auto}
+.board[hidden]{display:none}.board svg{display:block;width:100%;height:auto}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid currentColor;background:transparent;padding:0;cursor:pointer;box-shadow:0 0 0 1.5px #fff}
+.pin.error{color:#e0192d}.pin.warning{color:#ffb020}.pin.info{color:#2f8de0;width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2px}
+.pin.on{outline:4px solid #ffe14d}
+.pin.route{width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #00efff;box-shadow:0 0 0 1px #123}
+.region{position:absolute;border:1.5px dashed #e0192d;pointer-events:none}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>ZS-S1-2L-HV 核验报告</h1>
+<p class="verdict pass">已执行的 20 项检查没有发现错误，警告 0 个，提示 0 个，另有 4 项检查未执行</p>
+<dl><dt>模式</dt><dd>工程模式（核验已有文件）</dd><dt>工程</dt><dd>ZeroScrap-Scratch</dd><dt>板子</dt><dd>ZS-S1-2L-HV</dd><dt>客户端</dt><dd>嘉立创EDA专业版 4.1.128</dd><dt>核验时间</dt><dd>2026/12/19 06:32:28</dd><dt>标准答案</dt><dd>EDA 工程的图元与网表</dd><dt>耗时</dt><dd>导出 15579 ms，解析 21 ms，标准答案 13 ms，核验 32 ms，F4 2 ms</dd><dt>版本</dt><dd>ZeroScrap 0.0.0</dd><dt>SHA-256</dt><dd>gerber.zip 3632ab15698d6dfc465ec3dbebc30431776fa507b1680d94a2cf386daab449b4</dd><dt>SHA-256</dt><dd>pnp.csv b08c09b2f5cfa567e76b67802220977d9ba8e72bdab2e9a8a97a91320441c6a4</dd><dt>SHA-256</dt><dd>bom.csv ca14aca209438089598a5a82ba955a8e48e3149ca0a83e176681d91f4c5a40dd</dd><dt>SHA-256</dt><dd>PCB_Netlist.enet 457324a7c1db25b9c9a560f17309b8152464b33dc04f67cd29d7453ba100df66</dd><dt>SHA-256</dt><dd>SCH_Netlist.enet db168f6a444e91fb3b74461c16859f81e29990a4204e465093242fa9f253df4d</dd><dt>SHA-256</dt><dd>工程当场导出/Gerber_PCB86_2026-12-19.zip 9849b2497b3b949ca4832ccef7693c1e3993f000601c0af0d148f622cd8efb27</dd></dl>
+<h2>问题</h2>
+<p>没有发现问题。</p>
+<h2>电气间隙与爬电距离（mm）</h2>
+<div class="scroll"><table><thead><tr><th>规则</th><th>板面</th><th>间隙要求</th><th>实测间隙</th><th>爬电要求</th><th>实测爬电</th><th>结论</th></tr></thead><tbody>
+<tr data-id="creepage-0-TOP"><td>#1 primary 与 secondary</td><td>TOP</td><td>3</td><td class="">4.200000</td><td>6</td><td class="">11.247504</td><td class="pass">通过</td></tr>
+<tr><td>#1 primary 与 secondary</td><td>BOTTOM</td><td>3</td><td class="">—</td><td>6</td><td class="">—</td><td class="not_run">未执行，分组 primary、secondary 在 BOTTOM 面没有铜</td></tr>
+</tbody></table></div>
+<p class="hint">点击有爬电实测值的行可定位到对应板面。青色折线表示爬电路径，青色圆圈标出起点。横线表示未配置或未测量。</p>
+<h2>铜层与差异区域</h2>
+<div class="tabs"><button data-layer="TOP" aria-pressed="true">TOP</button><button data-layer="BOTTOM" aria-pressed="false">BOTTOM</button></div>
+<div class="board" data-layer="TOP"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 36.56 26.4" fill-rule="evenodd">
+
+<g transform="translate(0.5 0.5) scale(1 -1)">
+<defs><mask id="zs-drill-mask-TOP" maskUnits="userSpaceOnUse" x="-0.5" y="-25.9" width="36.56" height="26.4">
+<rect x="-0.5" y="-25.9" width="36.56" height="26.4" fill="#fff"/>
+<g id="zs-drills" fill="#000"><path d="M2.833 -5.679L2.872 -5.675L2.911 -5.668L2.949 -5.66L2.987 -5.648L3.024 -5.634L3.059 -5.618L3.094 -5.6L3.127 -5.579L3.159 -5.556L3.19 -5.531L3.218 -5.504L3.245 -5.476L3.27 -5.445L3.293 -5.413L3.314 -5.38L3.332 -5.345L3.348 -5.31L3.362 -5.273L3.374 -5.235L3.382 -5.197L3.389 -5.158L3.393 -5.119L3.394 -5.08L3.393 -5.041L3.389 -5.002L3.382 -4.963L3.374 -4.925L3.362 -4.887L3.348 -4.85L3.332 -4.815L3.314 -4.78L3.293 -4.747L3.27 -4.715L3.245 -4.684L3.218 -4.656L3.19 -4.629L3.159 -4.604L3.127 -4.581L3.094 -4.56L3.059 -4.542L3.024 -4.526L2.987 -4.512L2.949 -4.5L2.911 -4.492L2.872 -4.485L2.833 -4.481L2.794 -4.48L2.755 -4.481L2.716 -4.485L2.677 -4.492L2.639 -4.5L2.601 -4.512L2.564 -4.526L2.529 -4.542L2.494 -4.56L2.461 -4.581L2.429 -4.604L2.398 -4.629L2.37 -4.656L2.343 -4.684L2.318 -4.715L2.295 -4.747L2.274 -4.78L2.256 -4.815L2.24 -4.85L2.226 -4.887L2.214 -4.925L2.206 -4.963L2.199 -5.002L2.195 -5.041L2.194 -5.08L2.195 -5.119L2.199 -5.158L2.206 -5.197L2.214 -5.235L2.226 -5.273L2.24 -5.31L2.256 -5.345L2.274 -5.38L2.295 -5.413L2.318 -5.445L2.343 -5.476L2.37 -5.504L2.398 -5.531L2.429 -5.556L2.461 -5.579L2.494 -5.6L2.529 -5.618L2.564 -5.634L2.601 -5.648L2.639 -5.66L2.677 -5.668L2.716 -5.675L2.755 -5.679L2.794 -5.68Z"/>
+<path d="M5.373 -5.679L5.412 -5.675L5.451 -5.668L5.489 -5.66L5.527 -5.648L5.564 -5.634L5.599 -5.618L5.634 -5.6L5.667 -5.579L5.699 -5.556L5.73 -5.531L5.758 -5.504L5.785 -5.476L5.81 -5.445L5.833 -5.413L5.854 -5.38L5.872 -5.345L5.888 -5.31L5.902 -5.273L5.914 -5.235L5.922 -5.197L5.929 -5.158L5.933 -5.119L5.934 -5.08L5.933 -5.041L5.929 -5.002L5.922 -4.963L5.914 -4.925L5.902 -4.887L5.888 -4.85L5.872 -4.815L5.854 -4.78L5.833 -4.747L5.81 -4.715L5.785 -4.684L5.758 -4.656L5.73 -4.629L5.699 -4.604L5.667 -4.581L5.634 -4.56L5.599 -4.542L5.564 -4.526L5.527 -4.512L5.489 -4.5L5.451 -4.492L5.412 -4.485L5.373 -4.481L5.334 -4.48L5.295 -4.481L5.256 -4.485L5.217 -4.492L5.179 -4.5L5.141 -4.512L5.104 -4.526L5.069 -4.542L5.034 -4.56L5.001 -4.581L4.969 -4.604L4.938 -4.629L4.91 -4.656L4.883 -4.684L4.858 -4.715L4.835 -4.747L4.814 -4.78L4.796 -4.815L4.78 -4.85L4.766 -4.887L4.754 -4.925L4.746 -4.963L4.739 -5.002L4.735 -5.041L4.734 -5.08L4.735 -5.119L4.739 -5.158L4.746 -5.197L4.754 -5.235L4.766 -5.273L4.78 -5.31L4.796 -5.345L4.814 -5.38L4.835 -5.413L4.858 -5.445L4.883 -5.476L4.91 -5.504L4.938 -5.531L4.969 -5.556L5.001 -5.579L5.034 -5.6L5.069 -5.618L5.104 -5.634L5.141 -5.648L5.179 -5.66L5.217 -5.668L5.256 -5.675L5.295 -5.679L5.334 -5.68Z"/>
+<path d="M31.854 -23.174L31.957 -23.164L32.06 -23.147L32.161 -23.123L32.26 -23.093L32.358 -23.057L32.452 -23.014L32.544 -22.965L32.632 -22.91L32.716 -22.849L32.797 -22.784L32.873 -22.713L32.944 -22.637L33.009 -22.556L33.07 -22.472L33.125 -22.384L33.174 -22.292L33.217 -22.198L33.253 -22.1L33.283 -22.001L33.307 -21.9L33.324 -21.797L33.334 -21.694L33.338 -21.59L33.334 -21.486L33.324 -21.383L33.307 -21.28L33.283 -21.179L33.253 -21.08L33.217 -20.982L33.174 -20.888L33.125 -20.796L33.07 -20.708L33.009 -20.624L32.944 -20.543L32.873 -20.467L32.797 -20.396L32.716 -20.331L32.632 -20.27L32.544 -20.215L32.452 -20.166L32.358 -20.123L32.26 -20.087L32.161 -20.057L32.06 -20.033L31.957 -20.016L31.854 -20.006L31.75 -20.002L31.646 -20.006L31.543 -20.016L31.44 -20.033L31.339 -20.057L31.24 -20.087L31.142 -20.123L31.048 -20.166L30.956 -20.215L30.868 -20.27L30.784 -20.331L30.703 -20.396L30.627 -20.467L30.556 -20.543L30.491 -20.624L30.43 -20.708L30.375 -20.796L30.326 -20.888L30.283 -20.982L30.247 -21.08L30.217 -21.179L30.193 -21.28L30.176 -21.383L30.166 -21.486L30.163 -21.59L30.166 -21.694L30.176 -21.797L30.193 -21.9L30.217 -22.001L30.247 -22.1L30.283 -22.198L30.326 -22.292L30.375 -22.384L30.43 -22.472L30.491 -22.556L30.556 -22.637L30.627 -22.713L30.703 -22.784L30.784 -22.849L30.868 -22.91L30.956 -22.965L31.048 -23.014L31.142 -23.057L31.24 -23.093L31.339 -23.123L31.44 -23.147L31.543 -23.164L31.646 -23.174L31.75 -23.177Z"/></g>
+</mask></defs>
+<g mask="url(#zs-drill-mask-TOP)">
+<g id="zs-profile" fill="#104b40"><path d="M35.56 -25.4L35.56 0L0 0L0 -25.4ZM17.415 -19.528L17.415 -6.228L19.415 -6.228L19.415 -19.528Z"/></g>
+<g id="layer-TOP" fill="#c57b32"><path d="M3.794 -4.08L1.794 -4.08L1.794 -6.08L3.794 -6.08Z"/>
+<path d="M5.399 -6.078L5.465 -6.071L5.529 -6.061L5.593 -6.046L5.655 -6.027L5.717 -6.004L5.776 -5.977L5.834 -5.946L5.89 -5.911L5.943 -5.873L5.993 -5.832L6.041 -5.787L6.086 -5.739L6.127 -5.689L6.165 -5.636L6.2 -5.58L6.231 -5.522L6.258 -5.463L6.281 -5.401L6.3 -5.339L6.315 -5.275L6.325 -5.211L6.332 -5.145L6.334 -5.08L6.332 -5.015L6.325 -4.949L6.315 -4.885L6.3 -4.821L6.281 -4.759L6.258 -4.697L6.231 -4.638L6.2 -4.58L6.165 -4.524L6.127 -4.471L6.086 -4.421L6.041 -4.373L5.993 -4.328L5.943 -4.287L5.89 -4.249L5.834 -4.214L5.776 -4.183L5.717 -4.156L5.655 -4.133L5.593 -4.114L5.529 -4.099L5.465 -4.089L5.399 -4.082L5.334 -4.08L5.269 -4.082L5.203 -4.089L5.139 -4.099L5.075 -4.114L5.013 -4.133L4.951 -4.156L4.892 -4.183L4.834 -4.214L4.778 -4.249L4.725 -4.287L4.675 -4.328L4.627 -4.373L4.582 -4.421L4.541 -4.471L4.503 -4.524L4.468 -4.58L4.437 -4.638L4.41 -4.697L4.387 -4.759L4.368 -4.821L4.353 -4.885L4.343 -4.949L4.336 -5.015L4.334 -5.08L4.336 -5.145L4.343 -5.211L4.353 -5.275L4.368 -5.339L4.387 -5.401L4.41 -5.463L4.437 -5.522L4.468 -5.58L4.503 -5.636L4.541 -5.689L4.582 -5.739L4.627 -5.787L4.675 -5.832L4.725 -5.873L4.778 -5.911L4.834 -5.946L4.892 -5.977L4.951 -6.004L5.013 -6.027L5.075 -6.046L5.139 -6.061L5.203 -6.071L5.269 -6.078L5.334 -6.08Z"/>
+<path d="M14.806 -10.719L13.739 -10.719L13.739 -15.037L14.806 -15.037Z"/>
+<path d="M16.315 -10.719L15.248 -10.719L15.248 -15.037L16.315 -15.037Z"/>
+<path d="M21.582 -10.719L20.515 -10.719L20.515 -15.037L21.582 -15.037Z"/>
+<path d="M23.091 -10.719L22.024 -10.719L22.024 -15.037L23.091 -15.037Z"/>
+<path d="M31.854 -23.174L31.957 -23.164L32.06 -23.147L32.161 -23.123L32.26 -23.093L32.358 -23.057L32.452 -23.014L32.544 -22.965L32.632 -22.91L32.716 -22.849L32.797 -22.784L32.873 -22.713L32.944 -22.637L33.009 -22.556L33.07 -22.472L33.125 -22.384L33.174 -22.292L33.217 -22.198L33.253 -22.1L33.283 -22.001L33.307 -21.9L33.324 -21.797L33.334 -21.694L33.338 -21.59L33.334 -21.486L33.324 -21.383L33.307 -21.28L33.283 -21.179L33.253 -21.08L33.217 -20.982L33.174 -20.888L33.125 -20.796L33.07 -20.708L33.009 -20.624L32.944 -20.543L32.873 -20.467L32.797 -20.396L32.716 -20.331L32.632 -20.27L32.544 -20.215L32.452 -20.166L32.358 -20.123L32.26 -20.087L32.161 -20.057L32.06 -20.033L31.957 -20.016L31.854 -20.006L31.75 -20.002L31.646 -20.006L31.543 -20.016L31.44 -20.033L31.339 -20.057L31.24 -20.087L31.142 -20.123L31.048 -20.166L30.956 -20.215L30.868 -20.27L30.784 -20.331L30.703 -20.396L30.627 -20.467L30.556 -20.543L30.491 -20.624L30.43 -20.708L30.375 -20.796L30.326 -20.888L30.283 -20.982L30.247 -21.08L30.217 -21.179L30.193 -21.28L30.176 -21.383L30.166 -21.486L30.163 -21.59L30.166 -21.694L30.176 -21.797L30.193 -21.9L30.217 -22.001L30.247 -22.1L30.283 -22.198L30.326 -22.292L30.375 -22.384L30.43 -22.472L30.491 -22.556L30.556 -22.637L30.627 -22.713L30.703 -22.784L30.784 -22.849L30.868 -22.91L30.956 -22.965L31.048 -23.014L31.142 -23.057L31.24 -23.093L31.339 -23.123L31.44 -23.147L31.543 -23.164L31.646 -23.174L31.75 -23.177Z"/></g>
+</g>
+<polyline points="16.315,-10.7188 17.415,-6.2278 19.415,-6.2278 20.515,-10.7188" fill="none" stroke="#00efff" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"><title>#1 primary 与 secondary 爬电路径</title></polyline>
+</g>
+</svg><button class="pin route" data-id="creepage-0-TOP" title="#1 primary 与 secondary 爬电路径起点" style="left:45.99288840262582%;top:42.49545454545455%"></button></div>
+<div class="board" data-layer="BOTTOM" hidden><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 36.56 26.4" fill-rule="evenodd">
+
+<g transform="translate(0.5 0.5) scale(1 -1)">
+<defs><mask id="zs-drill-mask-BOTTOM" maskUnits="userSpaceOnUse" x="-0.5" y="-25.9" width="36.56" height="26.4">
+<rect x="-0.5" y="-25.9" width="36.56" height="26.4" fill="#fff"/>
+<g id="zs-drills" fill="#000"><path d="M2.833 -5.679L2.872 -5.675L2.911 -5.668L2.949 -5.66L2.987 -5.648L3.024 -5.634L3.059 -5.618L3.094 -5.6L3.127 -5.579L3.159 -5.556L3.19 -5.531L3.218 -5.504L3.245 -5.476L3.27 -5.445L3.293 -5.413L3.314 -5.38L3.332 -5.345L3.348 -5.31L3.362 -5.273L3.374 -5.235L3.382 -5.197L3.389 -5.158L3.393 -5.119L3.394 -5.08L3.393 -5.041L3.389 -5.002L3.382 -4.963L3.374 -4.925L3.362 -4.887L3.348 -4.85L3.332 -4.815L3.314 -4.78L3.293 -4.747L3.27 -4.715L3.245 -4.684L3.218 -4.656L3.19 -4.629L3.159 -4.604L3.127 -4.581L3.094 -4.56L3.059 -4.542L3.024 -4.526L2.987 -4.512L2.949 -4.5L2.911 -4.492L2.872 -4.485L2.833 -4.481L2.794 -4.48L2.755 -4.481L2.716 -4.485L2.677 -4.492L2.639 -4.5L2.601 -4.512L2.564 -4.526L2.529 -4.542L2.494 -4.56L2.461 -4.581L2.429 -4.604L2.398 -4.629L2.37 -4.656L2.343 -4.684L2.318 -4.715L2.295 -4.747L2.274 -4.78L2.256 -4.815L2.24 -4.85L2.226 -4.887L2.214 -4.925L2.206 -4.963L2.199 -5.002L2.195 -5.041L2.194 -5.08L2.195 -5.119L2.199 -5.158L2.206 -5.197L2.214 -5.235L2.226 -5.273L2.24 -5.31L2.256 -5.345L2.274 -5.38L2.295 -5.413L2.318 -5.445L2.343 -5.476L2.37 -5.504L2.398 -5.531L2.429 -5.556L2.461 -5.579L2.494 -5.6L2.529 -5.618L2.564 -5.634L2.601 -5.648L2.639 -5.66L2.677 -5.668L2.716 -5.675L2.755 -5.679L2.794 -5.68Z"/>
+<path d="M5.373 -5.679L5.412 -5.675L5.451 -5.668L5.489 -5.66L5.527 -5.648L5.564 -5.634L5.599 -5.618L5.634 -5.6L5.667 -5.579L5.699 -5.556L5.73 -5.531L5.758 -5.504L5.785 -5.476L5.81 -5.445L5.833 -5.413L5.854 -5.38L5.872 -5.345L5.888 -5.31L5.902 -5.273L5.914 -5.235L5.922 -5.197L5.929 -5.158L5.933 -5.119L5.934 -5.08L5.933 -5.041L5.929 -5.002L5.922 -4.963L5.914 -4.925L5.902 -4.887L5.888 -4.85L5.872 -4.815L5.854 -4.78L5.833 -4.747L5.81 -4.715L5.785 -4.684L5.758 -4.656L5.73 -4.629L5.699 -4.604L5.667 -4.581L5.634 -4.56L5.599 -4.542L5.564 -4.526L5.527 -4.512L5.489 -4.5L5.451 -4.492L5.412 -4.485L5.373 -4.481L5.334 -4.48L5.295 -4.481L5.256 -4.485L5.217 -4.492L5.179 -4.5L5.141 -4.512L5.104 -4.526L5.069 -4.542L5.034 -4.56L5.001 -4.581L4.969 -4.604L4.938 -4.629L4.91 -4.656L4.883 -4.684L4.858 -4.715L4.835 -4.747L4.814 -4.78L4.796 -4.815L4.78 -4.85L4.766 -4.887L4.754 -4.925L4.746 -4.963L4.739 -5.002L4.735 -5.041L4.734 -5.08L4.735 -5.119L4.739 -5.158L4.746 -5.197L4.754 -5.235L4.766 -5.273L4.78 -5.31L4.796 -5.345L4.814 -5.38L4.835 -5.413L4.858 -5.445L4.883 -5.476L4.91 -5.504L4.938 -5.531L4.969 -5.556L5.001 -5.579L5.034 -5.6L5.069 -5.618L5.104 -5.634L5.141 -5.648L5.179 -5.66L5.217 -5.668L5.256 -5.675L5.295 -5.679L5.334 -5.68Z"/>
+<path d="M31.854 -23.174L31.957 -23.164L32.06 -23.147L32.161 -23.123L32.26 -23.093L32.358 -23.057L32.452 -23.014L32.544 -22.965L32.632 -22.91L32.716 -22.849L32.797 -22.784L32.873 -22.713L32.944 -22.637L33.009 -22.556L33.07 -22.472L33.125 -22.384L33.174 -22.292L33.217 -22.198L33.253 -22.1L33.283 -22.001L33.307 -21.9L33.324 -21.797L33.334 -21.694L33.338 -21.59L33.334 -21.486L33.324 -21.383L33.307 -21.28L33.283 -21.179L33.253 -21.08L33.217 -20.982L33.174 -20.888L33.125 -20.796L33.07 -20.708L33.009 -20.624L32.944 -20.543L32.873 -20.467L32.797 -20.396L32.716 -20.331L32.632 -20.27L32.544 -20.215L32.452 -20.166L32.358 -20.123L32.26 -20.087L32.161 -20.057L32.06 -20.033L31.957 -20.016L31.854 -20.006L31.75 -20.002L31.646 -20.006L31.543 -20.016L31.44 -20.033L31.339 -20.057L31.24 -20.087L31.142 -20.123L31.048 -20.166L30.956 -20.215L30.868 -20.27L30.784 -20.331L30.703 -20.396L30.627 -20.467L30.556 -20.543L30.491 -20.624L30.43 -20.708L30.375 -20.796L30.326 -20.888L30.283 -20.982L30.247 -21.08L30.217 -21.179L30.193 -21.28L30.176 -21.383L30.166 -21.486L30.163 -21.59L30.166 -21.694L30.176 -21.797L30.193 -21.9L30.217 -22.001L30.247 -22.1L30.283 -22.198L30.326 -22.292L30.375 -22.384L30.43 -22.472L30.491 -22.556L30.556 -22.637L30.627 -22.713L30.703 -22.784L30.784 -22.849L30.868 -22.91L30.956 -22.965L31.048 -23.014L31.142 -23.057L31.24 -23.093L31.339 -23.123L31.44 -23.147L31.543 -23.164L31.646 -23.174L31.75 -23.177Z"/></g>
+</mask></defs>
+<g mask="url(#zs-drill-mask-BOTTOM)">
+<g id="zs-profile" fill="#104b40"><path d="M35.56 -25.4L35.56 0L0 0L0 -25.4ZM17.415 -19.528L17.415 -6.228L19.415 -6.228L19.415 -19.528Z"/></g>
+<g id="layer-BOTTOM" fill="#c57b32"><path d="M3.794 -4.08L1.794 -4.08L1.794 -6.08L3.794 -6.08Z"/>
+<path d="M5.399 -6.078L5.465 -6.071L5.529 -6.061L5.593 -6.046L5.655 -6.027L5.717 -6.004L5.776 -5.977L5.834 -5.946L5.89 -5.911L5.943 -5.873L5.993 -5.832L6.041 -5.787L6.086 -5.739L6.127 -5.689L6.165 -5.636L6.2 -5.58L6.231 -5.522L6.258 -5.463L6.281 -5.401L6.3 -5.339L6.315 -5.275L6.325 -5.211L6.332 -5.145L6.334 -5.08L6.332 -5.015L6.325 -4.949L6.315 -4.885L6.3 -4.821L6.281 -4.759L6.258 -4.697L6.231 -4.638L6.2 -4.58L6.165 -4.524L6.127 -4.471L6.086 -4.421L6.041 -4.373L5.993 -4.328L5.943 -4.287L5.89 -4.249L5.834 -4.214L5.776 -4.183L5.717 -4.156L5.655 -4.133L5.593 -4.114L5.529 -4.099L5.465 -4.089L5.399 -4.082L5.334 -4.08L5.269 -4.082L5.203 -4.089L5.139 -4.099L5.075 -4.114L5.013 -4.133L4.951 -4.156L4.892 -4.183L4.834 -4.214L4.778 -4.249L4.725 -4.287L4.675 -4.328L4.627 -4.373L4.582 -4.421L4.541 -4.471L4.503 -4.524L4.468 -4.58L4.437 -4.638L4.41 -4.697L4.387 -4.759L4.368 -4.821L4.353 -4.885L4.343 -4.949L4.336 -5.015L4.334 -5.08L4.336 -5.145L4.343 -5.211L4.353 -5.275L4.368 -5.339L4.387 -5.401L4.41 -5.463L4.437 -5.522L4.468 -5.58L4.503 -5.636L4.541 -5.689L4.582 -5.739L4.627 -5.787L4.675 -5.832L4.725 -5.873L4.778 -5.911L4.834 -5.946L4.892 -5.977L4.951 -6.004L5.013 -6.027L5.075 -6.046L5.139 -6.061L5.203 -6.071L5.269 -6.078L5.334 -6.08Z"/>
+<path d="M31.854 -23.174L31.957 -23.164L32.06 -23.147L32.161 -23.123L32.26 -23.093L32.358 -23.057L32.452 -23.014L32.544 -22.965L32.632 -22.91L32.716 -22.849L32.797 -22.784L32.873 -22.713L32.944 -22.637L33.009 -22.556L33.07 -22.472L33.125 -22.384L33.174 -22.292L33.217 -22.198L33.253 -22.1L33.283 -22.001L33.307 -21.9L33.324 -21.797L33.334 -21.694L33.338 -21.59L33.334 -21.486L33.324 -21.383L33.307 -21.28L33.283 -21.179L33.253 -21.08L33.217 -20.982L33.174 -20.888L33.125 -20.796L33.07 -20.708L33.009 -20.624L32.944 -20.543L32.873 -20.467L32.797 -20.396L32.716 -20.331L32.632 -20.27L32.544 -20.215L32.452 -20.166L32.358 -20.123L32.26 -20.087L32.161 -20.057L32.06 -20.033L31.957 -20.016L31.854 -20.006L31.75 -20.002L31.646 -20.006L31.543 -20.016L31.44 -20.033L31.339 -20.057L31.24 -20.087L31.142 -20.123L31.048 -20.166L30.956 -20.215L30.868 -20.27L30.784 -20.331L30.703 -20.396L30.627 -20.467L30.556 -20.543L30.491 -20.624L30.43 -20.708L30.375 -20.796L30.326 -20.888L30.283 -20.982L30.247 -21.08L30.217 -21.179L30.193 -21.28L30.176 -21.383L30.166 -21.486L30.163 -21.59L30.166 -21.694L30.176 -21.797L30.193 -21.9L30.217 -22.001L30.247 -22.1L30.283 -22.198L30.326 -22.292L30.375 -22.384L30.43 -22.472L30.491 -22.556L30.556 -22.637L30.627 -22.713L30.703 -22.784L30.784 -22.849L30.868 -22.91L30.956 -22.965L31.048 -23.014L31.142 -23.057L31.24 -23.093L31.339 -23.123L31.44 -23.147L31.543 -23.164L31.646 -23.174L31.75 -23.177Z"/></g>
+</g>
+</g>
+</svg></div>
+<p class="hint">各层都从顶面方向看。红框标识差异区域，坐标异常的图层不绘制。图形由生产文件重建：TOP gerber.zip/Gerber_TopLayer.GTL，BOTTOM gerber.zip/Gerber_BottomLayer.GBL。</p>
+<h2>检查项</h2>
+<div class="scroll"><table><thead><tr><th>代码</th><th>检查</th><th>结论</th><th>错误</th><th>警告</th><th>提示</th><th>备注</th></tr></thead><tbody>
+<tr><td>F1</td><td>必需层与叠层、钻孔一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 10，跳过 0。按工程 2 层叠层、板框、双面阻焊与丝印、贴装表贴焊盘和孔的金属化属性核对。</td></tr>
+<tr><td>F2</td><td>解析与格式合规</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>F3</td><td>各层坐标单位、格式与原点一致</td><td class="n pass">部分覆盖</td><td>0</td><td>0</td><td>0</td><td>已查 9，跳过 2。铜、阻焊、钢网与钻孔按焊盘和孔心核对，板框按外框，丝印和文档等按工程当场导出图形核对。参照或一致点不足，跳过 gerber.zip/Gerber_BottomSilkscreenLayer.GBO、gerber.zip/Drill_NPTH_Through.DRL</td></tr>
+<tr><td>F4</td><td>生产文件与工程导出图形一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 10，跳过 0。逐层成像异或，忽略厚度不足 0.003 mm 的离散与舍入薄片，间隔 ≤1 mm 合并，每层标出最大的五处。钻孔按金属化与层对合并，不比 GDD。</td></tr>
+<tr><td>N1</td><td>断路</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>N2</td><td>短路</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>N3</td><td>错连或缺焊盘</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>N4</td><td>原理图与 PCB 网表一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>N5</td><td>孤铜、悬空过孔</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>A1</td><td>坐标与焊盘一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 5，跳过 0。按原点、焊盘外框和可用的 1 脚坐标核对。</td></tr>
+<tr><td>A2</td><td>旋转角偏置</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 5，跳过 0。按设计角度核对。</td></tr>
+<tr><td>A3</td><td>面别与镜像</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 5，跳过 0。按设计面别核对。</td></tr>
+<tr><td>A4</td><td>1 脚与极性</td><td class="n not_run">未执行</td><td>—</td><td>—</td><td>—</td><td>本版本尚未实现</td></tr>
+<tr><td>B1</td><td>位号集合一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 5，跳过 0。按位号与工程核对。扣除不贴件。</td></tr>
+<tr><td>B2</td><td>封装一致</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 5，跳过 0。按位号与工程核对。跳过不贴件、封装名缺失及位号无法唯一匹配的行。</td></tr>
+<tr><td>B3</td><td>料号与封装匹配</td><td class="n not_run">未执行</td><td>—</td><td>—</td><td>—</td><td>本版本尚未实现</td></tr>
+<tr><td>B4</td><td>不贴件标注一致</td><td class="n not_run">未执行</td><td>—</td><td>—</td><td>—</td><td>已查 0，跳过 0。没有声明不贴件。</td></tr>
+<tr><td>S1</td><td>钢网缺开口</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 8，跳过 0。仅检查贴装器件的表贴焊盘。</td></tr>
+<tr><td>S2</td><td>钢网多开口</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 8，跳过 0。按实际开口与焊盘的交叠核对。</td></tr>
+<tr><td>S3</td><td>面积比与宽厚比</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 8，跳过 0。钢网厚度 0.12 mm，面积比 ≥ 0.66，宽厚比 ≥ 1.5。</td></tr>
+<tr><td>C1</td><td>电气间隙</td><td class="n pass">部分覆盖</td><td>0</td><td>0</td><td>0</td><td>已查 1，跳过 1。已查 1/1 条规则，涉及 1 个板面，按规则与板面的组合计数。</td></tr>
+<tr><td>C2</td><td>爬电距离（含开槽）</td><td class="n pass">部分覆盖</td><td>0</td><td>0</td><td>0</td><td>已查 1，跳过 1。已查 1/1 条规则，涉及 1 个板面，按规则与板面的组合计数。</td></tr>
+<tr><td>C3</td><td>开槽与非金属化孔的尺寸和位置</td><td class="n pass">通过</td><td>0</td><td>0</td><td>0</td><td>已查 2，跳过 0。设计有 2 处开槽或非金属化孔，生产文件有 2 处。按轮廓核对，容差 0.005 mm。</td></tr>
+<tr><td>M1</td><td>工艺下限</td><td class="n not_run">未执行</td><td>—</td><td>—</td><td>—</td><td>本版本尚未实现</td></tr>
+</tbody></table></div>
+<h2>解析说明</h2><details><summary>33 条</summary><ul><li>gerber.zip/Gerber_TopLayer.GTL:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_TopLayer.GTL:23 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_TopLayer.GTL:53 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_BottomLayer.GBL:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_BottomLayer.GBL:21 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_BottomLayer.GBL:22 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_TopSilkscreenLayer.GTO:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_TopSilkscreenLayer.GTO:21 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_TopSilkscreenLayer.GTO:22 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_BottomSilkscreenLayer.GBO:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_BottomSilkscreenLayer.GBO:17 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_TopSolderMaskLayer.GTS:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_TopSolderMaskLayer.GTS:23 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_TopSolderMaskLayer.GTS:24 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_BottomSolderMaskLayer.GBS:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_BottomSolderMaskLayer.GBS:22 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_BottomSolderMaskLayer.GBS:23 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_TopPasteMaskLayer.GTP:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_TopPasteMaskLayer.GTP:20 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_TopPasteMaskLayer.GTP:139 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_BoardOutlineLayer.GKO:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_BoardOutlineLayer.GKO:20 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_BoardOutlineLayer.GKO:21 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_DrillDrawingLayer.GDD:11 FS 小数位不足六位，坐标分辨率较低</li><li>gerber.zip/Gerber_DrillDrawingLayer.GDD:22 使用已弃用的 G54 前缀</li><li>gerber.zip/Gerber_DrillDrawingLayer.GDD:23 绘制模式与操作码写在同一块</li><li>gerber.zip/Gerber_DrillDrawingLayer.GDD:2079 已忽略区域中的零长度段</li><li>gerber.zip/Drill_PTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数</li><li>gerber.zip/Drill_PTH_Through.DRL:11 非 XNC，显式声明绝对坐标</li><li>gerber.zip/Drill_NPTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数</li><li>gerber.zip/Drill_NPTH_Through.DRL:11 非 XNC，显式声明绝对坐标</li><li>未核验附带说明或飞针数据：gerber.zip/FlyingProbeTesting.json</li><li>未核验附带说明或飞针数据：gerber.zip/PCB下单必读.txt</li></ul></details>
+</main>
+<script>
+const all=(s)=>[...document.querySelectorAll(s)];
+const show=(n)=>{all('.board').forEach(b=>b.hidden=b.dataset.layer!==n);all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===n))};
+const pick=(id,scroll)=>{all('.on').forEach(e=>e.classList.remove('on'));const row=document.querySelector('tr[data-id="'+id+'"]');
+if(row){row.classList.add('on');if(scroll==='row')row.scrollIntoView({block:'center'})}
+const pins=all('.pin[data-id="'+id+'"]');if(!pins.length)return;pins.forEach(p=>p.classList.add('on'));
+if(!pins.some(p=>!p.closest('.board').hidden))show(pins[0].closest('.board').dataset.layer);
+if(scroll==='pin')pins.find(p=>!p.closest('.board').hidden).scrollIntoView({block:'center'})};
+all('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.layer));
+all('tr[data-id]').forEach(r=>r.onclick=()=>pick(r.dataset.id,'pin'));
+all('.pin').forEach(p=>p.onclick=()=>pick(p.dataset.id,'row'));
+</script>
+</body>
+</html>

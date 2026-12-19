@@ -1,0 +1,432 @@
+{
+  "case": "T6",
+  "pass": true,
+  "board": "ZS-S1-2L-M",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "counts": {
+    "components": 30,
+    "lines": 342,
+    "vias": 59,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "startedAt": "2026-12-19T12:37:29.296Z",
+  "durationMs": 278281,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "原板工程模式无 error，F4 通过",
+      "pass": true,
+      "actual": "0 个 error，未通过 无"
+    },
+    {
+      "text": "missing_copper 检出 F1，无额外 error",
+      "pass": true,
+      "actual": "F1-001，误报 0"
+    },
+    {
+      "text": "missing_mask 检出 F1，无额外 error",
+      "pass": true,
+      "actual": "F1-001，误报 0"
+    },
+    {
+      "text": "missing_paste 检出 F1，无额外 error",
+      "pass": true,
+      "actual": "F1-001，误报 0"
+    },
+    {
+      "text": "missing_outline 检出 F1，无额外 error",
+      "pass": true,
+      "actual": "F1-001，误报 0"
+    },
+    {
+      "text": "missing_drill 检出 F1，无额外 error",
+      "pass": true,
+      "actual": "F1-001，误报 0"
+    },
+    {
+      "text": "unit 检出 F3，无额外 error",
+      "pass": true,
+      "actual": "F3-001，误报 0"
+    },
+    {
+      "text": "stale 检出 F4 差异区域覆盖器件新旧位置，无额外 error",
+      "pass": true,
+      "actual": "F4-001、A1-001、F4-002、F4-003，误报 0"
+    },
+    {
+      "text": "副本重新导出后 F4 通过，0 个 error",
+      "pass": true,
+      "actual": "F4 通过，0 个 error"
+    }
+  ],
+  "batches": {
+    "missing_copper": {
+      "fault": {
+        "id": "missing_copper-1",
+        "kind": "missing_copper",
+        "expected": "F1",
+        "target": {
+          "type": "layer",
+          "file": "Gerber_TopLayer.GTL",
+          "layer": "GTL"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "删除 Gerber_TopLayer.GTL，剩余文件重新解析成功"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_copper-1",
+            "kind": "missing_copper",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F1-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "missing_copper": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 17344,
+        "解析": 12,
+        "标准答案": 242,
+        "核验": 20,
+        "F4": 571
+      }
+    },
+    "missing_mask": {
+      "fault": {
+        "id": "missing_mask-1",
+        "kind": "missing_mask",
+        "expected": "F1",
+        "target": {
+          "type": "layer",
+          "file": "Gerber_TopSolderMaskLayer.GTS",
+          "layer": "GTS"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "删除 Gerber_TopSolderMaskLayer.GTS，剩余文件重新解析成功"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_mask-1",
+            "kind": "missing_mask",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F1-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "missing_mask": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 17382,
+        "解析": 16,
+        "标准答案": 193,
+        "核验": 1192,
+        "F4": 520
+      }
+    },
+    "missing_paste": {
+      "fault": {
+        "id": "missing_paste-1",
+        "kind": "missing_paste",
+        "expected": "F1",
+        "target": {
+          "type": "layer",
+          "file": "Gerber_TopPasteMaskLayer.GTP",
+          "layer": "GTP"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "删除 Gerber_TopPasteMaskLayer.GTP，剩余文件重新解析成功"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_paste-1",
+            "kind": "missing_paste",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F1-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "missing_paste": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 17989,
+        "解析": 15,
+        "标准答案": 159,
+        "核验": 1085,
+        "F4": 1561
+      }
+    },
+    "missing_outline": {
+      "fault": {
+        "id": "missing_outline-1",
+        "kind": "missing_outline",
+        "expected": "F1",
+        "target": {
+          "type": "layer",
+          "file": "Gerber_BoardOutlineLayer.GKO",
+          "layer": "GKO"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "删除 Gerber_BoardOutlineLayer.GKO，剩余文件重新解析成功"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_outline-1",
+            "kind": "missing_outline",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F1-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "missing_outline": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 19377,
+        "解析": 13,
+        "标准答案": 140,
+        "核验": 17,
+        "F4": 1138
+      }
+    },
+    "missing_drill": {
+      "fault": {
+        "id": "missing_drill-1",
+        "kind": "missing_drill",
+        "expected": "F1",
+        "target": {
+          "type": "layer",
+          "file": "Drill_NPTH_Through.DRL",
+          "layer": "NPTH"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "删除 Drill_NPTH_Through.DRL，剩余文件重新解析成功"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_drill-1",
+            "kind": "missing_drill",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F1-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "missing_drill": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 20633,
+        "解析": 14,
+        "标准答案": 116,
+        "核验": 16,
+        "F4": 1653
+      }
+    },
+    "unit": {
+      "fault": {
+        "id": "unit-1",
+        "kind": "unit",
+        "expected": "F3",
+        "target": {
+          "type": "layer",
+          "file": "Gerber_TopPasteMaskLayer.GTP",
+          "layer": "GTP"
+        },
+        "at": null,
+        "nets": [],
+        "valid": true,
+        "evidence": "Gerber_TopPasteMaskLayer.GTP 仅改 MOMM 为 MOIN，重新解析为英制，图元数不变"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "unit-1",
+            "kind": "unit",
+            "valid": true,
+            "detected": true,
+            "related": [],
+            "finding": "F3-001",
+            "errorMm": null,
+            "hasRegion": false
+          }
+        ],
+        "byKind": {
+          "unit": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 0,
+            "maxErrorMm": null
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 18527,
+        "解析": 15,
+        "标准答案": 160,
+        "核验": 1107,
+        "F4": 1048
+      }
+    },
+    "stale": {
+      "fault": {
+        "id": "stale-1",
+        "kind": "stale",
+        "expected": "F4",
+        "target": {
+          "type": "move",
+          "ref": "C2",
+          "side": "T",
+          "from": {
+            "x_mm": 19.431,
+            "y_mm": -24.003
+          },
+          "to": {
+            "x_mm": 19.558,
+            "y_mm": -24.003
+          }
+        },
+        "at": {
+          "x_mm": 19.431,
+          "y_mm": -24.003
+        },
+        "nets": [],
+        "valid": true,
+        "evidence": "副本导出确认 C2 移动了 5 mil"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "stale-1",
+            "kind": "stale",
+            "valid": true,
+            "detected": true,
+            "related": [
+              "A1-001",
+              "F4-002",
+              "F4-003"
+            ],
+            "finding": "F4-001",
+            "errorMm": 0.06349999999999767,
+            "hasRegion": true
+          }
+        ],
+        "byKind": {
+          "stale": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 1,
+            "maxErrorMm": 0.06349999999999767
+          }
+        },
+        "falsePositives": []
+      },
+      "refreshed": {
+        "pass": true,
+        "errors": 0,
+        "timingsMs": {
+          "导出": 17131,
+          "解析": 19,
+          "标准答案": 170,
+          "核验": 1123,
+          "F4": 1657
+        }
+      },
+      "timingsMs": {
+        "导出": 17383,
+        "解析": 17,
+        "标准答案": 145,
+        "核验": 1176,
+        "F4": 1688
+      }
+    }
+  }
+}

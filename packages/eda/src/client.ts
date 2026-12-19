@@ -97,6 +97,7 @@ const TEMPLATE_NAMES = [
   'corpus/design-check',
   'corpus/delete-boards',
   'corpus/inject-copper',
+  'corpus/move-component',
   'corpus/set-bom-flag',
 ] as const;
 export type TemplateName = (typeof TEMPLATE_NAMES)[number];

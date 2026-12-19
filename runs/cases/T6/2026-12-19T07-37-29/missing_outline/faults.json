@@ -1,0 +1,42 @@
+{
+  "faults": [
+    {
+      "id": "missing_outline-1",
+      "kind": "missing_outline",
+      "expected": "F1",
+      "target": {
+        "type": "layer",
+        "file": "Gerber_BoardOutlineLayer.GKO",
+        "layer": "GKO"
+      },
+      "at": null,
+      "nets": [],
+      "valid": true,
+      "evidence": "删除 Gerber_BoardOutlineLayer.GKO，剩余文件重新解析成功"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "missing_outline-1",
+        "kind": "missing_outline",
+        "valid": true,
+        "detected": true,
+        "related": [],
+        "finding": "F1-001",
+        "errorMm": null,
+        "hasRegion": false
+      }
+    ],
+    "byKind": {
+      "missing_outline": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 0,
+        "maxErrorMm": null
+      }
+    },
+    "falsePositives": []
+  }
+}

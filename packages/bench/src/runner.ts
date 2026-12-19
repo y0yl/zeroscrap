@@ -2,9 +2,16 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import { checkExport, writeInputs, writeReport, type CheckRun } from '@zeroscrap/cli/check';
+import {
+  checkExport,
+  runCheck,
+  writeInputs,
+  writeReport,
+  type CheckRun,
+} from '@zeroscrap/cli/check';
 import { unzipPackage, type PackageFile } from '@zeroscrap/core';
 import {
+  buildReference,
   exportProduction,
   fileBytes,
   unwrap,
@@ -23,6 +30,8 @@ import { planFaults, type FaultCounts } from './faults/plan.ts';
 import type { Fault } from './faults/types.ts';
 import { createDesign, type BoardDesign, type BoardSpec } from './generator/design.ts';
 import { score, type Score } from './oracle/score.ts';
+import { productionFault, type ProductionKind, type ProductionFault } from './faults/production.ts';
+import { injectFile, hvConfig } from './production.ts';
 
 /** 语料只写这个专用草稿工程。模板内部会再核对一次工程名。 */
 export const SCRATCH_PROJECT = join(
@@ -189,8 +198,9 @@ export async function checkClean(
   dir: string,
   source: ProductionExport,
   extra: Record<string, unknown>,
+  options: Parameters<typeof checkExport>[1] = {},
 ): Promise<CaseOutcome> {
-  const run = checkExport(source);
+  const run = checkExport(source, options);
   await writeReport(dir, source, run, extra);
   await writeInputs(join(dir, 'inputs'), source);
   return { run, errors: run.outcome.findings.filter((f) => f.severity === 'error').length };
@@ -229,4 +239,125 @@ export async function checkFaulty(
   );
   const errors = run.outcome.findings.filter((f) => f.severity === 'error').length;
   return { run, errors, score: result };
+}
+
+/** 保存被检的旧文件，runCheck 自行从指定工程和板重新导出对照包。 */
+export async function checkProjectPackage(
+  dir: string,
+  input: ProductionExport,
+  board: string,
+  design: BoardDesign,
+) {
+  const inputs = join(dir, 'inputs');
+  await writeInputs(inputs, input);
+  const result = await runCheck({
+    project: SCRATCH_PROJECT,
+    board,
+    out: dir,
+    files: ['gerber.zip', 'pnp.csv', 'bom.csv'].map((name) => join(inputs, name)),
+    options: design.spec.size === 'HV' ? { clearance: hvConfig } : {},
+    severityOverrides: {},
+  });
+  if (result.context.mode !== 'project' || result.source?.board.name !== board)
+    throw new Error('未按指定板子执行工程模式核验');
+  return { run: result.run, source: result.source };
+}
+
+export interface ProductionBatch {
+  fault: ProductionFault;
+  score: Score;
+  run: CheckRun;
+  refreshed?: { pass: boolean; errors: number; timingsMs: Record<string, number> };
+}
+
+async function saveBatch(dir: string, batch: ProductionBatch) {
+  const { fault, score, refreshed } = batch;
+  await writeFile(
+    join(dir, 'faults.json'),
+    JSON.stringify({ faults: [fault], score, refreshed }, null, 2) + '\n',
+  );
+  return batch;
+}
+
+export async function runProductionFault(
+  client: EdaClient,
+  dir: string,
+  clean: ProductionExport,
+  design: BoardDesign,
+  kind: ProductionKind,
+): Promise<ProductionBatch> {
+  const board = clean.board.name;
+  if (kind !== 'stale') {
+    const { source: input, fault } = injectFile(clean, design, kind);
+    const { run, source } = await checkProjectPackage(dir, input, board, design);
+    if (source.board.pcbUuid !== clean.board.pcbUuid) throw new Error('工程 PCB 已变更');
+    return saveBatch(dir, { run, fault, score: score(run.outcome.findings, [fault]) });
+  }
+  // 垂直于两引脚的连线小幅移动，保留焊盘与走线的搭接。优先选顶面矩形阻容。
+  const part = buildReference(clean.data)
+    .components.filter(
+      (c) =>
+        c.mounted &&
+        c.origin &&
+        c.side &&
+        /^[RC]0(402|603)$/.test(c.footprint ?? '') &&
+        c.pads.length === 2 &&
+        !c.pads.some((p) => p.hole),
+    )
+    .sort(
+      (a, b) => Number(b.side === 'T') - Number(a.side === 'T') || a.ref.localeCompare(b.ref),
+    )[0];
+  if (!part?.origin || !part.side) throw new Error('缺少可移动的贴片阻容');
+  const { ref, origin, side } = part;
+  const vertical = part.pads[0]!.at.x === part.pads[1]!.at.x;
+  const dx = vertical ? 5 : 0,
+    dy = vertical ? 0 : 5;
+  const made = await withProject(client, SCRATCH_PROJECT, (s) =>
+    call<{ board: string; pcbUuid: string }>(client, s, 'corpus/move-component', {
+      board,
+      ref,
+      x: origin.x / 25400,
+      y: origin.y / 25400,
+      dx,
+      dy,
+    }),
+  );
+  if (
+    !made.board.startsWith(board + '_') ||
+    !/^\d+$/.test(made.board.slice(board.length + 1)) ||
+    !made.pcbUuid ||
+    made.pcbUuid === clean.board.pcbUuid
+  )
+    throw new Error('移动副本标识无效');
+  try {
+    const { run, source } = await checkProjectPackage(dir, clean, made.board, design);
+    if (source.board.pcbUuid !== made.pcbUuid) throw new Error('导出不是移动副本');
+    const moved = buildReference(source.data).components.find((c) => c.ref === ref)?.origin;
+    if (!moved || Math.hypot(moved.x - origin.x - dx * 25400, moved.y - origin.y - dy * 25400) > 25)
+      throw new Error('副本导出坐标与预期不符');
+    const mm = (p: { x: number; y: number }) => ({ x_mm: p.x / 1e6, y_mm: p.y / 1e6 });
+    const fault = productionFault(
+      kind,
+      {
+        type: 'move',
+        ref,
+        side,
+        from: mm(origin),
+        to: mm(moved),
+      },
+      '副本导出确认 ' + ref + ' 移动了 5 mil',
+    );
+    const fresh = await checkProjectPackage(join(dir, 'refreshed'), source, made.board, design);
+    if (fresh.source.board.pcbUuid !== made.pcbUuid) throw new Error('重新核验时副本不符');
+    const refreshed = {
+      pass: fresh.run.outcome.checks.some((c) => c.code === 'F4' && c.status === 'pass'),
+      errors: fresh.run.outcome.findings.filter((f) => f.severity === 'error').length,
+      timingsMs: fresh.run.timings,
+    };
+    return saveBatch(dir, { run, fault, score: score(run.outcome.findings, [fault]), refreshed });
+  } finally {
+    await withProject(client, SCRATCH_PROJECT, (s) =>
+      call(client, s, 'corpus/delete-boards', { boards: [made.board] }),
+    );
+  }
 }

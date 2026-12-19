@@ -1,0 +1,53 @@
+{
+  "faults": [
+    {
+      "id": "narrow_slot-1",
+      "kind": "narrow_slot",
+      "expected": "C3",
+      "target": {
+        "type": "slot",
+        "center": {
+          "x_mm": 18.415,
+          "y_mm": -12.877799999999999
+        },
+        "width": 2,
+        "height": 13.300000000000002,
+        "creepage": 4.1999999999999975
+      },
+      "at": {
+        "x_mm": 18.415,
+        "y_mm": -12.877799999999999
+      },
+      "nets": [],
+      "valid": true,
+      "evidence": "Gerber_BoardOutlineLayer.GKO 重新解析确认外框不变，内槽缩至 0.5 mm"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "narrow_slot-1",
+        "kind": "narrow_slot",
+        "valid": true,
+        "detected": true,
+        "related": [
+          "C2-001",
+          "F4-001"
+        ],
+        "finding": "C3-001",
+        "errorMm": 1.7763568394002505e-15,
+        "hasRegion": true
+      }
+    ],
+    "byKind": {
+      "narrow_slot": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 1,
+        "maxErrorMm": 1.7763568394002505e-15
+      }
+    },
+    "falsePositives": []
+  }
+}

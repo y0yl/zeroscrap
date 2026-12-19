@@ -1,12 +1,19 @@
+import type { Target } from '../faults/production.ts';
+import { productionMatch, relatedFindings } from './production.ts';
+
 /**
  * 评分器。只认问题清单的公开字段，不引用 packages/core，核验引擎也不引用这里。
  * 判分规则：
  * - 检出：有一条 error 级问题代码相符，并且涉及故障的全部网络和位号。旋转与偏移还须给出正确值。位置不影响是否检出，单独统计误差。
  * - 一条问题只能对应一个故障，按距离从近到远配对。
- * - 误报：没有对应到任何故障的 error 级问题。
+ * - 生产包按目标层、槽或器件新旧位置匹配；配置爬电规则的槽还必须同时命中 C2。
+ * - 误报：未匹配主问题或限定附带问题的 error。附带问题不另计检出。
  * - 只统计有效故障；无效故障既不算漏报，它引出的问题也不算误报。
  */
 export interface ScoredFinding {
+  kind?: string;
+  layer?: string | null;
+  regions?: readonly unknown[];
   id: string;
   code: string;
   severity: string;
@@ -18,6 +25,7 @@ export interface ScoredFinding {
 }
 
 export interface ScoredFault {
+  target?: Target;
   id: string;
   kind: string;
   expected: string;
@@ -29,6 +37,7 @@ export interface ScoredFault {
 }
 
 export interface FaultScore {
+  related?: string[];
   id: string;
   kind: string;
   valid: boolean;
@@ -56,6 +65,7 @@ export interface Score {
 export const LOCATION_LIMIT_MM = 1;
 
 function matches(f: ScoredFinding, fault: ScoredFault) {
+  if (fault.target) return productionMatch(f, fault, fault.target);
   if (f.code !== fault.expected || !fault.nets.every((net) => f.nets.includes(net))) return false;
   if (fault.refs && !fault.refs.every((ref) => f.refs?.includes(ref))) return false;
   if (!fault.nets.length && !fault.refs?.length) return false;
@@ -103,11 +113,16 @@ export function score(findings: readonly ScoredFinding[], faults: readonly Score
   }
   const scored = faults.map((fault): FaultScore => {
     const hit = matched.get(fault.id);
+    const extra =
+      hit && fault.target && fault.valid
+        ? relatedFindings(fault.target, hit.finding, errors, taken)
+        : undefined;
     return {
       id: fault.id,
       kind: fault.kind,
       valid: fault.valid,
-      detected: hit !== undefined,
+      detected: hit !== undefined && (extra?.complete ?? true),
+      ...(extra && { related: extra.related }),
       finding: hit?.finding.id ?? null,
       errorMm: hit?.errorMm ?? null,
       hasRegion: hit?.finding.region !== undefined,

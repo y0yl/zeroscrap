@@ -1,0 +1,300 @@
+{
+  "case": "T2",
+  "pass": true,
+  "board": "ZS-S1-2L-M",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "M"
+  },
+  "counts": {
+    "components": 30,
+    "lines": 342,
+    "vias": 59,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "startedAt": "2026-12-19T11:27:10.644Z",
+  "durationMs": 102198,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "原板 0 个 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    },
+    {
+      "text": "3 处断路全部有效、全部检出，定位误差 ≤1 mm",
+      "pass": true,
+      "actual": "有效 3，检出 3，误差达标 3，最大误差 0.0000 mm"
+    },
+    {
+      "text": "3 处短路全部有效、全部检出，定位误差 ≤1 mm",
+      "pass": true,
+      "actual": "有效 3，检出 3，误差达标 3，最大误差 0.1350 mm"
+    },
+    {
+      "text": "2 处钻孔缺失全部有效、全部检出，定位误差 ≤1 mm",
+      "pass": true,
+      "actual": "有效 2，检出 2，误差达标 2，最大误差 0.0000 mm"
+    },
+    {
+      "text": "每处短路都给出桥接区域",
+      "pass": true,
+      "actual": "3/3"
+    },
+    {
+      "text": "没有多报 error 级问题",
+      "pass": true,
+      "actual": "0 个"
+    }
+  ],
+  "faults": [
+    {
+      "id": "missing_hole-1",
+      "kind": "missing_hole",
+      "expected": "N1",
+      "at": {
+        "x_mm": 9.017,
+        "y_mm": -2.9840427999999997
+      },
+      "nets": [
+        "SIG5"
+      ],
+      "layerId": null,
+      "description": "钻孔文件里删掉网络 SIG5 的一个过孔",
+      "valid": true,
+      "evidence": "从钻孔文件删掉 2 处坐标，去掉后引脚不再连通"
+    },
+    {
+      "id": "missing_hole-2",
+      "kind": "missing_hole",
+      "expected": "N1",
+      "at": {
+        "x_mm": 17.3669833,
+        "y_mm": -6.7340353
+      },
+      "nets": [
+        "SIG10"
+      ],
+      "layerId": null,
+      "description": "钻孔文件里删掉网络 SIG10 的一个过孔",
+      "valid": true,
+      "evidence": "从钻孔文件删掉 2 处坐标，去掉后引脚不再连通"
+    },
+    {
+      "id": "open-1",
+      "kind": "open",
+      "expected": "N1",
+      "at": {
+        "x_mm": 6.917004199999999,
+        "y_mm": -23.084002599999998
+      },
+      "nets": [
+        "SIG4"
+      ],
+      "layerId": 1,
+      "description": "网络 SIG4 的走线中间断开 0.4 mm",
+      "valid": true,
+      "evidence": "EDA 飞线：SIG4 未连通"
+    },
+    {
+      "id": "open-2",
+      "kind": "open",
+      "expected": "N1",
+      "at": {
+        "x_mm": 8.667000700000001,
+        "y_mm": -17.084014599999996
+      },
+      "nets": [
+        "SIG6"
+      ],
+      "layerId": 2,
+      "description": "网络 SIG6 的走线中间断开 0.4 mm",
+      "valid": true,
+      "evidence": "EDA 飞线：SIG6 未连通"
+    },
+    {
+      "id": "open-3",
+      "kind": "open",
+      "expected": "N1",
+      "at": {
+        "x_mm": 20.2169776,
+        "y_mm": -28.733991299999996
+      },
+      "nets": [
+        "SIG14"
+      ],
+      "layerId": 1,
+      "description": "网络 SIG14 的走线中间断开 0.4 mm",
+      "valid": true,
+      "evidence": "EDA 飞线：SIG14 未连通"
+    },
+    {
+      "id": "short-1",
+      "kind": "short",
+      "expected": "N2",
+      "at": {
+        "x_mm": 3.2920050999999995,
+        "y_mm": -4.380229999999999
+      },
+      "nets": [
+        "SIG12",
+        "SIG7"
+      ],
+      "layerId": 1,
+      "description": "网络 SIG12 与 SIG7 之间多出一段铜",
+      "valid": true,
+      "evidence": "EDA DRC：同一段铜与 SIG12、SIG7 的净距都是 0"
+    },
+    {
+      "id": "short-2",
+      "kind": "short",
+      "expected": "N2",
+      "at": {
+        "x_mm": 14.479489075,
+        "y_mm": -11.021526725
+      },
+      "nets": [
+        "SIG9",
+        "VCC"
+      ],
+      "layerId": 2,
+      "description": "网络 VCC 与 SIG9 之间多出一段铜",
+      "valid": true,
+      "evidence": "EDA DRC：同一段铜与 SIG9、VCC 的净距都是 0"
+    },
+    {
+      "id": "short-3",
+      "kind": "short",
+      "expected": "N2",
+      "at": {
+        "x_mm": 9.55634995,
+        "y_mm": -28.4524958
+      },
+      "nets": [
+        "SIG1",
+        "SIG11"
+      ],
+      "layerId": 2,
+      "description": "网络 SIG11 与 SIG1 之间多出一段铜",
+      "valid": true,
+      "evidence": "EDA DRC：同一段铜与 SIG1、SIG11 的净距都是 0"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "missing_hole-1",
+        "kind": "missing_hole",
+        "valid": true,
+        "detected": true,
+        "finding": "N1-003",
+        "errorMm": 2.0000000011677344e-7,
+        "hasRegion": true
+      },
+      {
+        "id": "missing_hole-2",
+        "kind": "missing_hole",
+        "valid": true,
+        "detected": true,
+        "finding": "N1-004",
+        "errorMm": 4.242640686456239e-7,
+        "hasRegion": true
+      },
+      {
+        "id": "open-1",
+        "kind": "open",
+        "valid": true,
+        "detected": true,
+        "finding": "N1-001",
+        "errorMm": 0.0000029068883725768187,
+        "hasRegion": true
+      },
+      {
+        "id": "open-2",
+        "kind": "open",
+        "valid": true,
+        "detected": true,
+        "finding": "N1-002",
+        "errorMm": 0.0000011401754284523437,
+        "hasRegion": true
+      },
+      {
+        "id": "open-3",
+        "kind": "open",
+        "valid": true,
+        "detected": true,
+        "finding": "N1-005",
+        "errorMm": 0.0000027294688112366054,
+        "hasRegion": true
+      },
+      {
+        "id": "short-1",
+        "kind": "short",
+        "valid": true,
+        "detected": true,
+        "finding": "N2-001",
+        "errorMm": 0.009995086143201154,
+        "hasRegion": true
+      },
+      {
+        "id": "short-2",
+        "kind": "short",
+        "valid": true,
+        "detected": true,
+        "finding": "N2-003",
+        "errorMm": 0.08596555237989967,
+        "hasRegion": true
+      },
+      {
+        "id": "short-3",
+        "kind": "short",
+        "valid": true,
+        "detected": true,
+        "finding": "N2-002",
+        "errorMm": 0.13504151576216156,
+        "hasRegion": true
+      }
+    ],
+    "byKind": {
+      "missing_hole": {
+        "total": 2,
+        "valid": 2,
+        "detected": 2,
+        "within": 2,
+        "maxErrorMm": 4.242640686456239e-7
+      },
+      "open": {
+        "total": 3,
+        "valid": 3,
+        "detected": 3,
+        "within": 3,
+        "maxErrorMm": 0.0000029068883725768187
+      },
+      "short": {
+        "total": 3,
+        "valid": 3,
+        "detected": 3,
+        "within": 3,
+        "maxErrorMm": 0.13504151576216156
+      }
+    },
+    "falsePositives": []
+  },
+  "timingsMs": {
+    "标准答案": 143,
+    "解析": 26,
+    "解析工程导出": 19,
+    "核验": 2043,
+    "F4": 6
+  }
+}

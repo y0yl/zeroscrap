@@ -1,0 +1,267 @@
+{
+  "case": "T5",
+  "pass": true,
+  "board": "ZS-S1-2L-HV",
+  "spec": {
+    "seed": 1,
+    "copperLayers": 2,
+    "size": "HV"
+  },
+  "counts": {
+    "components": 5,
+    "lines": 0,
+    "vias": 0,
+    "arcs": 0
+  },
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "startedAt": "2026-12-19T11:31:32.316Z",
+  "durationMs": 86896,
+  "expectations": [
+    {
+      "text": "EDA 自身判据：原板没有剩余飞线，DRC 没有错误",
+      "pass": true,
+      "actual": "飞线网络 0 个，DRC 错误类型 0 种"
+    },
+    {
+      "text": "原板工程模式无 error，C1、C2、C3、N4、F4 通过",
+      "pass": true,
+      "actual": "0 个 error，未通过 无"
+    },
+    {
+      "text": "原板 爬电路径和实测值与解析解误差 ≤0.05 mm",
+      "pass": true,
+      "actual": "解析 11.247503663151479 mm，实测 11.247503663151477 mm，误差 1.7763568394002505e-15 mm"
+    },
+    {
+      "text": "missing_slot 检出 C3 和 C2，无额外 error",
+      "pass": true,
+      "actual": "C3-001、C2-001、F4-001，误报 0"
+    },
+    {
+      "text": "missing_slot 爬电路径和实测值与解析解误差 ≤0.05 mm",
+      "pass": true,
+      "actual": "解析 4.1999999999999975 mm，实测 4.2 mm，误差 2.6645352591003757e-15 mm"
+    },
+    {
+      "text": "narrow_slot 检出 C3 和 C2，无额外 error",
+      "pass": true,
+      "actual": "C3-001、C2-001、F4-001，误报 0"
+    },
+    {
+      "text": "narrow_slot 爬电路径和实测值与解析解误差 ≤0.05 mm",
+      "pass": true,
+      "actual": "解析 4.1999999999999975 mm，实测 4.2 mm，误差 2.6645352591003757e-15 mm"
+    }
+  ],
+  "batches": {
+    "clean": {
+      "expected": 11.247503663151479,
+      "reading": {
+        "requiredMm": 6,
+        "actualMm": 11.247503663151477,
+        "start": {
+          "x_mm": 16.315,
+          "y_mm": -10.7188
+        },
+        "end": {
+          "x_mm": 20.515,
+          "y_mm": -10.7188
+        },
+        "path": [
+          {
+            "x_mm": 16.315,
+            "y_mm": -10.7188
+          },
+          {
+            "x_mm": 17.415,
+            "y_mm": -6.2278
+          },
+          {
+            "x_mm": 19.415,
+            "y_mm": -6.2278
+          },
+          {
+            "x_mm": 20.515,
+            "y_mm": -10.7188
+          }
+        ],
+        "status": "pass"
+      },
+      "error": 1.7763568394002505e-15
+    },
+    "missing_slot": {
+      "fault": {
+        "id": "missing_slot-1",
+        "kind": "missing_slot",
+        "expected": "C3",
+        "target": {
+          "type": "slot",
+          "center": {
+            "x_mm": 18.415,
+            "y_mm": -12.877799999999999
+          },
+          "width": 2,
+          "height": 13.300000000000002,
+          "creepage": 4.1999999999999975
+        },
+        "at": {
+          "x_mm": 18.415,
+          "y_mm": -12.877799999999999
+        },
+        "nets": [],
+        "valid": true,
+        "evidence": "Gerber_BoardOutlineLayer.GKO 重新解析确认外框不变，内槽消失"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "missing_slot-1",
+            "kind": "missing_slot",
+            "valid": true,
+            "detected": true,
+            "related": [
+              "C2-001",
+              "F4-001"
+            ],
+            "finding": "C3-001",
+            "errorMm": 1.7763568394002505e-15,
+            "hasRegion": true
+          }
+        ],
+        "byKind": {
+          "missing_slot": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 1,
+            "maxErrorMm": 1.7763568394002505e-15
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 15330,
+        "解析": 7,
+        "标准答案": 6,
+        "核验": 12,
+        "F4": 5
+      },
+      "creepage": {
+        "expected": 4.1999999999999975,
+        "reading": {
+          "requiredMm": 6,
+          "actualMm": 4.2,
+          "start": {
+            "x_mm": 16.315,
+            "y_mm": -15.0368
+          },
+          "end": {
+            "x_mm": 20.515,
+            "y_mm": -15.0368
+          },
+          "path": [
+            {
+              "x_mm": 16.315,
+              "y_mm": -15.0368
+            },
+            {
+              "x_mm": 20.515,
+              "y_mm": -15.0368
+            }
+          ],
+          "status": "fail"
+        },
+        "error": 2.6645352591003757e-15
+      }
+    },
+    "narrow_slot": {
+      "fault": {
+        "id": "narrow_slot-1",
+        "kind": "narrow_slot",
+        "expected": "C3",
+        "target": {
+          "type": "slot",
+          "center": {
+            "x_mm": 18.415,
+            "y_mm": -12.877799999999999
+          },
+          "width": 2,
+          "height": 13.300000000000002,
+          "creepage": 4.1999999999999975
+        },
+        "at": {
+          "x_mm": 18.415,
+          "y_mm": -12.877799999999999
+        },
+        "nets": [],
+        "valid": true,
+        "evidence": "Gerber_BoardOutlineLayer.GKO 重新解析确认外框不变，内槽缩至 0.5 mm"
+      },
+      "score": {
+        "faults": [
+          {
+            "id": "narrow_slot-1",
+            "kind": "narrow_slot",
+            "valid": true,
+            "detected": true,
+            "related": [
+              "C2-001",
+              "F4-001"
+            ],
+            "finding": "C3-001",
+            "errorMm": 1.7763568394002505e-15,
+            "hasRegion": true
+          }
+        ],
+        "byKind": {
+          "narrow_slot": {
+            "total": 1,
+            "valid": 1,
+            "detected": 1,
+            "within": 1,
+            "maxErrorMm": 1.7763568394002505e-15
+          }
+        },
+        "falsePositives": []
+      },
+      "timingsMs": {
+        "导出": 14955,
+        "解析": 7,
+        "标准答案": 6,
+        "核验": 13,
+        "F4": 4
+      },
+      "creepage": {
+        "expected": 4.1999999999999975,
+        "reading": {
+          "requiredMm": 6,
+          "actualMm": 4.2,
+          "start": {
+            "x_mm": 16.315,
+            "y_mm": -15.0368
+          },
+          "end": {
+            "x_mm": 20.515,
+            "y_mm": -15.0368
+          },
+          "path": [
+            {
+              "x_mm": 16.315,
+              "y_mm": -15.0368
+            },
+            {
+              "x_mm": 20.515,
+              "y_mm": -15.0368
+            }
+          ],
+          "status": "fail"
+        },
+        "error": 2.6645352591003757e-15
+      }
+    }
+  }
+}

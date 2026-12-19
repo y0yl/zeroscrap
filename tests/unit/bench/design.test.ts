@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createDesign, SIZES, type BoardSpec } from '@zeroscrap/bench';
 
-const specs: BoardSpec[] = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) =>
+const specs = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) =>
   ([2, 4] as const).flatMap((copperLayers) =>
     (['S', 'M', 'L'] as const).map((size) => ({ seed, copperLayers, size })),
   ),

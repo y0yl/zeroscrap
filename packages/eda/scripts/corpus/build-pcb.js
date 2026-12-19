@@ -78,26 +78,31 @@ for (const n of args.npth || [])
     '非金属化孔',
   );
 
-const started = Date.now();
-const job = await eda.pcb_Document.startAutoRouting({
-  optimization: EPCB_AutoRoutingOptimization.ULTRA_FAST,
-  existingPrimitiveMode: EPCB_AutoRoutingExistingPrimitiveMode.REMOVE,
-  engineConfig: { layers: args.routeLayers },
-});
-let status;
-for (;;) {
-  status = await eda.pcb_Document.getAutoJobStatus(job.jobId);
-  if (!status || ['completed', 'canceled', 'failed'].includes(status.state)) break;
-  if (Date.now() - started > (args.routeTimeoutMs || 300000)) {
-    await eda.pcb_Document.cancelAutoJob(job.jobId);
-    status = { ...status, timedOut: true };
-    break;
+if (args.blocks?.length) {
+  for (const block of args.blocks)
+    need(await eda.pcb_PrimitiveFill.create(1, polygon(block), block.net, 0), '矩形铜块');
+} else {
+  const started = Date.now();
+  const job = await eda.pcb_Document.startAutoRouting({
+    optimization: EPCB_AutoRoutingOptimization.ULTRA_FAST,
+    existingPrimitiveMode: EPCB_AutoRoutingExistingPrimitiveMode.REMOVE,
+    engineConfig: { layers: args.routeLayers },
+  });
+  let status;
+  for (;;) {
+    status = await eda.pcb_Document.getAutoJobStatus(job.jobId);
+    if (!status || ['completed', 'canceled', 'failed'].includes(status.state)) break;
+    if (Date.now() - started > (args.routeTimeoutMs || 300000)) {
+      await eda.pcb_Document.cancelAutoJob(job.jobId);
+      status = { ...status, timedOut: true };
+      break;
+    }
+    await sleep(500);
   }
-  await sleep(500);
+  steps.push({ step: 'autoRouting', status, ms: Date.now() - started });
+  if (!status || status.state !== 'completed' || status.timedOut)
+    throw new Error(`自动布线未完成：${JSON.stringify(status)}`);
 }
-steps.push({ step: 'autoRouting', status, ms: Date.now() - started });
-if (!status || status.state !== 'completed' || status.timedOut)
-  throw new Error(`自动布线未完成：${JSON.stringify(status)}`);
 
 if (args.copperLayers !== args.routedCopperLayers) await setCopperLayers(args.copperLayers);
 

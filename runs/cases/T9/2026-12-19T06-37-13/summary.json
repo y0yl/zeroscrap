@@ -1,0 +1,203 @@
+{
+  "case": "T9",
+  "pass": true,
+  "startedAt": "2026-12-19T11:37:13.151Z",
+  "durationMs": 4000,
+  "expectations": [
+    {
+      "text": "纯离线核验，退出码 0，生成文件模式 HTML 和 JSON 报告，0 个 error",
+      "pass": true,
+      "actual": "0 文件模式：错误 0 个，警告 0 个，未执行的检查 9 项\n报告：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/report.html"
+    },
+    {
+      "text": "纯离线核验，N1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，N2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，N3 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，B1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，B2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，S1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，S2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，S3 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "纯离线核验，缺少工程网表时跳过 N4，所有未执行项都有原因",
+      "pass": true,
+      "actual": "9 项未执行"
+    },
+    {
+      "text": "指定工程自动转文件模式，退出码 0，生成文件模式 HTML 和 JSON 报告，0 个 error",
+      "pass": true,
+      "actual": "0 指定的客户端路径不存在或不是文件：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/unavailable-eda.exe，自动转文件模式。\n文件模式：错误 0 个，警告 0 个，未执行的检查 9 项\n报告：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/fallback/report.html"
+    },
+    {
+      "text": "JSON 和 HTML 报告写明自动转文件模式的原因",
+      "pass": true,
+      "actual": "指定的客户端路径不存在或不是文件：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/unavailable-eda.exe"
+    },
+    {
+      "text": "指定工程自动转文件模式，N1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，N2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，N3 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，B1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，B2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，S1 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，S2 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，S3 已执行并通过",
+      "pass": true,
+      "actual": "pass"
+    },
+    {
+      "text": "指定工程自动转文件模式，缺少工程网表时跳过 N4，所有未执行项都有原因",
+      "pass": true,
+      "actual": "9 项未执行"
+    },
+    {
+      "text": "指定工程但缺少 IPC-D-356A，退出码 3 并提示文件核验用法",
+      "pass": true,
+      "actual": "3 zs：指定的客户端路径不存在或不是文件：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/unavailable-eda.exe。请用 --files <生产文件…> --ipc356 <IPC-D-356A 文件> 离线核验"
+    }
+  ],
+  "simulation": "模拟 EDA 不可用，子进程 ZS_EDA_CLI 指向不存在的文件，工程使用空的占位文件",
+  "notRun": [
+    {
+      "code": "F4",
+      "reason": "文件模式没有工程当场导出可供比对"
+    },
+    {
+      "code": "N4",
+      "reason": "没有原理图和 PCB 网表"
+    },
+    {
+      "code": "A4",
+      "reason": "本版本尚未实现"
+    },
+    {
+      "code": "B3",
+      "reason": "本版本尚未实现"
+    },
+    {
+      "code": "B4",
+      "reason": "没有声明不贴件。"
+    },
+    {
+      "code": "C1",
+      "reason": "未配置爬电规则"
+    },
+    {
+      "code": "C2",
+      "reason": "未配置爬电规则"
+    },
+    {
+      "code": "C3",
+      "reason": "文件模式没有工程开槽数据"
+    },
+    {
+      "code": "M1",
+      "reason": "本版本尚未实现"
+    }
+  ],
+  "fallback": {
+    "mode": "file",
+    "fallbackReason": "指定的客户端路径不存在或不是文件：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/unavailable-eda.exe",
+    "notRun": [
+      {
+        "code": "F4",
+        "reason": "文件模式没有工程当场导出可供比对"
+      },
+      {
+        "code": "N4",
+        "reason": "没有原理图和 PCB 网表"
+      },
+      {
+        "code": "A4",
+        "reason": "本版本尚未实现"
+      },
+      {
+        "code": "B3",
+        "reason": "本版本尚未实现"
+      },
+      {
+        "code": "B4",
+        "reason": "没有声明不贴件。"
+      },
+      {
+        "code": "C1",
+        "reason": "未配置爬电规则"
+      },
+      {
+        "code": "C2",
+        "reason": "未配置爬电规则"
+      },
+      {
+        "code": "C3",
+        "reason": "文件模式没有工程开槽数据"
+      },
+      {
+        "code": "M1",
+        "reason": "本版本尚未实现"
+      }
+    ]
+  },
+  "withoutIpc": {
+    "status": 3,
+    "output": "zs：指定的客户端路径不存在或不是文件：%USERPROFILE%/Documents/JLC/zeroscrap/runs/cases/T9/2026-12-19T06-37-13/unavailable-eda.exe。请用 --files <生产文件…> --ipc356 <IPC-D-356A 文件> 离线核验"
+  }
+}

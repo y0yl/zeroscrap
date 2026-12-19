@@ -7,7 +7,7 @@ export type BoardSize = keyof typeof SIZES;
 export interface BoardSpec {
   seed: number;
   copperLayers: 2 | 4;
-  size: BoardSize;
+  size: BoardSize | 'HV';
 }
 
 /** 立创 C 编号对应的系统库器件。cell 是含布线通道的正方形占位边长（mil）。 */
@@ -73,6 +73,8 @@ export interface BoardDesign {
     placements: Record<string, { x: number; y: number; rotation: number; layer: 1 | 2 }>;
     npth: { number: string; x: number; y: number; d: number }[];
     cutouts: { x: number; y: number; w: number; h: number; r: number }[];
+    /** 高压板直接用顶层矩形铜块连接同网引脚，避免自动布线改变测量边界。 */
+    blocks?: { net: string; x: number; y: number; w: number; h: number }[];
     /** 参与自动布线的铜层及用途，字段与 EDA 的 IPCB_AutoRouteLayerOption 一致。 */
     routeLayers: { id: number; use: 'signal' | 'plane'; net?: string }[];
     pours: { net: string; layer: number }[];
@@ -169,6 +171,7 @@ function place(random: Random, parts: Part[], bottomShare: number) {
 /** 只由 spec 决定，同一 spec 在任何机器上得到相同的设计。 */
 export function createDesign(spec: BoardSpec): BoardDesign {
   const random = createRandom(`${spec.seed}/${spec.copperLayers}/${spec.size}`);
+  if (spec.size === 'HV') return highVoltage(spec, random);
   const counters = new Map<string, number>();
   const parts: Part[] = choosePartTypes(random, SIZES[spec.size], spec.copperLayers).map((type) => {
     const n = (counters.get(type.prefix) ?? 0) + 1;
@@ -230,6 +233,60 @@ export function createDesign(spec: BoardSpec): BoardDesign {
           : [],
       routeLayers,
       pours,
+      pourInset: 20,
+    },
+  };
+}
+
+function highVoltage(spec: BoardSpec, random: Random): BoardDesign {
+  const mil = (mm: number) => mm / 0.0254;
+  const cx = random.int(660, 740),
+    cy = random.int(-540, -460);
+  const w = mil(2 + ((spec.seed - 1) % 7) / 10);
+  const h = mil(random.int(110, 140) / 10);
+  const gap = mil(random.int(40, 50) / 10);
+  const placements: BoardDesign['layout']['placements'] = {};
+  const blocks: NonNullable<BoardDesign['layout']['blocks']> = [];
+  const nets: Record<string, string[]> = {};
+  // C22775 的两脚沿 X 轴分布，距原点各 29.7 mil，焊盘 31.8 × 34 mil。
+  // 两只并联电阻的同名脚落在同一铜块内。靠槽的两块铜用于测距。
+  for (const side of [-1, 1]) {
+    const refs = side < 0 ? ['R1', 'R2'] : ['R3', 'R4'];
+    const x = cx + side * (gap / 2 + 21 + 29.7);
+    refs.forEach((ref, i) => {
+      placements[ref] = { x, y: cy + (i ? 60 : -60), rotation: 0, layer: 1 };
+    });
+    for (const pin of [1, 2]) {
+      const dx = pin === 1 ? -29.7 : 29.7;
+      const net = (side < 0 ? 'HV' : 'LV') + (dx * side < 0 ? '' : '_RETURN');
+      nets[net] = refs.map((ref) => ref + '.' + pin);
+      blocks.push({ net, x: x + dx - 21, y: cy + 85, w: 42, h: 170 });
+    }
+  }
+  // 独立的通孔排针让底面和内层也有焊盘，远离测量区。
+  placements.J1 = { x: 160, y: -200, rotation: 0, layer: 1 };
+  return {
+    name: boardName(spec),
+    spec,
+    schematic: {
+      parts: Object.keys(placements).map((designator, i) => ({
+        designator,
+        lcsc: designator === 'J1' ? 'C492401' : 'C22775',
+        x: 200 + 400 * i,
+        y: 200,
+      })),
+      nets,
+    },
+    layout: {
+      copperLayers: spec.copperLayers,
+      routedCopperLayers: spec.copperLayers,
+      outline: { x: 0, y: 0, w: 1400, h: 1000, r: 0 },
+      placements,
+      blocks,
+      cutouts: [{ x: cx - w / 2, y: cy + h / 2, w, h, r: 0 }],
+      npth: [{ number: 'MH1', x: 1250, y: -850, d: 125 }],
+      pours: [],
+      routeLayers: [],
       pourInset: 20,
     },
   };

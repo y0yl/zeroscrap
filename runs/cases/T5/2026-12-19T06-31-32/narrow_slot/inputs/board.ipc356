@@ -1,0 +1,30 @@
+C  Project Name:ZeroScrap-Scratch
+C  Board Name:
+C  PCB Name:PCB86
+C  Date:2026/12/19
+C  Time:06:32:11
+C  --------------- Layer Stackup --------------------
+C  Top Layer
+C  Bottom Layer
+C  ------------- Replace The Group ------------------
+C  --------------------------------------------------
+P  JOB 
+P  CODE  UTF-8
+P  UNITS  CUST 0
+P  TITLE  
+P  NUM   1.0
+P  REV   A
+P  VER   IPC-D-356A
+367N/C                    -MH1  D1250UA00X 012500Y-008500X1250Y         S0
+317N/C              J1    -1    D0472PA00X 001100Y-002000X0787Y0787R000 S0
+317N/C              J1    -2    D0472PA00X 002100Y-002000X0787Y         S0
+327HV               R1    -2         PA01X 006213Y-005670X0318Y0340R000 S2
+327HV_RETURN        R1    -1         PA01X 005620Y-005670X0318Y0340R000 S2
+327HV               R2    -2         PA01X 006213Y-004470X0318Y0340R000 S2
+327HV_RETURN        R2    -1         PA01X 005620Y-004470X0318Y0340R000 S2
+327LV_RETURN        R3    -2         PA01X 008880Y-005670X0318Y0340R000 S2
+327LV               R3    -1         PA01X 008287Y-005670X0318Y0340R000 S2
+327LV_RETURN        R4    -2         PA01X 008880Y-004470X0318Y0340R000 S2
+327LV               R4    -1         PA01X 008287Y-004470X0318Y0340R000 S2
+389BOARD_EDGE         X100Y100 X0Y-10000 X14000  Y0  X0  Y-10000
+999

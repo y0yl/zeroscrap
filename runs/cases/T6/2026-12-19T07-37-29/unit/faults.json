@@ -1,0 +1,42 @@
+{
+  "faults": [
+    {
+      "id": "unit-1",
+      "kind": "unit",
+      "expected": "F3",
+      "target": {
+        "type": "layer",
+        "file": "Gerber_TopPasteMaskLayer.GTP",
+        "layer": "GTP"
+      },
+      "at": null,
+      "nets": [],
+      "valid": true,
+      "evidence": "Gerber_TopPasteMaskLayer.GTP 仅改 MOMM 为 MOIN，重新解析为英制，图元数不变"
+    }
+  ],
+  "score": {
+    "faults": [
+      {
+        "id": "unit-1",
+        "kind": "unit",
+        "valid": true,
+        "detected": true,
+        "related": [],
+        "finding": "F3-001",
+        "errorMm": null,
+        "hasRegion": false
+      }
+    ],
+    "byKind": {
+      "unit": {
+        "total": 1,
+        "valid": 1,
+        "detected": 1,
+        "within": 0,
+        "maxErrorMm": null
+      }
+    },
+    "falsePositives": []
+  }
+}

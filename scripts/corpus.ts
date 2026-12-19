@@ -1,5 +1,6 @@
 /**
  * 多种子语料验证：npm run corpus -- --seeds 1-6 --layers 2,4 --size S [--faults <类型列表>]
+ * --size HV 生成矩形铜块高压板，只运行生产包故障。无槽板跳过槽故障。
  * 逐块生成、导出、解析全部文件并核验。默认注入全部故障，类型用逗号分隔，none 只跑原板。
  * 汇总写到 runs/corpus/<时间>/，每块板的报告和导出文件在 large/ 下，不入库。
  * 某块板生成或核验失败时记下原因继续，失败也写进汇总。
@@ -21,7 +22,10 @@ import {
   isClean,
   padAccuracy,
   parseEveryFile,
-  type BoardSize,
+  hvConfig,
+  productionKinds,
+  runProductionFault,
+  type ProductionBatch,
   type BoardSpec,
   type BuiltBoard,
   type FileParse,
@@ -33,7 +37,7 @@ import { liveInput } from '@zeroscrap/eda';
 import { connect, gitState, stamp } from './lib.ts';
 
 const copperKinds = ['open', 'short', 'missing_hole'] as const;
-const allKinds = [...copperKinds, ...assemblyKinds];
+const allKinds = [...copperKinds, ...assemblyKinds, ...productionKinds];
 interface Batch {
   valid: number;
   score: Score;
@@ -56,6 +60,9 @@ interface Row {
   assembly?: Batch;
   assemblyFailed?: string;
   faultyFailed?: string;
+  production?: Record<string, Batch & { refreshed?: ProductionBatch['refreshed'] }>;
+  productionFailed?: Record<string, string>;
+  skipped?: string[];
 }
 
 // 兼容不带值的 --faults。
@@ -71,12 +78,15 @@ const { values } = parseArgs({
     faults: { type: 'string', default: 'all' },
   },
 });
+const hv = values.size === 'HV';
+const available = hv ? productionKinds : allKinds;
 const selected = new Set<string>(
-  values.faults === 'all' ? allKinds : values.faults === 'none' ? [] : values.faults.split(','),
+  values.faults === 'all' ? available : values.faults === 'none' ? [] : values.faults.split(','),
 );
 for (const kind of selected)
-  if (!allKinds.some((k) => k === kind))
-    throw new Error('未知故障 ' + kind + '，可选 ' + allKinds.join(','));
+  if (!available.some((k) => k === kind))
+    throw new Error('不适用的故障 ' + kind + '，可选 ' + available.join(','));
+const production = productionKinds.filter((k) => selected.has(k));
 const copperCounts = {
   open: selected.has('open') ? 2 : 0,
   short: selected.has('short') ? 2 : 0,
@@ -93,8 +103,9 @@ const layers = values.layers.split(',').map((n) => {
   if (n !== '2' && n !== '4') throw new Error(`层数只支持 2 和 4：${n}`);
   return Number(n) as 2 | 4;
 });
-if (!['S', 'M', 'L'].includes(values.size)) throw new Error(`规格只支持 S、M、L：${values.size}`);
-const size = values.size as BoardSize;
+if (!['S', 'M', 'L', 'HV'].includes(values.size))
+  throw new Error(`规格只支持 S、M、L、HV：${values.size}`);
+const size = values.size as BoardSpec['size'];
 
 const client = connect();
 const git = gitState();
@@ -112,7 +123,7 @@ for (const seed of seeds)
     const row: Row = { board, spec, ms: 0 };
     rows.push(row);
     try {
-      const { counts, eda } = await buildBoard(client, spec);
+      const { counts, eda, design } = await buildBoard(client, spec);
       row.built = { counts, eda };
       const source = await exportBoard(client, board);
       editorVersion = source.editorVersion;
@@ -120,7 +131,12 @@ for (const seed of seeds)
       row.pads = padAccuracy(source, liveInput(source).reference);
       row.traits = formatTraits(source);
       const large = join(dir, 'large', board);
-      const { run, errors } = await checkClean(large, source, { spec, git });
+      const { run, errors } = await checkClean(
+        large,
+        source,
+        { spec, git },
+        hv ? { clearance: hvConfig } : {},
+      );
       const count = (s: string) => run.outcome.findings.filter((f) => f.severity === s).length;
       row.clean = {
         errors,
@@ -128,6 +144,13 @@ for (const seed of seeds)
         infos: count('info'),
         timingsMs: run.timings,
       };
+      if (
+        hv &&
+        ['C1', 'C2', 'C3', 'N4'].some(
+          (code) => !run.outcome.checks.some((c) => c.code === code && c.status === 'pass'),
+        )
+      )
+        throw new Error('高压板原板间隙、爬电、槽或网表核验未通过');
       if (!errors && isClean(eda) && copperKinds.some((k) => selected.has(k)))
         try {
           const faulty = await injectFaults(client, source, board, copperCounts);
@@ -161,11 +184,35 @@ for (const seed of seeds)
         } catch (error) {
           row.assemblyFailed = reason(error);
         }
+      if (!errors && isClean(eda))
+        for (const kind of production) {
+          if (
+            (kind === 'missing_slot' || kind === 'narrow_slot') &&
+            !design.layout.cutouts.length
+          ) {
+            (row.skipped ??= []).push(kind + '：原板无槽');
+            continue;
+          }
+          try {
+            const { run, score, refreshed } = await runProductionFault(
+              client,
+              join(large, kind),
+              source,
+              design,
+              kind,
+            );
+            (row.production ??= {})[kind] = { valid: 1, score, timingsMs: run.timings, refreshed };
+            if (refreshed && (!refreshed.pass || refreshed.errors))
+              (row.productionFailed ??= {})[kind] = '重新导出后 F4 未通过或仍有 error';
+          } catch (error) {
+            (row.productionFailed ??= {})[kind] = reason(error);
+          }
+        }
     } catch (error) {
       row.failed = reason(error);
     }
     row.ms = Date.now() - started;
-    const batches = [row.faulty, row.assembly].filter((b): b is Batch => !!b);
+    const batches = batchesOf(row);
     console.log(
       `${board}：${row.failed ? `失败，${row.failed}` : `EDA ${isClean(row.built!.eda) ? '干净' : `不干净 ${JSON.stringify(row.built!.eda)}`}，解析失败 ${row.files!.filter((x) => x.error).length}，error ${row.clean!.errors}`}` +
         batches
@@ -174,7 +221,7 @@ for (const seed of seeds)
               `，故障 ${f.score.faults.filter((x) => x.valid && x.detected).length}/${f.valid}，误报 ${f.score.falsePositives.length}`,
           )
           .join('') +
-        [row.faultyFailed, row.assemblyFailed]
+        [row.faultyFailed, row.assemblyFailed, ...Object.values(row.productionFailed ?? {})]
           .filter(Boolean)
           .map((e) => '，注入失败：' + e)
           .join(''),
@@ -182,12 +229,40 @@ for (const seed of seeds)
     save();
   }
 
+function batchesOf(row: Row): Batch[] {
+  return [row.faulty, row.assembly, ...Object.values(row.production ?? {})].filter(
+    (b): b is Batch => !!b,
+  );
+}
+
 function save() {
   const done = rows.filter((r) => r.clean);
   const clean = done.filter((r) => isClean(r.built!.eda));
   const files = done.flatMap((r) => r.files!).filter((f) => f.parser !== 'none');
-  const batches = rows.flatMap((r) => [r.faulty, r.assembly]).filter((b): b is Batch => !!b);
+  const batches = rows.flatMap(batchesOf);
   const faults = batches.flatMap((b) => b.score.faults).filter((f) => f.valid);
+  const located = faults.filter((f) => f.detected && f.errorMm !== null);
+  const byKind = Object.fromEntries(
+    [...selected].map((kind) => {
+      const items = faults.filter((f) => f.kind === kind);
+      const individual = production.some((k) => k === kind);
+      return [
+        kind,
+        {
+          valid: items.length,
+          detected: items.filter((f) => f.detected).length,
+          within1mm: located.filter((f) => f.kind === kind && f.errorMm! <= 1).length,
+          ...(individual && {
+            falsePositives: rows.reduce(
+              (n, r) => n + (r.production?.[kind]?.score.falsePositives.length ?? 0),
+              0,
+            ),
+            failed: rows.filter((r) => r.productionFailed?.[kind]).length,
+          }),
+        },
+      ];
+    }),
+  );
   const total = {
     boards: rows.length,
     failed: rows.filter((r) => r.failed).length,
@@ -201,14 +276,16 @@ function save() {
     maxPadErrorMm: Math.max(0, ...done.map((r) => r.pads!.maxErrorMm)),
     validFaults: faults.length,
     detected: faults.filter((f) => f.detected).length,
-    within1mm: faults.filter((f) => f.errorMm !== null && f.errorMm <= 1).length,
-    maxLocationErrorMm: Math.max(0, ...faults.map((f) => f.errorMm ?? 0)),
-    injectionFailures: rows.filter((r) => r.faultyFailed || r.assemblyFailed).length,
+    within1mm: located.filter((f) => f.errorMm! <= 1).length,
+    maxLocationErrorMm: Math.max(0, ...located.map((f) => f.errorMm!)),
+    injectionFailures: rows.filter((r) => r.faultyFailed || r.assemblyFailed || r.productionFailed)
+      .length,
+    byKind,
     falsePositives: batches.reduce((n, b) => n + b.score.falsePositives.length, 0),
   };
   writeFileSync(
     join(dir, 'summary.json'),
-    `${JSON.stringify({ editorVersion, git, seeds, layers, size, counts: selected.size ? { ...copperCounts, ...Object.fromEntries(assembly.map((k) => [k, 1])) } : null, total, boards: rows }, null, 2)}\n`,
+    `${JSON.stringify({ editorVersion, git, seeds, layers, size, counts: selected.size ? { ...copperCounts, ...Object.fromEntries([...assembly, ...production].map((k) => [k, 1])) } : null, total, boards: rows }, null, 2)}\n`,
   );
   return total;
 }

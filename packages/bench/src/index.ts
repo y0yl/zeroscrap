@@ -9,3 +9,5 @@ export * from './coverage.ts';
 export * from './runner.ts';
 export * from './assembly.ts';
 export * from './faults/assembly.ts';
+export * from './faults/production.ts';
+export * from './production.ts';

@@ -1,0 +1,3674 @@
+{
+  "editorVersion": "4.1.128",
+  "git": {
+    "commit": "d280187",
+    "dirty": true
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "layers": [
+    2,
+    4
+  ],
+  "size": "M",
+  "counts": {
+    "open": 2,
+    "short": 2,
+    "missing_hole": 1,
+    "rotate_90": 1,
+    "rotate_180": 1,
+    "offset": 1,
+    "side": 1,
+    "missing_ref": 1,
+    "extra_ref": 1,
+    "footprint": 1,
+    "dnp": 1,
+    "missing_opening": 1,
+    "extra_opening": 1,
+    "missing_copper": 1,
+    "missing_mask": 1,
+    "missing_paste": 1,
+    "missing_outline": 1,
+    "missing_drill": 1,
+    "unit": 1,
+    "missing_slot": 1,
+    "narrow_slot": 1,
+    "stale": 1
+  },
+  "total": {
+    "boards": 5,
+    "failed": 0,
+    "edaClean": 5,
+    "cleanWithErrors": 0,
+    "files": 98,
+    "filesParsed": 98,
+    "padsCompared": 644,
+    "padsMissing": 0,
+    "maxPadErrorMm": 0.0017066048165876012,
+    "validFaults": 115,
+    "detected": 115,
+    "within1mm": 80,
+    "maxLocationErrorMm": 0.13147720003655244,
+    "injectionFailures": 0,
+    "byKind": {
+      "open": {
+        "valid": 9,
+        "detected": 9,
+        "within1mm": 9
+      },
+      "short": {
+        "valid": 10,
+        "detected": 10,
+        "within1mm": 10
+      },
+      "missing_hole": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "rotate_90": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "rotate_180": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "offset": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "side": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "missing_ref": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "extra_ref": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0
+      },
+      "footprint": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "dnp": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "missing_opening": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "extra_opening": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5
+      },
+      "missing_copper": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "missing_mask": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "missing_paste": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "missing_outline": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "missing_drill": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "unit": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 0,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "missing_slot": {
+        "valid": 3,
+        "detected": 3,
+        "within1mm": 3,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "narrow_slot": {
+        "valid": 3,
+        "detected": 3,
+        "within1mm": 3,
+        "falsePositives": 0,
+        "failed": 0
+      },
+      "stale": {
+        "valid": 5,
+        "detected": 5,
+        "within1mm": 5,
+        "falsePositives": 2,
+        "failed": 0
+      }
+    },
+    "falsePositives": 2
+  },
+  "boards": [
+    {
+      "board": "ZS-S1-2L-M",
+      "spec": {
+        "seed": 1,
+        "copperLayers": 2,
+        "size": "M"
+      },
+      "ms": 372708,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 342,
+          "vias": 59,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 82,
+        "maxErrorMm": 0.00102,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [],
+        "bottomPaste": true,
+        "topParts": 22,
+        "bottomParts": 8,
+        "multiDesignatorRows": 7,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 97,
+          "解析": 17,
+          "核验": 1096
+        }
+      },
+      "faulty": {
+        "valid": 5,
+        "score": {
+          "faults": [
+            {
+              "id": "missing_hole-1",
+              "kind": "missing_hole",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-003",
+              "errorMm": 2.0000000011677344e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-1",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-001",
+              "errorMm": 0.0000029068883725768187,
+              "hasRegion": true
+            },
+            {
+              "id": "open-2",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-002",
+              "errorMm": 0.0000011401754284523437,
+              "hasRegion": true
+            },
+            {
+              "id": "short-1",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-001",
+              "errorMm": 0.009995086143201154,
+              "hasRegion": true
+            },
+            {
+              "id": "short-2",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-002",
+              "errorMm": 0.08596555237989967,
+              "hasRegion": true
+            }
+          ],
+          "byKind": {
+            "missing_hole": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 2.0000000011677344e-7
+            },
+            "open": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.0000029068883725768187
+            },
+            "short": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.08596555237989967
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 137,
+          "解析": 26,
+          "解析工程导出": 15,
+          "核验": 1766,
+          "F4": 6
+        }
+      },
+      "assembly": {
+        "valid": 10,
+        "score": {
+          "faults": [
+            {
+              "id": "extra_opening-1",
+              "kind": "extra_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_180-1",
+              "kind": "rotate_180",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_opening-1",
+              "kind": "missing_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "offset-1",
+              "kind": "offset",
+              "valid": true,
+              "detected": true,
+              "finding": "A1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "side-1",
+              "kind": "side",
+              "valid": true,
+              "detected": true,
+              "finding": "A3-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_90-1",
+              "kind": "rotate_90",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "dnp-1",
+              "kind": "dnp",
+              "valid": true,
+              "detected": true,
+              "finding": "B4-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_ref-1",
+              "kind": "missing_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "footprint-1",
+              "kind": "footprint",
+              "valid": true,
+              "detected": true,
+              "finding": "B2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "extra_ref-1",
+              "kind": "extra_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-001",
+              "errorMm": null,
+              "hasRegion": false
+            }
+          ],
+          "byKind": {
+            "extra_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_180": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "offset": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "side": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_90": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "dnp": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "footprint": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "extra_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 0,
+              "maxErrorMm": null
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 97,
+          "解析": 16,
+          "解析工程导出": 13,
+          "核验": 1028,
+          "F4": 7
+        },
+        "copyErrors": 0
+      },
+      "production": {
+        "missing_copper": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_copper-1",
+                "kind": "missing_copper",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_copper": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16013,
+            "解析": 13,
+            "标准答案": 148,
+            "核验": 16,
+            "F4": 507
+          }
+        },
+        "missing_mask": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_mask-1",
+                "kind": "missing_mask",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_mask": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16491,
+            "解析": 13,
+            "标准答案": 142,
+            "核验": 1019,
+            "F4": 1424
+          }
+        },
+        "missing_paste": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_paste-1",
+                "kind": "missing_paste",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_paste": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16074,
+            "解析": 13,
+            "标准答案": 142,
+            "核验": 1013,
+            "F4": 957
+          }
+        },
+        "missing_outline": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_outline-1",
+                "kind": "missing_outline",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_outline": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15724,
+            "解析": 14,
+            "标准答案": 148,
+            "核验": 16,
+            "F4": 492
+          }
+        },
+        "missing_drill": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_drill-1",
+                "kind": "missing_drill",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_drill": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15656,
+            "解析": 13,
+            "标准答案": 128,
+            "核验": 17,
+            "F4": 1432
+          }
+        },
+        "unit": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "unit-1",
+                "kind": "unit",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F3-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "unit": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15653,
+            "解析": 16,
+            "标准答案": 128,
+            "核验": 1043,
+            "F4": 1398
+          }
+        },
+        "missing_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_slot-1",
+                "kind": "missing_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "missing_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15720,
+            "解析": 14,
+            "标准答案": 142,
+            "核验": 1009,
+            "F4": 15
+          }
+        },
+        "narrow_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "narrow_slot-1",
+                "kind": "narrow_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "narrow_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15580,
+            "解析": 13,
+            "标准答案": 153,
+            "核验": 1026,
+            "F4": 457
+          }
+        },
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002",
+                  "F4-003"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06349999999999767,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06349999999999767
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 21038,
+            "解析": 15,
+            "标准答案": 144,
+            "核验": 1011,
+            "F4": 1571
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 15437,
+              "解析": 14,
+              "标准答案": 121,
+              "核验": 1042,
+              "F4": 464
+            }
+          }
+        }
+      }
+    },
+    {
+      "board": "ZS-S1-4L-M",
+      "spec": {
+        "seed": 1,
+        "copperLayers": 4,
+        "size": "M"
+      },
+      "ms": 348894,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 411,
+          "vias": 77,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer1.G1",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer2.G2",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 133,
+        "maxErrorMm": 0.00102,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [
+          "Gerber_InnerLayer1.G1",
+          "Gerber_InnerLayer2.G2"
+        ],
+        "bottomPaste": false,
+        "topParts": 30,
+        "bottomParts": 0,
+        "multiDesignatorRows": 6,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 408,
+          "解析": 26,
+          "核验": 1758
+        }
+      },
+      "faulty": {
+        "valid": 5,
+        "score": {
+          "faults": [
+            {
+              "id": "missing_hole-1",
+              "kind": "missing_hole",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-001",
+              "errorMm": 2.9999999995311555e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-1",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-002",
+              "errorMm": 5.999999963535174e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-2",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-003",
+              "errorMm": 0.0000034296501287995854,
+              "hasRegion": true
+            },
+            {
+              "id": "short-1",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-002",
+              "errorMm": 0.03975478609777495,
+              "hasRegion": true
+            },
+            {
+              "id": "short-2",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-001",
+              "errorMm": 0.021851858146677734,
+              "hasRegion": true
+            }
+          ],
+          "byKind": {
+            "missing_hole": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 2.9999999995311555e-7
+            },
+            "open": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.0000034296501287995854
+            },
+            "short": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.03975478609777495
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 424,
+          "解析": 19,
+          "解析工程导出": 18,
+          "核验": 3613,
+          "F4": 11
+        }
+      },
+      "assembly": {
+        "valid": 10,
+        "score": {
+          "faults": [
+            {
+              "id": "extra_opening-1",
+              "kind": "extra_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_180-1",
+              "kind": "rotate_180",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_opening-1",
+              "kind": "missing_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "offset-1",
+              "kind": "offset",
+              "valid": true,
+              "detected": true,
+              "finding": "A1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "side-1",
+              "kind": "side",
+              "valid": true,
+              "detected": true,
+              "finding": "A3-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_90-1",
+              "kind": "rotate_90",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "dnp-1",
+              "kind": "dnp",
+              "valid": true,
+              "detected": true,
+              "finding": "B4-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_ref-1",
+              "kind": "missing_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "footprint-1",
+              "kind": "footprint",
+              "valid": true,
+              "detected": true,
+              "finding": "B2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "extra_ref-1",
+              "kind": "extra_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-001",
+              "errorMm": null,
+              "hasRegion": false
+            }
+          ],
+          "byKind": {
+            "extra_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_180": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "offset": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "side": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_90": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "dnp": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "footprint": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "extra_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 0,
+              "maxErrorMm": null
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 457,
+          "解析": 25,
+          "解析工程导出": 18,
+          "核验": 1741,
+          "F4": 11
+        },
+        "copyErrors": 0
+      },
+      "production": {
+        "missing_copper": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_copper-1",
+                "kind": "missing_copper",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_copper": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15861,
+            "解析": 21,
+            "标准答案": 513,
+            "核验": 648,
+            "F4": 24
+          }
+        },
+        "missing_mask": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_mask-1",
+                "kind": "missing_mask",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_mask": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 17275,
+            "解析": 23,
+            "标准答案": 507,
+            "核验": 1756,
+            "F4": 15
+          }
+        },
+        "missing_paste": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_paste-1",
+                "kind": "missing_paste",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_paste": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15706,
+            "解析": 19,
+            "标准答案": 453,
+            "核验": 1219,
+            "F4": 42
+          }
+        },
+        "missing_outline": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_outline-1",
+                "kind": "missing_outline",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_outline": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15652,
+            "解析": 21,
+            "标准答案": 512,
+            "核验": 663,
+            "F4": 67
+          }
+        },
+        "missing_drill": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_drill-1",
+                "kind": "missing_drill",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_drill": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16937,
+            "解析": 25,
+            "标准答案": 488,
+            "核验": 661,
+            "F4": 25
+          }
+        },
+        "unit": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "unit-1",
+                "kind": "unit",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F3-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "unit": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16456,
+            "解析": 21,
+            "标准答案": 502,
+            "核验": 1096,
+            "F4": 16
+          }
+        },
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002",
+                  "F4-003"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000122,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000122
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16352,
+            "解析": 28,
+            "标准答案": 469,
+            "核验": 1741,
+            "F4": 1709
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 16249,
+              "解析": 25,
+              "标准答案": 506,
+              "核验": 1725,
+              "F4": 56
+            }
+          }
+        }
+      },
+      "skipped": [
+        "missing_slot：原板无槽",
+        "narrow_slot：原板无槽"
+      ]
+    },
+    {
+      "board": "ZS-S2-2L-M",
+      "spec": {
+        "seed": 2,
+        "copperLayers": 2,
+        "size": "M"
+      },
+      "ms": 393515,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 452,
+          "vias": 81,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 125,
+        "maxErrorMm": 0.0017066048165876012,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [],
+        "bottomPaste": true,
+        "topParts": 22,
+        "bottomParts": 8,
+        "multiDesignatorRows": 6,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 107,
+          "解析": 14,
+          "核验": 1244
+        }
+      },
+      "faulty": {
+        "valid": 5,
+        "score": {
+          "faults": [
+            {
+              "id": "missing_hole-1",
+              "kind": "missing_hole",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-002",
+              "errorMm": 5.099019506989697e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-1",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-003",
+              "errorMm": 1.8027756587994063e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-2",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-001",
+              "errorMm": 0.000005479507280822805,
+              "hasRegion": true
+            },
+            {
+              "id": "short-1",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-001",
+              "errorMm": 0.004193175123936005,
+              "hasRegion": true
+            },
+            {
+              "id": "short-2",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-002",
+              "errorMm": 0.03678207096976724,
+              "hasRegion": true
+            }
+          ],
+          "byKind": {
+            "missing_hole": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 5.099019506989697e-7
+            },
+            "open": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.000005479507280822805
+            },
+            "short": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.03678207096976724
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 132,
+          "解析": 13,
+          "解析工程导出": 9,
+          "核验": 2114,
+          "F4": 9
+        }
+      },
+      "assembly": {
+        "valid": 10,
+        "score": {
+          "faults": [
+            {
+              "id": "extra_opening-1",
+              "kind": "extra_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_180-1",
+              "kind": "rotate_180",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_opening-1",
+              "kind": "missing_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "offset-1",
+              "kind": "offset",
+              "valid": true,
+              "detected": true,
+              "finding": "A1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "side-1",
+              "kind": "side",
+              "valid": true,
+              "detected": true,
+              "finding": "A3-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_90-1",
+              "kind": "rotate_90",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "dnp-1",
+              "kind": "dnp",
+              "valid": true,
+              "detected": true,
+              "finding": "B4-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_ref-1",
+              "kind": "missing_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "footprint-1",
+              "kind": "footprint",
+              "valid": true,
+              "detected": true,
+              "finding": "B2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "extra_ref-1",
+              "kind": "extra_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-001",
+              "errorMm": null,
+              "hasRegion": false
+            }
+          ],
+          "byKind": {
+            "extra_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_180": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "offset": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "side": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_90": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "dnp": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "footprint": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "extra_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 0,
+              "maxErrorMm": null
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 118,
+          "解析": 9,
+          "解析工程导出": 12,
+          "核验": 1273,
+          "F4": 8
+        },
+        "copyErrors": 0
+      },
+      "production": {
+        "missing_copper": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_copper-1",
+                "kind": "missing_copper",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_copper": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 17051,
+            "解析": 11,
+            "标准答案": 152,
+            "核验": 19,
+            "F4": 839
+          }
+        },
+        "missing_mask": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_mask-1",
+                "kind": "missing_mask",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_mask": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16155,
+            "解析": 14,
+            "标准答案": 166,
+            "核验": 1260,
+            "F4": 778
+          }
+        },
+        "missing_paste": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_paste-1",
+                "kind": "missing_paste",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_paste": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16493,
+            "解析": 13,
+            "标准答案": 148,
+            "核验": 1253,
+            "F4": 790
+          }
+        },
+        "missing_outline": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_outline-1",
+                "kind": "missing_outline",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_outline": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15713,
+            "解析": 14,
+            "标准答案": 141,
+            "核验": 18,
+            "F4": 1622
+          }
+        },
+        "missing_drill": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_drill-1",
+                "kind": "missing_drill",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_drill": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15804,
+            "解析": 14,
+            "标准答案": 154,
+            "核验": 15,
+            "F4": 820
+          }
+        },
+        "unit": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "unit-1",
+                "kind": "unit",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F3-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "unit": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16170,
+            "解析": 14,
+            "标准答案": 141,
+            "核验": 1296,
+            "F4": 1601
+          }
+        },
+        "missing_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_slot-1",
+                "kind": "missing_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "missing_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16848,
+            "解析": 14,
+            "标准答案": 167,
+            "核验": 1270,
+            "F4": 1641
+          }
+        },
+        "narrow_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "narrow_slot-1",
+                "kind": "narrow_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "narrow_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 15892,
+            "解析": 16,
+            "标准答案": 143,
+            "核验": 1260,
+            "F4": 834
+          }
+        },
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000033,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000033
+              }
+            },
+            "falsePositives": [
+              "F4-003"
+            ]
+          },
+          "timingsMs": {
+            "导出": 16474,
+            "解析": 15,
+            "标准答案": 157,
+            "核验": 1267,
+            "F4": 1912
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 17222,
+              "解析": 21,
+              "标准答案": 138,
+              "核验": 1310,
+              "F4": 788
+            }
+          }
+        }
+      }
+    },
+    {
+      "board": "ZS-S2-4L-M",
+      "spec": {
+        "seed": 2,
+        "copperLayers": 4,
+        "size": "M"
+      },
+      "ms": 424798,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 793,
+          "vias": 132,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer1.G1",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_InnerLayer2.G2",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 183,
+        "maxErrorMm": 0.0017066048165876012,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [
+          "Gerber_InnerLayer1.G1",
+          "Gerber_InnerLayer2.G2"
+        ],
+        "bottomPaste": true,
+        "topParts": 27,
+        "bottomParts": 3,
+        "multiDesignatorRows": 8,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 362,
+          "解析": 21,
+          "核验": 2161
+        }
+      },
+      "faulty": {
+        "valid": 5,
+        "score": {
+          "faults": [
+            {
+              "id": "missing_hole-1",
+              "kind": "missing_hole",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-001",
+              "errorMm": 5.000000008692495e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-1",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-003",
+              "errorMm": 0.000005292447440860387,
+              "hasRegion": true
+            },
+            {
+              "id": "open-2",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-002",
+              "errorMm": 0.000006152235370094298,
+              "hasRegion": true
+            },
+            {
+              "id": "short-1",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-002",
+              "errorMm": 0.004195913044849388,
+              "hasRegion": true
+            },
+            {
+              "id": "short-2",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-001",
+              "errorMm": 0.13147720003655244,
+              "hasRegion": true
+            }
+          ],
+          "byKind": {
+            "missing_hole": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 5.000000008692495e-7
+            },
+            "open": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.000006152235370094298
+            },
+            "short": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.13147720003655244
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 360,
+          "解析": 20,
+          "解析工程导出": 19,
+          "核验": 2715,
+          "F4": 14
+        }
+      },
+      "assembly": {
+        "valid": 10,
+        "score": {
+          "faults": [
+            {
+              "id": "extra_opening-1",
+              "kind": "extra_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_180-1",
+              "kind": "rotate_180",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_opening-1",
+              "kind": "missing_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "offset-1",
+              "kind": "offset",
+              "valid": true,
+              "detected": true,
+              "finding": "A1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "side-1",
+              "kind": "side",
+              "valid": true,
+              "detected": true,
+              "finding": "A3-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_90-1",
+              "kind": "rotate_90",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "dnp-1",
+              "kind": "dnp",
+              "valid": true,
+              "detected": true,
+              "finding": "B4-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_ref-1",
+              "kind": "missing_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "footprint-1",
+              "kind": "footprint",
+              "valid": true,
+              "detected": true,
+              "finding": "B2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "extra_ref-1",
+              "kind": "extra_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-001",
+              "errorMm": null,
+              "hasRegion": false
+            }
+          ],
+          "byKind": {
+            "extra_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_180": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "offset": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "side": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_90": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "dnp": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "footprint": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "extra_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 0,
+              "maxErrorMm": null
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 317,
+          "解析": 22,
+          "解析工程导出": 19,
+          "核验": 2140,
+          "F4": 13
+        },
+        "copyErrors": 0
+      },
+      "production": {
+        "missing_copper": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_copper-1",
+                "kind": "missing_copper",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_copper": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16113,
+            "解析": 23,
+            "标准答案": 391,
+            "核验": 656,
+            "F4": 1638
+          }
+        },
+        "missing_mask": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_mask-1",
+                "kind": "missing_mask",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_mask": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16628,
+            "解析": 26,
+            "标准答案": 380,
+            "核验": 2119,
+            "F4": 2447
+          }
+        },
+        "missing_paste": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_paste-1",
+                "kind": "missing_paste",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_paste": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16444,
+            "解析": 21,
+            "标准答案": 385,
+            "核验": 1476,
+            "F4": 1641
+          }
+        },
+        "missing_outline": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_outline-1",
+                "kind": "missing_outline",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_outline": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16101,
+            "解析": 23,
+            "标准答案": 455,
+            "核验": 658,
+            "F4": 906
+          }
+        },
+        "missing_drill": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_drill-1",
+                "kind": "missing_drill",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_drill": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16206,
+            "解析": 24,
+            "标准答案": 387,
+            "核验": 649,
+            "F4": 837
+          }
+        },
+        "unit": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "unit-1",
+                "kind": "unit",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F3-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "unit": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16931,
+            "解析": 27,
+            "标准答案": 372,
+            "核验": 1509,
+            "F4": 940
+          }
+        },
+        "missing_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_slot-1",
+                "kind": "missing_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "missing_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 17065,
+            "解析": 23,
+            "标准答案": 421,
+            "核验": 2128,
+            "F4": 896
+          }
+        },
+        "narrow_slot": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "narrow_slot-1",
+                "kind": "narrow_slot",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "F4-001"
+                ],
+                "finding": "C3-001",
+                "errorMm": 0,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "narrow_slot": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 20456,
+            "解析": 24,
+            "标准答案": 396,
+            "核验": 2134,
+            "F4": 94
+          }
+        },
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000122,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000122
+              }
+            },
+            "falsePositives": [
+              "F4-003"
+            ]
+          },
+          "timingsMs": {
+            "导出": 16747,
+            "解析": 23,
+            "标准答案": 395,
+            "核验": 2191,
+            "F4": 2775
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 16660,
+              "解析": 23,
+              "标准答案": 371,
+              "核验": 2160,
+              "F4": 1666
+            }
+          }
+        }
+      }
+    },
+    {
+      "board": "ZS-S3-2L-M",
+      "spec": {
+        "seed": 3,
+        "copperLayers": 2,
+        "size": "M"
+      },
+      "ms": 332410,
+      "built": {
+        "counts": {
+          "components": 30,
+          "lines": 556,
+          "vias": 91,
+          "arcs": 0
+        },
+        "eda": {
+          "openNets": [],
+          "drc": {}
+        }
+      },
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "parser": "gerber"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "parser": "gerber"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "parser": "excellon"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "parser": "none"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "parser": "none"
+        },
+        {
+          "name": "board.ipc356",
+          "parser": "ipc-d-356"
+        },
+        {
+          "name": "pnp.csv",
+          "parser": "pnp"
+        },
+        {
+          "name": "pnp.xlsx",
+          "parser": "pnp"
+        },
+        {
+          "name": "bom.csv",
+          "parser": "bom"
+        },
+        {
+          "name": "bom.xlsx",
+          "parser": "bom"
+        }
+      ],
+      "pads": {
+        "compared": 121,
+        "maxErrorMm": 0.0017066048165876012,
+        "missing": []
+      },
+      "traits": {
+        "innerLayers": [],
+        "bottomPaste": true,
+        "topParts": 27,
+        "bottomParts": 3,
+        "multiDesignatorRows": 8,
+        "designatorSeparators": [
+          ","
+        ]
+      },
+      "clean": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "timingsMs": {
+          "标准答案": 56,
+          "解析": 11,
+          "核验": 374
+        }
+      },
+      "faulty": {
+        "valid": 4,
+        "score": {
+          "faults": [
+            {
+              "id": "missing_hole-1",
+              "kind": "missing_hole",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-002",
+              "errorMm": 4.472135927820303e-7,
+              "hasRegion": true
+            },
+            {
+              "id": "open-1",
+              "kind": "open",
+              "valid": true,
+              "detected": true,
+              "finding": "N1-001",
+              "errorMm": 0.000002049999998524269,
+              "hasRegion": true
+            },
+            {
+              "id": "open-2",
+              "kind": "open",
+              "valid": false,
+              "detected": false,
+              "finding": null,
+              "errorMm": null,
+              "hasRegion": false
+            },
+            {
+              "id": "short-1",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-001",
+              "errorMm": 0.003923342168362618,
+              "hasRegion": true
+            },
+            {
+              "id": "short-2",
+              "kind": "short",
+              "valid": true,
+              "detected": true,
+              "finding": "N2-002",
+              "errorMm": 0.0034734500000013213,
+              "hasRegion": true
+            }
+          ],
+          "byKind": {
+            "missing_hole": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 4.472135927820303e-7
+            },
+            "open": {
+              "total": 2,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0.000002049999998524269
+            },
+            "short": {
+              "total": 2,
+              "valid": 2,
+              "detected": 2,
+              "within": 2,
+              "maxErrorMm": 0.003923342168362618
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 56,
+          "解析": 11,
+          "解析工程导出": 19,
+          "核验": 501,
+          "F4": 8
+        }
+      },
+      "assembly": {
+        "valid": 10,
+        "score": {
+          "faults": [
+            {
+              "id": "extra_opening-1",
+              "kind": "extra_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_180-1",
+              "kind": "rotate_180",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_opening-1",
+              "kind": "missing_opening",
+              "valid": true,
+              "detected": true,
+              "finding": "S1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "offset-1",
+              "kind": "offset",
+              "valid": true,
+              "detected": true,
+              "finding": "A1-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "side-1",
+              "kind": "side",
+              "valid": true,
+              "detected": true,
+              "finding": "A3-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "rotate_90-1",
+              "kind": "rotate_90",
+              "valid": true,
+              "detected": true,
+              "finding": "A2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "dnp-1",
+              "kind": "dnp",
+              "valid": true,
+              "detected": true,
+              "finding": "B4-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "missing_ref-1",
+              "kind": "missing_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-002",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "footprint-1",
+              "kind": "footprint",
+              "valid": true,
+              "detected": true,
+              "finding": "B2-001",
+              "errorMm": 0,
+              "hasRegion": false
+            },
+            {
+              "id": "extra_ref-1",
+              "kind": "extra_ref",
+              "valid": true,
+              "detected": true,
+              "finding": "B1-001",
+              "errorMm": null,
+              "hasRegion": false
+            }
+          ],
+          "byKind": {
+            "extra_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_180": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_opening": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "offset": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "side": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "rotate_90": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "dnp": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "missing_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "footprint": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 1,
+              "maxErrorMm": 0
+            },
+            "extra_ref": {
+              "total": 1,
+              "valid": 1,
+              "detected": 1,
+              "within": 0,
+              "maxErrorMm": null
+            }
+          },
+          "falsePositives": []
+        },
+        "timingsMs": {
+          "标准答案": 57,
+          "解析": 15,
+          "解析工程导出": 7,
+          "核验": 362,
+          "F4": 8
+        },
+        "copyErrors": 0
+      },
+      "production": {
+        "missing_copper": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_copper-1",
+                "kind": "missing_copper",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_copper": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16730,
+            "解析": 12,
+            "标准答案": 59,
+            "核验": 19,
+            "F4": 15
+          }
+        },
+        "missing_mask": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_mask-1",
+                "kind": "missing_mask",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_mask": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16724,
+            "解析": 12,
+            "标准答案": 58,
+            "核验": 395,
+            "F4": 570
+          }
+        },
+        "missing_paste": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_paste-1",
+                "kind": "missing_paste",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_paste": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 17460,
+            "解析": 13,
+            "标准答案": 58,
+            "核验": 393,
+            "F4": 538
+          }
+        },
+        "missing_outline": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_outline-1",
+                "kind": "missing_outline",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_outline": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 17723,
+            "解析": 12,
+            "标准答案": 57,
+            "核验": 24,
+            "F4": 617
+          }
+        },
+        "missing_drill": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "missing_drill-1",
+                "kind": "missing_drill",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F1-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "missing_drill": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16147,
+            "解析": 12,
+            "标准答案": 53,
+            "核验": 24,
+            "F4": 614
+          }
+        },
+        "unit": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "unit-1",
+                "kind": "unit",
+                "valid": true,
+                "detected": true,
+                "related": [],
+                "finding": "F3-001",
+                "errorMm": null,
+                "hasRegion": false
+              }
+            ],
+            "byKind": {
+              "unit": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 0,
+                "maxErrorMm": null
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16307,
+            "解析": 12,
+            "标准答案": 60,
+            "核验": 366,
+            "F4": 591
+          }
+        },
+        "stale": {
+          "valid": 1,
+          "score": {
+            "faults": [
+              {
+                "id": "stale-1",
+                "kind": "stale",
+                "valid": true,
+                "detected": true,
+                "related": [
+                  "A1-001",
+                  "F4-002",
+                  "F4-003"
+                ],
+                "finding": "F4-001",
+                "errorMm": 0.06350000000000122,
+                "hasRegion": true
+              }
+            ],
+            "byKind": {
+              "stale": {
+                "total": 1,
+                "valid": 1,
+                "detected": 1,
+                "within": 1,
+                "maxErrorMm": 0.06350000000000122
+              }
+            },
+            "falsePositives": []
+          },
+          "timingsMs": {
+            "导出": 16365,
+            "解析": 11,
+            "标准答案": 73,
+            "核验": 379,
+            "F4": 786
+          },
+          "refreshed": {
+            "pass": true,
+            "errors": 0,
+            "timingsMs": {
+              "导出": 18669,
+              "解析": 12,
+              "标准答案": 55,
+              "核验": 388,
+              "F4": 551
+            }
+          }
+        }
+      },
+      "skipped": [
+        "missing_slot：原板无槽",
+        "narrow_slot：原板无槽"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,661 @@
+{
+  "tool": {
+    "name": "ZeroScrap",
+    "version": "0.0.0"
+  },
+  "checkedAt": "2026-12-19T11:32:59.206Z",
+  "editorVersion": "4.1.128",
+  "project": "ZeroScrap-Scratch",
+  "board": "ZS-S1-2L-HV",
+  "mode": "project",
+  "inputs": [
+    {
+      "name": "gerber.zip",
+      "sha256": "f3b49379053669eacf0fca00e47c3178a7a08d57847778f335c4d18ac943b386"
+    },
+    {
+      "name": "pnp.csv",
+      "sha256": "b08c09b2f5cfa567e76b67802220977d9ba8e72bdab2e9a8a97a91320441c6a4"
+    },
+    {
+      "name": "bom.csv",
+      "sha256": "ca14aca209438089598a5a82ba955a8e48e3149ca0a83e176681d91f4c5a40dd"
+    },
+    {
+      "name": "PCB_Netlist.enet",
+      "sha256": "457324a7c1db25b9c9a560f17309b8152464b33dc04f67cd29d7453ba100df66"
+    },
+    {
+      "name": "SCH_Netlist.enet",
+      "sha256": "db168f6a444e91fb3b74461c16859f81e29990a4204e465093242fa9f253df4d"
+    },
+    {
+      "name": "工程当场导出/Gerber_PCB86_2026-12-19.zip",
+      "sha256": "86b957ef3c43700d3e23d6111f645ae861473f781aff5eea75b2bef8fbd34ce0"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "gerber.zip/FlyingProbeTesting.json",
+      "kind": "extra"
+    },
+    {
+      "name": "gerber.zip/PCB下单必读.txt",
+      "kind": "extra"
+    }
+  ],
+  "options": {
+    "clearance": {
+      "groups": {
+        "primary": [
+          "HV"
+        ],
+        "secondary": [
+          "LV"
+        ]
+      },
+      "slotWidthMm": 1,
+      "rules": [
+        {
+          "between": [
+            "primary",
+            "secondary"
+          ],
+          "clearanceMm": 3,
+          "creepageMm": 6
+        }
+      ]
+    }
+  },
+  "severityOverrides": {},
+  "severityChanges": [],
+  "timingsMs": {
+    "导出": 14955,
+    "解析": 7,
+    "标准答案": 6,
+    "核验": 13,
+    "F4": 4
+  },
+  "checks": [
+    {
+      "code": "F1",
+      "title": "必需层与叠层、钻孔一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 10,
+        "skipped": 0,
+        "note": "按工程 2 层叠层、板框、双面阻焊与丝印、贴装表贴焊盘和孔的金属化属性核对。"
+      }
+    },
+    {
+      "code": "F2",
+      "title": "解析与格式合规",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "F3",
+      "title": "各层坐标单位、格式与原点一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 9,
+        "skipped": 2,
+        "note": "铜、阻焊、钢网与钻孔按焊盘和孔心核对，板框按外框，丝印和文档等按工程当场导出图形核对。参照或一致点不足，跳过 gerber.zip/Gerber_BottomSilkscreenLayer.GBO、gerber.zip/Drill_NPTH_Through.DRL"
+      }
+    },
+    {
+      "code": "F4",
+      "title": "生产文件与工程导出图形一致",
+      "status": "fail",
+      "counts": {
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 10,
+        "skipped": 0,
+        "note": "逐层成像异或，忽略厚度不足 0.003 mm 的离散与舍入薄片，间隔 ≤1 mm 合并，每层标出最大的五处。钻孔按金属化与层对合并，不比 GDD。"
+      }
+    },
+    {
+      "code": "N1",
+      "title": "断路",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N2",
+      "title": "短路",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N3",
+      "title": "错连或缺焊盘",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N4",
+      "title": "原理图与 PCB 网表一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "N5",
+      "title": "孤铜、悬空过孔",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "A1",
+      "title": "坐标与焊盘一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 5,
+        "skipped": 0,
+        "note": "按原点、焊盘外框和可用的 1 脚坐标核对。"
+      }
+    },
+    {
+      "code": "A2",
+      "title": "旋转角偏置",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 5,
+        "skipped": 0,
+        "note": "按设计角度核对。"
+      }
+    },
+    {
+      "code": "A3",
+      "title": "面别与镜像",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 5,
+        "skipped": 0,
+        "note": "按设计面别核对。"
+      }
+    },
+    {
+      "code": "A4",
+      "title": "1 脚与极性",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B1",
+      "title": "位号集合一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 5,
+        "skipped": 0,
+        "note": "按位号与工程核对。扣除不贴件。"
+      }
+    },
+    {
+      "code": "B2",
+      "title": "封装一致",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 5,
+        "skipped": 0,
+        "note": "按位号与工程核对。跳过不贴件、封装名缺失及位号无法唯一匹配的行。"
+      }
+    },
+    {
+      "code": "B3",
+      "title": "料号与封装匹配",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    },
+    {
+      "code": "B4",
+      "title": "不贴件标注一致",
+      "status": "not_run",
+      "reason": "没有声明不贴件。",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 0,
+        "skipped": 0,
+        "note": "没有声明不贴件。"
+      }
+    },
+    {
+      "code": "S1",
+      "title": "钢网缺开口",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 8,
+        "skipped": 0,
+        "note": "仅检查贴装器件的表贴焊盘。"
+      }
+    },
+    {
+      "code": "S2",
+      "title": "钢网多开口",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 8,
+        "skipped": 0,
+        "note": "按实际开口与焊盘的交叠核对。"
+      }
+    },
+    {
+      "code": "S3",
+      "title": "面积比与宽厚比",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 8,
+        "skipped": 0,
+        "note": "钢网厚度 0.12 mm，面积比 ≥ 0.66，宽厚比 ≥ 1.5。"
+      }
+    },
+    {
+      "code": "C1",
+      "title": "电气间隙",
+      "status": "pass",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 1,
+        "skipped": 1,
+        "note": "已查 1/1 条规则，涉及 1 个板面，按规则与板面的组合计数。"
+      }
+    },
+    {
+      "code": "C2",
+      "title": "爬电距离（含开槽）",
+      "status": "fail",
+      "counts": {
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 1,
+        "skipped": 1,
+        "note": "已查 1/1 条规则，涉及 1 个板面，按规则与板面的组合计数。"
+      }
+    },
+    {
+      "code": "C3",
+      "title": "开槽与非金属化孔的尺寸和位置",
+      "status": "fail",
+      "counts": {
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "coverage": {
+        "checked": 2,
+        "skipped": 0,
+        "note": "设计有 2 处开槽或非金属化孔，生产文件有 2 处。按轮廓核对，容差 0.005 mm。"
+      }
+    },
+    {
+      "code": "M1",
+      "title": "工艺下限",
+      "status": "not_run",
+      "reason": "本版本尚未实现",
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      }
+    }
+  ],
+  "clearance": {
+    "rules": [
+      {
+        "between": [
+          "primary",
+          "secondary"
+        ],
+        "clearanceMm": 3,
+        "creepageMm": 6
+      }
+    ],
+    "measurements": [
+      {
+        "ruleIndex": 0,
+        "between": [
+          "primary",
+          "secondary"
+        ],
+        "layer": "TOP",
+        "status": "fail",
+        "clearance": {
+          "requiredMm": 3,
+          "actualMm": 4.2,
+          "start": {
+            "x_mm": 16.315,
+            "y_mm": -15.0368
+          },
+          "end": {
+            "x_mm": 20.515,
+            "y_mm": -15.0368
+          },
+          "path": [
+            {
+              "x_mm": 16.315,
+              "y_mm": -15.0368
+            },
+            {
+              "x_mm": 20.515,
+              "y_mm": -15.0368
+            }
+          ],
+          "status": "pass"
+        },
+        "creepage": {
+          "requiredMm": 6,
+          "actualMm": 4.2,
+          "start": {
+            "x_mm": 16.315,
+            "y_mm": -15.0368
+          },
+          "end": {
+            "x_mm": 20.515,
+            "y_mm": -15.0368
+          },
+          "path": [
+            {
+              "x_mm": 16.315,
+              "y_mm": -15.0368
+            },
+            {
+              "x_mm": 20.515,
+              "y_mm": -15.0368
+            }
+          ],
+          "status": "fail"
+        }
+      },
+      {
+        "ruleIndex": 0,
+        "between": [
+          "primary",
+          "secondary"
+        ],
+        "layer": "BOTTOM",
+        "status": "not_run",
+        "reason": "分组 primary、secondary 在 BOTTOM 面没有铜"
+      }
+    ],
+    "configurationErrors": []
+  },
+  "findings": [
+    {
+      "id": "C2-001",
+      "code": "C2",
+      "severity": "error",
+      "kind": "creepage",
+      "message": "TOP 面 primary 与 secondary 的爬电距离为 4.200000 mm，要求至少 6 mm",
+      "layer": "TOP",
+      "at": {
+        "x_mm": 18.415,
+        "y_mm": -15.0368
+      },
+      "region": {
+        "min": {
+          "x_mm": 16.315,
+          "y_mm": -15.0368
+        },
+        "max": {
+          "x_mm": 20.515,
+          "y_mm": -15.0368
+        }
+      },
+      "nets": [
+        "HV",
+        "LV"
+      ],
+      "refs": [],
+      "evidence": {
+        "ruleIndex": 0,
+        "between": [
+          "primary",
+          "secondary"
+        ],
+        "layer": "TOP",
+        "required_mm": 6,
+        "actual_mm": 4.2,
+        "path": [
+          {
+            "x_mm": 16.315,
+            "y_mm": -15.0368
+          },
+          {
+            "x_mm": 20.515,
+            "y_mm": -15.0368
+          }
+        ],
+        "location": "沿最短路径累计至全长的一半"
+      },
+      "hint": "增大铜间距，或检查开槽宽度和槽端的绕行距离。"
+    },
+    {
+      "id": "C3-001",
+      "code": "C3",
+      "kind": "narrowed",
+      "severity": "error",
+      "layer": "GKO",
+      "nets": [],
+      "refs": [],
+      "at": {
+        "x_mm": 18.415,
+        "y_mm": -12.8778
+      },
+      "region": {
+        "min": {
+          "x_mm": 17.414999,
+          "y_mm": -19.527799
+        },
+        "max": {
+          "x_mm": 19.415001,
+          "y_mm": -6.227801
+        }
+      },
+      "message": "开槽或非金属化孔变窄，设计宽度 2.000 mm，实际 0.500 mm",
+      "evidence": {
+        "designWidth_mm": 2.000002,
+        "actualWidth_mm": 0.5,
+        "designLength_mm": 13.449533627602408,
+        "actualLength_mm": 13.309395177843356,
+        "designAt": {
+          "x_mm": 18.415,
+          "y_mm": -12.8778
+        },
+        "actualAt": {
+          "x_mm": 18.415,
+          "y_mm": -12.8778
+        }
+      },
+      "hint": "核对板框内轮廓和非金属化钻孔的尺寸、位置与导出设置。"
+    },
+    {
+      "id": "F4-001",
+      "code": "F4",
+      "severity": "error",
+      "kind": "stale_layer",
+      "layer": "GKO",
+      "at": {
+        "x_mm": 18.415,
+        "y_mm": -12.8778
+      },
+      "region": {
+        "min": {
+          "x_mm": 17.4023,
+          "y_mm": -19.5405
+        },
+        "max": {
+          "x_mm": 19.4277,
+          "y_mm": -6.2151
+        },
+        "area_mm2": 1.42489936
+      },
+      "regions": [],
+      "nets": [],
+      "refs": [],
+      "message": "文件可能过期，GKO 有 1 处差异，共 1.4249 mm²",
+      "evidence": {
+        "regionCount": 1,
+        "totalArea_mm2": 1.42489936,
+        "largest": [
+          {
+            "min": {
+              "x_mm": 17.4023,
+              "y_mm": -19.5405
+            },
+            "max": {
+              "x_mm": 19.4277,
+              "y_mm": -6.2151
+            },
+            "area_mm2": 1.42489936
+          }
+        ],
+        "tolerance_mm": 0.003
+      },
+      "hint": "坐标为最大差异区域中心。核对图中标出的区域，重新导出整套生产文件。"
+    }
+  ],
+  "stats": {
+    "islands": [
+      6,
+      2
+    ],
+    "holes": 3,
+    "platedHoles": 2,
+    "pins": 10,
+    "nets": 4,
+    "physicalNets": 6
+  },
+  "warnings": [
+    "gerber.zip/Gerber_TopLayer.GTL:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_TopLayer.GTL:23 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_TopLayer.GTL:53 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_BottomLayer.GBL:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_BottomLayer.GBL:21 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_BottomLayer.GBL:22 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_TopSilkscreenLayer.GTO:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_TopSilkscreenLayer.GTO:21 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_TopSilkscreenLayer.GTO:22 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_BottomSilkscreenLayer.GBO:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_BottomSilkscreenLayer.GBO:17 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_TopSolderMaskLayer.GTS:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_TopSolderMaskLayer.GTS:23 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_TopSolderMaskLayer.GTS:24 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_BottomSolderMaskLayer.GBS:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_BottomSolderMaskLayer.GBS:22 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_BottomSolderMaskLayer.GBS:23 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_TopPasteMaskLayer.GTP:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_TopPasteMaskLayer.GTP:20 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_TopPasteMaskLayer.GTP:139 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_BoardOutlineLayer.GKO:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_BoardOutlineLayer.GKO:20 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_BoardOutlineLayer.GKO:21 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_DrillDrawingLayer.GDD:11 FS 小数位不足六位，坐标分辨率较低",
+    "gerber.zip/Gerber_DrillDrawingLayer.GDD:22 使用已弃用的 G54 前缀",
+    "gerber.zip/Gerber_DrillDrawingLayer.GDD:23 绘制模式与操作码写在同一块",
+    "gerber.zip/Gerber_DrillDrawingLayer.GDD:2079 已忽略区域中的零长度段",
+    "gerber.zip/Drill_PTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "gerber.zip/Drill_PTH_Through.DRL:11 非 XNC，显式声明绝对坐标",
+    "gerber.zip/Drill_NPTH_Through.DRL:6 非 XNC，单位行附带定点坐标参数",
+    "gerber.zip/Drill_NPTH_Through.DRL:11 非 XNC，显式声明绝对坐标",
+    "未核验附带说明或飞针数据：gerber.zip/FlyingProbeTesting.json",
+    "未核验附带说明或飞针数据：gerber.zip/PCB下单必读.txt"
+  ]
+}
